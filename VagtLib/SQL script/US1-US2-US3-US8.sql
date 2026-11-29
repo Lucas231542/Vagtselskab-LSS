@@ -3,6 +3,7 @@
 -- Holdets tabeller ændres ikke - der lægges kun nye kolonner bagerst og nye tabeller til.
 -- Rækkefølge: 1) NulstilUS-tabeller.sql (kun hvis databasen har været brugt før)
 --             2) holdets CreateTables.sql  3) holdets InsertData.sql  4) dette script
+--             5) EkstraTestdata.sql (flere kunder, medarbejdere, vagter og rapporter)
 
 -- Fjern denne fils egne tabeller, hvis scriptet køres igen
 IF COL_LENGTH('vagter', 'VagtbestillingId') IS NOT NULL ALTER TABLE vagter DROP CONSTRAINT FK_vagter_Vagtbestilling; -- Fjern koblingen fra vagter til bestilling
