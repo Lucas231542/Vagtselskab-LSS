@@ -1,4 +1,6 @@
 ﻿<!DOCTYPE html>
+@* Tilføjet af Ahmad Jakob Meshal: bruges til at se om brugeren er kunde *@
+@inject VagtLib.IBrugerRepo BrugerRepo
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -31,6 +33,9 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-page="/Login">Login</a>
                     </li>
+                    @* Tilføjet af Ahmad Jakob Meshal: menupunkter til US1 og US8 *@
+                    @if (Razor.Vagtselskab.Adgang.ErAdministrator(Context.Session)) { <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-page="/Admin/Vagter">Alle vagter</a></li> } @* Kun for administratoren (US1) *@
+                    @if (Razor.Vagtselskab.Adgang.ErKunde(Context.Session, BrugerRepo)) { <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-page="/Kunde/MineVagter">Mine bestilte vagter</a></li> } @* Kun for kunden (US8) *@
                     </ul>
                 </div>
             </div>

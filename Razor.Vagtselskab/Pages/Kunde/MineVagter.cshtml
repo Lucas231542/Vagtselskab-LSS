@@ -1,0 +1,28 @@
+@page
+@* Udviklet af Ahmad Jakob Meshal - US8 (kundens vagter med links til vagtrapporterne) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.Kunde.MineVagterModel
+@{ ViewData["Title"] = "Mine vagter"; } @* Titlen i browserens fane *@
+
+<h1 class="h3 mb-1">Mine vagter</h1> @* Overskrift *@
+<p class="text-muted mb-4">Her kan du se dine bestilte vagter og åbne vagtrapporten, når vagten er slut.</p> @* Forklaring *@
+
+@if (Model.Vagtopgaver.Count == 0) { <div class="alert alert-info">Du har ingen vagter endnu.</div> } @* Besked hvis kunden ingen vagter har *@
+
+<div class="row g-3"> @* Kortene står i rækker *@
+    @foreach (var o in Model.Vagtopgaver) { @* Ét kort pr. vagt *@
+        bool bekraeftet = o.Vagtbestilling?.ErBekræftet ?? false; @* Har LSS bekræftet bestillingen? *@
+        <div class="col-md-6"><div class="card h-100"><div class="card-body d-flex flex-column"> @* Kortet *@
+            <div class="d-flex justify-content-between gap-2"> @* Titel og mærke på samme linje *@
+                <h2 class="h5 card-title mb-1">@o.KundensOpgavebeskrivelse</h2> @* Vagtens titel *@
+                <span class="badge @(o.ErAfsluttet ? "text-bg-secondary" : bekraeftet ? "text-bg-primary" : "text-bg-warning")">@(o.ErAfsluttet ? "Afsluttet" : bekraeftet ? "Bekræftet" : "Afventer bekræftelse")</span> @* Vagtens status *@
+            </div> @* Slut på linjen *@
+            <p class="text-muted mb-2">@Dansk.Dato(o.Starttid, "ddd d. MMM yyyy") kl. @Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)<br />@o.Adresse</p> @* Tid og sted *@
+            <p class="small mb-3">@(bekraeftet ? (o.AktiveTildelinger.Count == 0 ? "LSS har endnu ikke sat medarbejdere på." : "Vagter: " + string.Join(", ", o.AktiveTildelinger.Select(t => t.Medarbejder?.Navn))) : "Du kan se, hvem der kommer, når LSS har bekræftet bestillingen.")</p> @* Medarbejdere vises først efter LSS' bekræftelse *@
+            <div class="mt-auto d-flex flex-wrap gap-2"> @* Knapperne nederst i kortet *@
+                @if (o.Rapporter.Count == 0) { <span class="text-muted small">Rapporten kommer, når vagten er slut.</span> } @* Ingen rapport endnu *@
+                @foreach (var r in o.Rapporter) { <a class="btn btn-primary btn-sm" asp-page="/Kunde/Vagtrapport" asp-route-id="@r.Id">Se vagtrapport fra @r.SkrevetAf</a> } @* "Når kunden trykker på vagtrapporten" *@
+            </div> @* Slut på knapperne *@
+        </div></div></div> @* Slut på kortet *@
+    } @* Slut på løkken *@
+</div> @* Slut på rækken *@

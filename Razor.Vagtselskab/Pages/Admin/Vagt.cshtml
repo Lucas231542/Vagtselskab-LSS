@@ -1,0 +1,60 @@
+@page "{id:int}"
+@* Udviklet af Ahmad Jakob Meshal - US2 (tildele vagt) og US3 (fjern fra vagtopgave) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.Admin.VagtModel
+@{ ViewData["Title"] = "Vagt"; var o = Model.Vagtopgave; } @* Titel og en kort genvej til vagten *@
+
+<a asp-page="/Admin/Vagter" class="d-inline-block mb-3">&larr; Tilbage til alle vagter</a> @* Link tilbage til US1 *@
+
+@if (!string.IsNullOrEmpty(Model.Besked)) { <div class="alert @(Model.BeskedOk ? "alert-success" : "alert-danger")" role="alert">@Model.Besked</div> } @* Grøn eller rød besked efter Tildel/Fjern *@
+
+<div class="row g-4"> @* To kolonner *@
+    <div class="col-lg-5"> @* Venstre kolonne: oplysninger om vagten *@
+        <div class="card h-100"><div class="card-body"> @* Kort med kant *@
+            <h1 class="h4 card-title">@o.KundensOpgavebeskrivelse</h1> @* Hvad kunden har bestilt *@
+            <p class="text-muted">@o.Virksomhed</p> @* Kundens virksomhed *@
+            <dl class="row mb-0"> @* Liste med overskrift og værdi *@
+                <dt class="col-5">Dag</dt><dd class="col-7">@Dansk.Dato(o.Dato, "dddd d. MMMM yyyy")</dd> @* Dagen (fra Starttid) *@
+                <dt class="col-5">Tidsrum</dt><dd class="col-7">@Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)</dd> @* Start og slut *@
+                <dt class="col-5">Adresse</dt><dd class="col-7">@o.Adresse</dd> @* Hvor *@
+                <dt class="col-5">LSS' beskrivelse</dt><dd class="col-7">@o.LSSBeskrivelse</dd> @* LSS' tekst *@
+                <dt class="col-5">Krav</dt><dd class="col-7">@o.Krav</dd> @* Krav til medarbejderne *@
+                <dt class="col-5">Bemanding</dt><dd class="col-7">@o.AktiveTildelinger.Count af @o.AntalMedarbejdere</dd> @* Hvor mange der er sat på *@
+            </dl> @* Slut på listen *@
+        </div></div> @* Slut på kortet *@
+    </div> @* Slut på venstre kolonne *@
+
+    <div class="col-lg-7"> @* Højre kolonne: medarbejdere *@
+        <div class="card mb-4"><div class="card-body"> @* Kort til US3 *@
+            <h2 class="h5">Medarbejdere på vagten</h2> @* Overskrift *@
+            @if (o.AktiveTildelinger.Count == 0) { <p class="text-muted mb-0">Der er ingen medarbejdere på vagten endnu.</p> } @* Tom liste *@
+            <ul class="list-group list-group-flush"> @* Listen med medarbejdere *@
+                @foreach (var t in o.AktiveTildelinger) { @* Én linje pr. medarbejder *@
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0"> @* Linjen *@
+                        <span><strong>@t.Medarbejder?.Navn</strong><br /><small class="text-muted">Tlf. @t.Medarbejder?.Telefon</small></span> @* Navn og telefon *@
+                        <form method="post" asp-page-handler="Fjern" asp-route-id="@o.Id" onsubmit="return confirm('Fjern medarbejderen fra vagten?');"> @* Formular til US3 (spørger først) *@
+                            <input type="hidden" name="medarbejderId" value="@t.MedarbejderId" /> @* Hvem der skal fjernes *@
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Fjern</button> @* Fjern-knappen *@
+                        </form> @* Slut på formularen *@
+                    </li> @* Slut på linjen *@
+                } @* Slut på løkken *@
+            </ul> @* Slut på listen *@
+        </div></div> @* Slut på kortet *@
+
+        <div class="card"><div class="card-body"> @* Kort til US2 *@
+            <h2 class="h5">Tildel medarbejder</h2> @* Overskrift *@
+            @if (o.ErFuldtBemandet()) { <p class="text-muted mb-0">Vagten er fuldt bemandet.</p> } @* Ingen ledige pladser *@
+            else if (Model.Ledige.Count == 0) { <p class="text-muted mb-0">Ingen ledige medarbejdere i tidsrummet.</p> } @* Ingen at vælge *@
+            else { @* Der er pladser og ledige medarbejdere *@
+                <form method="post" asp-page-handler="Tildel" asp-route-id="@o.Id" class="d-flex flex-wrap gap-2"> @* Formular til US2 *@
+                    <select name="medarbejderId" class="form-select" style="max-width: 320px" required aria-label="Medarbejder"> @* Rullemenu *@
+                        <option value="">Vælg medarbejder…</option> @* Første valg er tomt *@
+                        @foreach (var m in Model.Ledige) { <option value="@m.Id">@m.Navn</option> } @* Én mulighed pr. ledig medarbejder *@
+                    </select> @* Slut på rullemenuen *@
+                    <button type="submit" class="btn btn-primary">Tildel</button> @* Tildel-knappen *@
+                </form> @* Slut på formularen *@
+            } @* Slut på else *@
+            @if (Model.IkkeLedige.Count > 0) { <p class="text-muted small mt-3 mb-0">Ikke ledige (anden vagt, fridag eller ferie): @string.Join(", ", Model.IkkeLedige.Select(m => m.Navn))</p> } @* Forklarer hvem der mangler i listen *@
+        </div></div> @* Slut på kortet *@
+    </div> @* Slut på højre kolonne *@
+</div> @* Slut på rækken *@

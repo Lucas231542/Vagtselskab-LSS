@@ -1,0 +1,52 @@
+@page
+@* Udviklet af Ahmad Jakob Meshal - US1 (Liste vagter) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.Admin.VagterModel
+@{ ViewData["Title"] = "Alle vagter"; } @* Titlen i browserens fane *@
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4"> @* Overskrift og tal på samme linje *@
+    <div> @* Venstre side *@
+        <h1 class="h3 mb-1">Alle vagter</h1> @* Overskrift *@
+        <p class="text-muted mb-0">Overblik over hvilke vagter der skal dækkes.</p> @* Undertekst *@
+    </div> @* Slut på venstre side *@
+    <div class="d-flex gap-2"> @* Højre side med små mærker *@
+        <span class="badge text-bg-secondary fs-6">@Model.Vagtopgaver.Count vagter i alt</span> @* Antal vagter *@
+        <span class="badge fs-6 @(Model.AntalManglerBemanding > 0 ? "text-bg-danger" : "text-bg-success")">@Model.AntalManglerBemanding mangler bemanding</span> @* Rød hvis der mangler folk *@
+    </div> @* Slut på højre side *@
+</div> @* Slut på linjen *@
+
+@if (Model.Vagtopgaver.Count == 0) { <div class="alert alert-info">Der er ingen vagter endnu.</div> } @* Besked i stedet for en tom tabel *@
+else { @* Der er vagter *@
+    <div class="table-responsive"> @* Tabellen kan scrolles sidelæns på mobil *@
+        <table class="table table-hover align-middle vagt-tabel"> @* Vagtplanen: dag, virksomhed, tidsrum og medarbejder *@
+            <thead> @* Tabellens overskrifter *@
+                <tr> @* Overskriftsrækken *@
+                    <th>Dag og tidsrum</th> @* Kolonne 1 *@
+                    <th>Virksomhed</th> @* Kolonne 2 *@
+                    <th>Opgave</th> @* Kolonne 3 *@
+                    <th>Adresse</th> @* Kolonne 4 *@
+                    <th>Medarbejdere</th> @* Kolonne 5 *@
+                    <th>Bemanding</th> @* Kolonne 6 *@
+                    <th></th> @* Kolonne 7 til knappen *@
+                </tr> @* Slut på rækken *@
+            </thead> @* Slut på overskrifterne *@
+            <tbody> @* Tabellens indhold *@
+                @foreach (var o in Model.Vagtopgaver) { @* Én række for hver vagtopgave *@
+                    <tr class="@(o.ErAfsluttet ? "text-muted" : "")"> @* Afsluttede vagter vises gråt *@
+                        <td class="text-nowrap">@Dansk.Dato(o.Dato, "ddd d. MMM yyyy")<br /><small>@Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)</small></td> @* Dag (fra Starttid) og tidsrum *@
+                        <td>@o.Virksomhed</td> @* Kundens virksomhed via bestillingen *@
+                        <td>@o.KundensOpgavebeskrivelse</td> @* Hvad kunden har bestilt *@
+                        <td>@o.Adresse</td> @* Hvor vagten er *@
+                        <td>@(o.AktiveTildelinger.Count == 0 ? "Ingen endnu" : string.Join(", ", o.AktiveTildelinger.Select(t => t.Medarbejder?.Navn)))</td> @* Navnene på medarbejderne *@
+                        <td class="text-nowrap"> @* Bemandings-mærke *@
+                            @if (o.ErAfsluttet) { <span class="badge text-bg-secondary">Afsluttet</span> } @* Vagten er slut *@
+                            else if (o.ErFuldtBemandet()) { <span class="badge text-bg-success">Fuldt bemandet @o.AktiveTildelinger.Count/@o.AntalMedarbejdere</span> } @* Alle pladser er dækket *@
+                            else { <span class="badge text-bg-danger">Mangler @o.Mangler (@o.AktiveTildelinger.Count/@o.AntalMedarbejdere)</span> } @* Der mangler folk *@
+                        </td> @* Slut på cellen *@
+                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-page="/Admin/Vagt" asp-route-id="@o.Id">Administrer</a></td> @* Knap til US2 og US3 *@
+                    </tr> @* Slut på rækken *@
+                } @* Slut på løkken *@
+            </tbody> @* Slut på indholdet *@
+        </table> @* Slut på tabellen *@
+    </div> @* Slut på scroll-boksen *@
+} @* Slut på else *@

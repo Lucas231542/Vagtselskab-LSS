@@ -1,0 +1,11 @@
+@page
+@* Udviklet af Ahmad Jakob Meshal *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.IngenAdgangModel
+@{ ViewData["Title"] = "Ingen adgang"; } @* Titlen i browserens fane *@
+
+<div class="text-center py-5"> @* Midtstillet boks *@
+    <h1 class="h3">Du har ikke adgang til denne side</h1> @* Overskrift *@
+    <p class="text-muted">Siden er for en anden brugerrolle end din.</p> @* Forklaring *@
+    <a class="btn btn-primary" asp-page="/Login">Til login</a> @* Knap tilbage til login *@
+</div> @* Slut på boksen *@
