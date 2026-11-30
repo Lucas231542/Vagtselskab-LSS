@@ -26,6 +26,11 @@ namespace Razor.Vagtselskab.Pages
 
     
         public List<Vagt> Vagter { get; set; } = new();
+        private bool ErMedarbejder()
+        {
+            return HttpContext.Session.GetString("ErLoggetInd") == "true" // den kører en bool og tjekker om man er logget ind ved at kigge i session
+                && HttpContext.Session.GetString("ErMedarbejder") == "True"; // Den tjekker om dette login er registreret som en Medarbejder 
+        }
         public IActionResult OnGet()
         {
             int? brugerId = HttpContext.Session.GetInt32("BrugerId");
@@ -33,8 +38,14 @@ namespace Razor.Vagtselskab.Pages
             {
                 // Redirect to Login page or handle the case when BrugerId is not found in session
                 return RedirectToPage("/Login");
-                
+
             }
+            if (!ErMedarbejder())
+        {
+                return RedirectToPage("/Index");
+        }
+
+                
             Vagter = _tildeleVagtRepo.HentMineVagter((int)brugerId);
             return Page();
         }

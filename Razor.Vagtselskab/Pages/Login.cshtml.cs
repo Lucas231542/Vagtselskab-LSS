@@ -51,6 +51,8 @@ namespace Razor.Vagtselskab
 
             HttpContext.Session.SetString("ErLeder", bruger.ErLeder.ToString()); // Opretetlse af ny variabel i session som gemmer nuværende brugerens rolle 
 
+            HttpContext.Session.SetString("ErMedarbejder", bruger.ErMedarbejder.ToString()); // Opretetlse af ny variabel i session som gemmer nuværende brugerens rolle
+
             if (HuskMig)
             {
                 var cookieOptions = new CookieOptions
