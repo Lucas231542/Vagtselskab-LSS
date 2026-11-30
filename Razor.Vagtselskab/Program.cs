@@ -9,7 +9,7 @@ builder.Services.AddRazorPages();
 var connectionString = builder.Configuration["DefaultConnection"];
 
 builder.Services.AddScoped<DBConnecter>(serviceProvider =>
-    new DBConnecter(connectionString));
+    new DBConnecter());
 
 builder.Services.AddScoped<VagtRepo>();
 var app = builder.Build();

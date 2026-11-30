@@ -6,7 +6,7 @@ using Razor.Vagtselskab.Repositories;
 
 class Program
 {
-    static void Main(string[] args)
+    static void Main(string[]args)
     {
         DBConnecter db = new DBConnecter();
         VagtRepo repo = new VagtRepo(db);
