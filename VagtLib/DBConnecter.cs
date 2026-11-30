@@ -6,28 +6,28 @@ namespace VagtLib.Lib
 {
     public class DBConnecter
     {
-        public DBConnecter(string? connectionString)
-        {
-        }
+        private readonly String _connectionString;
+        private SqlConnection _conn;
+
+        // konstruktør
 
         public SqlConnection GetConnection()
         {
             var config = new ConfigurationBuilder()
-                .AddUserSecrets<DBConnecter>()
-                .Build();
+            .AddUserSecrets(Assembly.GetExecutingAssembly())
+            .Build();
 
-            string connectionString = config["DefaultConnection"];
-
-            if (string.IsNullOrEmpty(connectionString))
-            {
-                throw new Exception("ConnectionString blev ikke fundet!");
-            }
-
-            SqlConnectionStringBuilder builder =
-                new SqlConnectionStringBuilder(connectionString);
-
-
-            return new SqlConnection(builder.ConnectionString);
+            String ConnectionString = config["DefaultConnection"];
+            return new SqlConnection(ConnectionString);
         }
+
+        private void ConnectToDB()
+        {
+            _conn = new SqlConnection(_connectionString);
+            _conn.Open();
+        }
+
+        private void DisconnectFromDB()
+        { _conn.Close(); }
     }
 }
