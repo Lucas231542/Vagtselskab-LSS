@@ -4,6 +4,7 @@ using Razor.Vagtselskab.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddRazorPages();
 // Add services to the container.
 var connectionString = builder.Configuration["DefaultConnection"];
 
