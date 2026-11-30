@@ -9,7 +9,7 @@ namespace Razor.Vagtselskab.Repositories
     {
         private readonly DBConnecter _dbConnecter;
 
-        public VagtRezpo(DBConnecter dbConnecter)
+        public VagtRepo(DBConnecter dbConnecter)
         {
             _dbConnecter = dbConnecter;
         }
