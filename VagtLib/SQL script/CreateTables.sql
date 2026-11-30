@@ -6,7 +6,6 @@ Drop Table if exists Bruger
 
 Create Table vagter(
 vagtId int primary key identity(1,1),
-Dato dateTime not null,
 starttid datetime not null,
 sluttid datetime not null,
 adresse nvarchar(50) not null,

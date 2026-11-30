@@ -24,17 +24,16 @@ namespace Razor.Vagtselskab.Repositories
                 conn.Open();
 
                 string sql = @"INSERT INTO Vagter
-                (Virksomhed, Dato, StartTid,
+                (Virksomhed, StartTid,
                 SlutTid, Adresse, KundensOpgaveBeskrivelse, LSSBeskrivelse, Krav, AntalMedarbejder)
                 VALUES
-                (@Virksomhed, @Dato, @StartTid,
+                (@Virksomhed, @StartTid,
                 @SlutTid, @Adresse, @KundensOpgaveBeskrivelse, @LSSBeskrivelse, @Krav, @AntalMedarbejder)";
 
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@VagtId", vagt.VagtId);
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);
-                    cmd.Parameters.AddWithValue("@Dato", vagt.Dato);
                     cmd.Parameters.AddWithValue("@StartTid", vagt.StartTid);
                     cmd.Parameters.AddWithValue("@SlutTid", vagt.SlutTid);
                     cmd.Parameters.AddWithValue("@Adresse", vagt.Adresse);
@@ -57,33 +56,36 @@ namespace Razor.Vagtselskab.Repositories
 
                 string sql = "SELECT * FROM Vagter WHERE VagtId = @VagtId";
 
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
                     cmd.Parameters.AddWithValue("@VagtId", id);
 
-                    SqlDataReader reader = cmd.ExecuteReader();
-                    if (reader.Read())
+                    using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        Vagt vagt = new Vagt
+                        if (reader.Read())
                         {
-                            VagtId = reader.GetInt32(0),
-                            Dato = reader.GetDateTime(1),
-                            StartTid = reader.GetDateTime(2),
-                            SlutTid = reader.GetDateTime(3),
-                            Adresse = reader.GetString(4),
-                            KundensOpgaveBeskrivelse = reader.GetString(5),
-                            Virksomhed = reader.GetString(6),
-                            LSSBeskrivelse = reader.GetString(7),
-                            Krav = reader.GetString(8),
-                            AntalMedarbejder = reader.GetInt32(9)
-                        };
-                        return vagt;
-                    
-                }
-            }
+                            Vagt vagt = new Vagt
+                            {
+                                VagtId = reader.GetInt32(0),
+                                StartTid = reader.GetDateTime(2),
+                                SlutTid = reader.GetDateTime(3),
+                                Adresse = reader.GetString(4),
+                                KundensOpgaveBeskrivelse = reader.GetString(5),
+                                Virksomhed = reader.GetString(6),
+                                LSSBeskrivelse = reader.GetString(7),
+                                Krav = reader.GetString(8),
+                                AntalMedarbejder = reader.GetInt32(9)
+                            };
+                            return vagt;
 
-            return null;
-        }
+                        }
+                    }
+                }
+
+                return null;
+            }
+        } 
+                
 
         // Rediger vagt
         public void Update(Vagt vagt)
@@ -94,7 +96,6 @@ namespace Razor.Vagtselskab.Repositories
 
                 string sql = @"UPDATE Vagter SET
                 Virksomhed = @Virksomhed,
-                Dato = @Dato,
                 StartTid = @StartTid,
                 SlutTid = @SlutTid,
                 Adresse = @Adresse,
@@ -109,7 +110,6 @@ namespace Razor.Vagtselskab.Repositories
                 {
                     cmd.Parameters.AddWithValue("@VagtId", vagt.VagtId);
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);
-                    cmd.Parameters.AddWithValue("@Dato", vagt.Dato);
                     cmd.Parameters.AddWithValue("@StartTid", vagt.StartTid);
                     cmd.Parameters.AddWithValue("@SlutTid", vagt.SlutTid);
                     cmd.Parameters.AddWithValue("@Adresse", vagt.Adresse);
