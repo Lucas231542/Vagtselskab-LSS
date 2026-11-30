@@ -26,7 +26,6 @@ namespace VagtLib.Lib
             SqlConnectionStringBuilder builder =
                 new SqlConnectionStringBuilder(connectionString);
 
-            builder.InitialCatalog = "vilken_enterprises_dk_db_DBMS";
 
             return new SqlConnection(builder.ConnectionString);
         }
