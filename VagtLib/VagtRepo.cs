@@ -9,7 +9,7 @@ namespace Razor.Vagtselskab.Repositories
     {
         private readonly DBConnecter _dbConnecter;
 
-        public VagtRepo(DBConnecter dbConnecter)
+        public VagtRezpo(DBConnecter dbConnecter)
         {
             _dbConnecter = dbConnecter;
         }
@@ -71,8 +71,8 @@ namespace Razor.Vagtselskab.Repositories
                             return new Vagt(
                                 (int)reader["VagtId"],
                                 (DateTime)reader["Dato"],
-                                reader["StartTid"].ToString(),
-                                reader["SlutTid"].ToString(),
+                                (DateTime)reader["StartTid"],
+                                (DateTime)reader["SlutTid"],
                                 reader["Adresse"].ToString(),
                                 reader["KundensOpgaveBeskrivelse"].ToString(),
                                 reader["Virksomhed"].ToString(),

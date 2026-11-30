@@ -8,8 +8,8 @@ namespace VagtLib
         //properties
         public int VagtId { get; set; }
         public DateTime Dato { get; set; }
-        public string StartTid { get; set; }
-        public string SlutTid { get; set; }
+        public DateTime StartTid { get; set; }
+        public DateTime SlutTid { get; set; }
         public string Adresse { get; set; }
         public string KundensOpgaveBeskrivelse { get; set; }
         public string Virksomhed { get; set; }
@@ -20,7 +20,7 @@ namespace VagtLib
 
 
         // Konstrutør til oprettelse af en ny vagt
-        public Vagt(DateTime dato, string startTid, string slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
+        public Vagt(DateTime dato, DateTime startTid, DateTime slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
         {
             //tildeling af værdier 
             Dato = dato;
@@ -34,7 +34,7 @@ namespace VagtLib
             AntalMedarbejder = antalMedarbejder;
         }
         // Konstruktør til hentning af en eksisterende vagt 
-        public Vagt(int vagtId, DateTime dato, string startTid, string slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
+        public Vagt(int vagtId, DateTime dato, DateTime startTid, DateTime slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
         {
             VagtId = vagtId;
             Dato = dato;
