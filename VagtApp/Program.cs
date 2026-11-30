@@ -21,10 +21,8 @@ class Program
             Console.WriteLine("\nTEST 1: Opretter vagt");
 
             Vagt vagt = new Vagt(
-                0,
-               
-                DateTime.Parse("08:00"),
-                DateTime.Parse("16:00"),
+                DateTime.Parse("2026-12-01T08:00"),
+                DateTime.Parse("2026-12-01T16:00"),
                 "København",
                 "Almindelig vagtservice",
                 "LSS Test ApS",
