@@ -23,11 +23,11 @@ namespace Razor.Vagtselskab.Repositories
                 conn.Open();
 
                 string sql = @"INSERT INTO Vagter
-        (Virksomhed, Dato, StartTid, SlutTid, Adresse,
+        (Virksomhed, StartTid, SlutTid, Adresse,
         KundensOpgaveBeskrivelse, LSSBeskrivelse, Krav,
         AntalMedarbejder)
         VALUES
-        (@Virksomhed, @Dato, @StartTid, @SlutTid, @Adresse,
+        (@Virksomhed, @StartTid, @SlutTid, @Adresse,
         @KundensOpgaveBeskrivelse, @LSSBeskrivelse, @Krav,
         @AntalMedarbejder);
 
@@ -36,7 +36,6 @@ namespace Razor.Vagtselskab.Repositories
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);
-                    cmd.Parameters.AddWithValue("@Dato", vagt.Dato);
                     cmd.Parameters.AddWithValue("@StartTid", vagt.StartTid);
                     cmd.Parameters.AddWithValue("@SlutTid", vagt.SlutTid);
                     cmd.Parameters.AddWithValue("@Adresse", vagt.Adresse);
@@ -70,9 +69,8 @@ namespace Razor.Vagtselskab.Repositories
                         {
                             return new Vagt(
                                 (int)reader["VagtId"],
-                                (DateTime)reader["Dato"],
-                                reader["StartTid"].ToString(),
-                                reader["SlutTid"].ToString(),
+                                (DateTime)reader["StartTid"],
+                                (DateTime)reader["SlutTid"],
                                 reader["Adresse"].ToString(),
                                 reader["KundensOpgaveBeskrivelse"].ToString(),
                                 reader["Virksomhed"].ToString(),
@@ -98,7 +96,6 @@ namespace Razor.Vagtselskab.Repositories
 
                 string sql = @"UPDATE Vagter SET
                 Virksomhed = @Virksomhed,
-                Dato = @Dato,
                 StartTid = @StartTid,
                 SlutTid = @SlutTid,
                 Adresse = @Adresse,
@@ -112,7 +109,6 @@ namespace Razor.Vagtselskab.Repositories
                 {
                     cmd.Parameters.AddWithValue("@VagtId", vagt.VagtId);
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);
-                    cmd.Parameters.AddWithValue("@Dato", vagt.Dato);
                     cmd.Parameters.AddWithValue("@StartTid", vagt.StartTid);
                     cmd.Parameters.AddWithValue("@SlutTid", vagt.SlutTid);
                     cmd.Parameters.AddWithValue("@Adresse", vagt.Adresse);
