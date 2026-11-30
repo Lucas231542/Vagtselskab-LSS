@@ -7,11 +7,7 @@ namespace VagtLib.Lib
 {
     public class DBConnecter
     {
-        private readonly String _connectionString;
-        private SqlConnection _conn;
-
         // konstruktør
-
         public SqlConnection GetConnection()
         {
             var config = new ConfigurationBuilder()
@@ -21,14 +17,5 @@ namespace VagtLib.Lib
             String ConnectionString = config["DefaultConnection"];
             return new SqlConnection(ConnectionString);
         }
-
-        private void ConnectToDB()
-        {
-            _conn = new SqlConnection(_connectionString);
-            _conn.Open();
-        }
-
-        private void DisconnectFromDB()
-        { _conn.Close(); }
     }
 }
