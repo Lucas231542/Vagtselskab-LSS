@@ -1,8 +1,16 @@
-﻿CREATE TABLE Vagter
+﻿Drop Table if exists VagtRapport
+Drop Table if exists Tilmelding
+Drop Table if exists VagtOpgave
+Drop Table if exists Vagter
+Drop Table if exists Fravaer
+Drop Table if exists Bekraeftelse
+Drop Table if exists Vagtbestilling
+Drop Table if exists Bruger
+
+CREATE TABLE Vagter
 (
     VagtId INT IDENTITY(1,1) PRIMARY KEY,
     Virksomhed NVARCHAR(100),
-    Dato DATE,
     StartTid NVARCHAR(20),
     SlutTid NVARCHAR(20),
     Adresse NVARCHAR(200),
