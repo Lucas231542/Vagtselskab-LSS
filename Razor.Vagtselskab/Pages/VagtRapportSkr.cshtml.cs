@@ -22,6 +22,7 @@ namespace Razor.Vagtselskab.Pages
 
         [BindProperty]
         [Required(ErrorMessage = "Rapport er påkrævet. Mindst 40 tegn")]
+
         public VagtRapport VagtRapport { get; set; }
 
     
@@ -52,14 +53,18 @@ namespace Razor.Vagtselskab.Pages
 
         public IActionResult OnPostSkrivRapport(int vagtId)
         {
-        int brugerId = HttpContext.Session.GetInt32("BrugerId").Value;
-        if (brugerId == 0)
-        {
-            // Handle the case when BrugerId is 0
-            return RedirectToPage("/Login");
-        }
-            VagtRapport.BrugerId = brugerId;
-            VagtRapport.VagtId = vagtId;
+        if (!ModelState.IsValid)
+            {
+                int brugerId = HttpContext.Session.GetInt32("BrugerId").Value;
+                Vagter = _tildeleVagtRepo.HentMineVagter(brugerId);
+                return Page();
+            }
+            VagtRapport reapport = new VagtRapport
+            {
+                Rapport = VagtRapport.Rapport,
+                VagtId = vagtId,
+                BrugerId = HttpContext.Session.GetInt32("BrugerId").Value
+            };
 
             _vagtRapportRepo.CreateVagtRapport(VagtRapport);
 

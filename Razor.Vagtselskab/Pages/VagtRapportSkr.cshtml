@@ -37,7 +37,8 @@ else
                 <input type="hidden"
                        name="vagtId"
                        value="@vagt.VagtId" />
-                <textarea asp-for="VagtRapport.Rapport"></textarea>
+                <textarea asp-for="VagtRapport.Rapport" class="form-control"></textarea>
+                <span asp-validation-for="VagtRapport.Rapport" class="text-danger"></span>
                 
                 <button asp-page-handler="SkrivRapport"
                         type="submit"
