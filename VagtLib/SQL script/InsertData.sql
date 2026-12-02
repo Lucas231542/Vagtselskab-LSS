@@ -39,7 +39,7 @@ VALUES
 '2026-12-05 23:00:00',
 'Arena Næstved',
 'Sikkerhed ved koncert',
-'',
+'køge festuge',
 'Patruljering og billetkontrol',
 'Erfaring med arrangementer',
 4
@@ -49,8 +49,8 @@ VALUES
 '2026-12-10 18:00:00',
 '2026-12-11 02:00:00',
 'Grønnegade 8, Næstved',
-'ews',
 'Dørmand ved firmafest',
+'Amazon',
 'Kontrol af gæster ved indgang',
 'Konflikthåndtering',
 2
