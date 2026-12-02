@@ -45,3 +45,6 @@ CREATE TABLE Tilmelding
     FOREIGN KEY (VagtId) REFERENCES Vagter(VagtId),
     FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId),
 );
+
+
+

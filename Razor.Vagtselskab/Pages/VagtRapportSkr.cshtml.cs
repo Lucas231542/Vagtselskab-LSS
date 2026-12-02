@@ -21,8 +21,6 @@ namespace Razor.Vagtselskab.Pages
         }
 
         [BindProperty]
-        [Required(ErrorMessage = "Rapport er påkrævet. Mindst 40 tegn")]
-
         public VagtRapport VagtRapport { get; set; }
 
     

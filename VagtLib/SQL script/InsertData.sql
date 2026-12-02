@@ -27,8 +27,8 @@ VALUES
 '2026-12-01 08:00:00',
 '2026-12-01 16:00:00',
 'Nørregade 15, Næstved',
-'fs',
 'Adgangskontrol ved indgang',
+'Novo',
 'Modtag gæster og kontrollér adgangskort',
 'Serviceorienteret og mødestabil',
 2
@@ -38,8 +38,8 @@ VALUES
 '2026-12-05 16:00:00',
 '2026-12-05 23:00:00',
 'Arena Næstved',
-'ws',
 'Sikkerhed ved koncert',
+'',
 'Patruljering og billetkontrol',
 'Erfaring med arrangementer',
 4
