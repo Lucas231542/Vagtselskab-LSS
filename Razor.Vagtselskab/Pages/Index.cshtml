@@ -5,59 +5,253 @@
     ViewData["Title"] = "LSS - Vagtservice";
 }
 
-<header>
-    <h1>LSS</h1>
-</header>
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSS - Vagtservice</title>
 
-<main>
-    <h2>Velkommen til LSS</h2>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <p>
-        Hos LSS arbejder vi med sikkerhed og professionel vagtservice.
-        Vi har fokus på at skabe trygge omgivelser for både virksomheder,
-        medarbejdere og besøgende. Vores mål er at levere en pålidelig
-        service, hvor kvalitet, ansvarlighed og tryghed altid er i centrum.
-    </p>
-</main>
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            background: white;
+        }
 
-<section id="om">
-    <h2>Om os</h2>
+        header {
+            width: 100%;
+            padding: 20px 8%;
+            background: #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    <p>
-        LSS er et vagtselskab med fokus på professionel sikkerhed og
-        god service. Vi mener, at tryghed er en vigtig del af hverdagen,
-        og vi arbejder derfor målrettet på at skabe sikre rammer for
-        vores kunder. Vi lægger stor vægt på ansvarlighed, respekt og
-        en professionel tilgang til alle vores opgaver.
-    </p>
-</section>
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
 
-<section id="services">
-    <h2>Vores services</h2>
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
 
-    <p>
-        Vi tilbyder forskellige former for vagtservice, der kan tilpasses
-        den enkelte kundes behov. Det kan blandt andet være fast vagt,
-        rundering og sikkerhed ved arrangementer. Uanset opgavens størrelse
-        er vores fokus at forebygge uønskede hændelser og sikre, at
-        kunder og besøgende føler sig trygge.
-    </p>
-</section>
+            nav a:hover {
+                text-decoration: underline;
+            }
 
-<section id="kontakt">
-    <h2>Kontakt os</h2>
+        .forside {
+            width: 100%;
+            height: 600px;
+            background: #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
 
-    <p>
-        Har du spørgsmål eller ønsker du at høre mere om vores
-        vagtservice, er du altid velkommen til at kontakte os.
-        Vi står klar til at tage en uforpligtende snak om dine
-        behov og mulighederne for et samarbejde.
-    </p>
+            .forside h1 {
+                font-size: 45px;
+                margin-bottom: 20px;
+            }
 
-    <p>Email: LSSVagt@lss.dk</p>
-    <p>Telefon: 20 75 58 67</p>
-</section>
+            .forside p {
+                font-size: 18px;
+                max-width: 750px;
+                margin-bottom: 20px;
+            }
 
-<footer>
-    <p>&copy; 2026 LSS - Alle rettigheder forbeholdes.</p>
-</footer>
+        .knap {
+            background: #222;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+        }
+
+        section {
+            width: 100%;
+            padding: 70px 10%;
+        }
+
+            section h2 {
+                text-align: center;
+                font-size: 30px;
+                margin-bottom: 25px;
+            }
+
+            section p {
+                text-align: center;
+                font-size: 17px;
+                max-width: 850px;
+                margin: 0 auto 15px;
+                line-height: 1.6;
+            }
+
+        .services {
+            background: #eee;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            gap: 30px;
+        }
+
+        .service {
+            flex: 1;
+            text-align: center;
+        }
+
+            .service h3 {
+                margin-bottom: 15px;
+            }
+
+        .kontakt {
+            background: white;
+        }
+
+            .kontakt a {
+                color: #222;
+            }
+
+        .kontakt-info {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 25px;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">LSS</div>
+
+        <nav>
+            <a href="#forside">Forside</a>
+            <a href="#om">Om os</a>
+            <a href="#services">Services</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="forside" id="forside">
+            <h1>Velkommen til LSS</h1>
+
+            <p>
+                Hos LSS arbejder vi med sikkerhed og professionel
+                vagtservice. Vi har fokus på at skabe trygge
+                omgivelser for virksomheder, medarbejdere og besøgende.
+            </p>
+
+            <a href="#kontakt" class="knap">Kontakt os</a>
+        </div>
+
+        <section id="om">
+            <h2>Om os</h2>
+
+            <p>
+                LSS er et vagtselskab med fokus på professionel
+                sikkerhed og god service. Vi mener, at tryghed er
+                en vigtig del af hverdagen, og vi arbejder målrettet
+                på at skabe sikre rammer for vores kunder.
+            </p>
+
+            <p>
+                Vi lægger stor vægt på ansvarlighed, respekt og
+                en professionel tilgang til alle vores opgaver.
+            </p>
+        </section>
+
+        <section class="services" id="services">
+            <h2>Vores services</h2>
+
+            <p>
+                Vi tilbyder forskellige former for vagtservice,
+                der kan tilpasses den enkelte kundes behov.
+            </p>
+
+            <div class="service-container">
+                <div class="service">
+                    <h3>Fast vagt</h3>
+                    <p>
+                        Professionel vagtservice for virksomheder
+                        og medarbejdere.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <h3>Rundering</h3>
+                    <p>
+                        Kontrol af områder og bygninger for at
+                        forebygge uønskede hændelser.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <h3>Eventsikkerhed</h3>
+                    <p>
+                        Sikkerhed ved arrangementer med fokus
+                        på tryghed for gæster og arrangører.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="kontakt" id="kontakt">
+            <h2>Kontakt os</h2>
+
+            <p>
+                Har du spørgsmål eller ønsker du at høre mere
+                om vores vagtservice, er du altid velkommen
+                til at kontakte os.
+            </p>
+
+            <div class="kontakt-info">
+                <p>
+                    Email:
+                    <a href="mailto:LSSVagt@lss.dk">
+                        LSSVagt@lss.dk
+                    </a>
+                </p>
+
+                <p>
+                    Telefon:
+                    <a href="tel:+4520755867">
+                        20 75 58 67
+                    </a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LSS - Alle rettigheder forbeholdes.</p>
+    </footer>
+
+</body>
+</html>
