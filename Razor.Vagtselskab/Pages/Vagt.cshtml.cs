@@ -16,6 +16,8 @@ namespace Razor.Vagtselskab.Pages
         }
 
         [BindProperty]
+        public int Id { get; set; }
+        [BindProperty]
         public Vagt Vagt { get; set; }
 
         // Opret vagt
@@ -50,16 +52,16 @@ namespace Razor.Vagtselskab.Pages
         }
 
         // Slet vagt
-        public IActionResult OnPostSlet(int id)
+        public IActionResult OnPostSlet()
         {
-            var vagt = _vagtRepo.GetById(id);
+            var vagt = _vagtRepo.GetById(Id);
 
             if (vagt == null)
             {
                 return NotFound();
             }
 
-            _vagtRepo.Delete(id);
+            _vagtRepo.Delete(Id);
 
             return RedirectToPage();
         }

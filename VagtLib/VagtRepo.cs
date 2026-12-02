@@ -131,10 +131,10 @@ namespace Razor.Vagtselskab.Repositories
 
                 string sql = "DELETE FROM Vagter WHERE VagtId = @VagtId";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (SqlCommand cmd = new SqlCommand(sql, conn)) 
                 {
-                    cmd.Parameters.AddWithValue("@VagtId", id);
-                    cmd.ExecuteNonQuery();
+                    cmd.Parameters.AddWithValue("@VagtId", Id); 
+                    cmd.ExecuteNonQuery(); 
                 }
             }
         }
