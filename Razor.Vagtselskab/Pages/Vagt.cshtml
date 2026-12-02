@@ -1,126 +1,217 @@
-﻿@page
+﻿
+@page
 @model Razor.Vagtselskab.Pages.VagtModel
 
-<h1>Vagtsystem</h1>
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
 
-<hr />
+    .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 20px;
+    }
 
-<h2>Opret vagt</h2>
+    h1 {
+        text-align: center;
+        color: #263b5e;
+    }
 
-<form method="post" asp-page-handler="Opret">
-    <div>
-        <label>Virksomhed</label>
-        <input asp-for="Vagt.Virksomhed" />
+    h2 {
+        color: #263b5e;
+        margin-bottom: 20px;
+    }
+
+    .section {
+        background-color: white;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+    button {
+        background-color: #315b91;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #24436d;
+    }
+
+    .delete-button {
+        background-color: #c0392b;
+    }
+
+    .delete-button:hover {
+        background-color: #922b21;
+    }
+
+    footer {
+        text-align: center;
+        color: #777;
+        margin-top: 30px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="container">
+
+    <h1>Vagtsystem</h1>
+
+    <!-- Opret vagt -->
+    <div class="section">
+        <h2>Opret vagt</h2>
+
+        <form method="post" asp-page-handler="Opret">
+
+            <div class="form-group">
+                <label>Virksomhed</label>
+                <input asp-for="Vagt.Virksomhed" />
+            </div>
+
+            <div class="form-group">
+                <label>Starttid</label>
+                <input asp-for="Vagt.StartTid" type="datetime-local" />
+            </div>
+
+            <div class="form-group">
+                <label>Sluttid</label>
+                <input asp-for="Vagt.SlutTid" type="datetime-local" />
+            </div>
+
+            <div class="form-group">
+                <label>Adresse</label>
+                <input asp-for="Vagt.Adresse" />
+            </div>
+
+            <div class="form-group">
+                <label>Kundens opgavebeskrivelse</label>
+                <input asp-for="Vagt.KundensOpgaveBeskrivelse" />
+            </div>
+
+            <div class="form-group">
+                <label>LSS beskrivelse</label>
+                <input asp-for="Vagt.LSSBeskrivelse" />
+            </div>
+
+            <div class="form-group">
+                <label>Krav</label>
+                <input asp-for="Vagt.Krav" />
+            </div>
+
+            <div class="form-group">
+                <label>Antal medarbejdere</label>
+                <input asp-for="Vagt.AntalMedarbejder" type="number" />
+            </div>
+
+            <button type="submit">Opret vagt</button>
+
+        </form>
     </div>
 
-    <div>
-        <label>Starttid</label>
-        <input asp-for="Vagt.StartTid" type="datetime-local" />
+    <!-- Rediger vagt -->
+    <div class="section">
+        <h2>Rediger vagt</h2>
+
+        <form method="post" asp-page-handler="Rediger">
+
+            <div class="form-group">
+                <label>Vagt ID</label>
+                <input asp-for="Vagt.VagtId" type="number" />
+            </div>
+
+            <div class="form-group">
+                <label>Virksomhed</label>
+                <input asp-for="Vagt.Virksomhed" />
+            </div>
+
+            <div class="form-group">
+                <label>Starttid</label>
+                <input asp-for="Vagt.StartTid" type="datetime-local" />
+            </div>
+
+            <div class="form-group">
+                <label>Sluttid</label>
+                <input asp-for="Vagt.SlutTid" type="datetime-local" />
+            </div>
+
+            <div class="form-group">
+                <label>Adresse</label>
+                <input asp-for="Vagt.Adresse" />
+            </div>
+
+            <div class="form-group">
+                <label>Kundens opgavebeskrivelse</label>
+                <input asp-for="Vagt.KundensOpgaveBeskrivelse" />
+            </div>
+
+            <div class="form-group">
+                <label>LSS opgavebeskrivelse</label>
+                <input asp-for="Vagt.LSSBeskrivelse" />
+            </div>
+
+            <div class="form-group">
+                <label>Krav</label>
+                <input asp-for="Vagt.Krav" />
+            </div>
+
+            <div class="form-group">
+                <label>Antal medarbejdere</label>
+                <input asp-for="Vagt.AntalMedarbejder" type="number" />
+            </div>
+
+            <button type="submit">Gem ændringer</button>
+
+        </form>
     </div>
 
-    <div>
-        <label>Sluttid</label>
-        <input asp-for="Vagt.SlutTid" type="datetime-local" />
+    <!-- Slet vagt -->
+    <div class="section">
+        <h2>Slet vagt</h2>
+
+        <form method="post" asp-page-handler="Slet">
+
+            <div class="form-group">
+                <label>Vagt ID</label>
+                <input type="number" name="id" asp-for="@Model.Id" />
+            </div>
+
+            <button type="submit" class="delete-button">
+                Slet vagt
+            </button>
+
+        </form>
     </div>
 
-    <div>
-        <label>Adresse</label>
-        <input asp-for="Vagt.Adresse" />
-    </div>
+    <footer>
+        <p>&copy; 2026 LSS - Alle rettigheder forbeholdes.</p>
+    </footer>
 
-    <div>
-        <label>Kundens Opgave Beskrivelse</label>
-        <input asp-for="Vagt.KundensOpgaveBeskrivelse" />
-    </div>
-
-    <div>
-        <label>LSS Beskrivelse</label>
-        <input asp-for="Vagt.LSSBeskrivelse" />
-    </div>
-
-    <div>
-        <label>Krav</label>
-        <input asp-for="Vagt.Krav" />
-    </div>
-
-    <div>
-        <label>Antal Medarbejder</label>
-        <input asp-for="Vagt.AntalMedarbejder" type="number" />
-    </div>
-
-    <button type="submit">Opret vagt</button>
-
-</form>
-
-<hr />
-
-<h2>Rediger vagt</h2>
-
-<form method="post" asp-page-handler="Rediger">
-
-    <div>
-        <label>Vagt ID</label>
-        <input asp-for="Vagt.VagtId" type="number" />
-    </div>
-
-
-
-    <div>
-        <label>Virksomhed</label>
-        <input asp-for="Vagt.Virksomhed" />
-    </div>
-
-    <div>
-        <label>Starttid</label>
-        <input asp-for="Vagt.StartTid" type="datetime-local" />
-    </div>
-
-    <div>
-        <label>Sluttid</label>
-        <input asp-for="Vagt.SlutTid" type="datetime-local" />
-    </div>
-    <div>
-        <label>Adresse</label>
-        <input asp-for="Vagt.Adresse" />
-    </div>
-
-        <label>Kundens opgave beskrivelse</label>
-        <input asp-for="Vagt.KundensOpgaveBeskrivelse" />
-    </div>
-    <div>
-        <label>LSS opgave beskrivelse</label>
-        <input asp-for="Vagt.LSSBeskrivelse" />
-    </div>
-
-    <div>
-        <label>Krav</label>
-        <input asp-for="Vagt.Krav" />
-    </div>
-
-    <div>
-        <label>Antal medarbejdere</label>
-        <input asp-for="Vagt.AntalMedarbejder" />
-    </div>
-   
-    
-    <button type="submit">Gem ændringer</button>
-
-</form>
-
-<hr />
-
-<h2>Slet vagt</h2>
-
-<form method="post" asp-page-handler="Slet">
-
-    <div>
-        <label>Vagt ID</label>
-        <input type="number" name="id" />
-    </div>
-
-    <button type="submit">Slet vagt</button>
-
-</form>
-<footer>
-    <p>&copy; 2026 LSS - Alle rettigheder forbeholdes.</p>
-</footer>
+</div>

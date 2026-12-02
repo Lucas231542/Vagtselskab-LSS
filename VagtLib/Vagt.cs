@@ -46,6 +46,7 @@ namespace VagtLib
             Krav = krav;
             AntalMedarbejder = antalMedarbejder;
         }
+
     }
 }
 
