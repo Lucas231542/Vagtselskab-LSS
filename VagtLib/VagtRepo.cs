@@ -133,7 +133,7 @@ namespace Razor.Vagtselskab.Repositories
 
                 using (SqlCommand cmd = new SqlCommand(sql, conn)) 
                 {
-                    cmd.Parameters.AddWithValue("@VagtId", Id); 
+                    cmd.Parameters.AddWithValue("@VagtId", id); 
                     cmd.ExecuteNonQuery(); 
                 }
             }

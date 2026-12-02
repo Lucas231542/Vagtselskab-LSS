@@ -14,6 +14,11 @@ namespace Razor.Vagtselskab.Pages
         {
             _vagtRepo = vagtRepo;
         }
+        public void OnGet()
+        {
+            Error = null;
+        }
+        public string Error { get; set; }
 
         [BindProperty]
         public int Id { get; set; }
@@ -58,12 +63,16 @@ namespace Razor.Vagtselskab.Pages
 
             if (vagt == null)
             {
-                return NotFound();
+                Error = "Vagt Id findes ikke";
             }
 
-            _vagtRepo.Delete(Id);
+            try { _vagtRepo.Delete(Id); }catch (Exception)
+            {
+                Error = "Man kan ikke slette den";
+            }
 
-            return RedirectToPage();
+
+            return Page();
         }
     }
 }
