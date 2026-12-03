@@ -1,0 +1,36 @@
+@page
+@model Razor.Vagtselskab.Pages.RapportListeModel
+
+<div class="text-center mb-4">
+    <h1 class="display-5">Rapportliste</h1>
+    <p class="lead">Her kan du se alle vagtrapporter.</p>
+</div>
+
+@if (Model.Rapporter.Count == 0)
+{
+    <p>Der er ingen rapporter endnu.</p>
+}
+else
+{
+    <table class="table table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>Rapport nr.</th>
+        <th>Vagt nr.</th>
+        <th>Medarbejder nr.</th>
+        <th>Rapport</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var rapport in Model.Rapporter)
+    {
+        <tr>
+            <td>@rapport.VagtRapportId</td>
+            <td>@rapport.VagtId</td>
+            <td>@rapport.BrugerId</td>
+            <td>@rapport.Rapport</td>
+        </tr>
+    }
+    </tbody>
+    </table>
+}
