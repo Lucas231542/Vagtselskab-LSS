@@ -1,0 +1,11 @@
+namespace VagtLib;
+
+public class RapportOversigt
+{
+    public int VagtRapportId { get; set; }
+    public string Virksomhed { get; set; } = "";
+    public DateTime StartTid { get; set; }
+    public string MedarbejderNavn { get; set; } = "";
+    public string Rapport { get; set; } = "";
+
+}

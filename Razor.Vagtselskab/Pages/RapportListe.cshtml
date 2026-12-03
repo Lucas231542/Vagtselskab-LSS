@@ -15,9 +15,9 @@ else
     <table class="table table-striped">
     <thead class="table-dark">
     <tr>
-        <th>Rapport nr.</th>
-        <th>Vagt nr.</th>
-        <th>Medarbejder nr.</th>
+        <th>Virksomhed</th>
+        <th>Vagtens start</th>
+        <th>Medarbejder</th>
         <th>Rapport</th>
     </tr>
     </thead>
@@ -25,9 +25,9 @@ else
     @foreach (var rapport in Model.Rapporter)
     {
         <tr>
-            <td>@rapport.VagtRapportId</td>
-            <td>@rapport.VagtId</td>
-            <td>@rapport.BrugerId</td>
+            <td>@rapport.Virksomhed</td>
+            <td>@rapport.StartTid.ToString("dd-MM-yyyy HH:mm")</td>
+            <td>@rapport.MedarbejderNavn</td>
             <td>@rapport.Rapport</td>
         </tr>
     }

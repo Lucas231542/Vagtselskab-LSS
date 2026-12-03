@@ -9,7 +9,7 @@ namespace Razor.Vagtselskab.Pages
     {
         private readonly IVagtRapportRepo _vagtRapportRepo;
         
-        public List<VagtRapport> Rapporter { get; set; } = new List<VagtRapport>();
+        public List<RapportOversigt> Rapporter { get; set; } = new List<RapportOversigt>();
 
         public RapportListeModel(IVagtRapportRepo vagtRapportRepo)
         {
@@ -18,7 +18,7 @@ namespace Razor.Vagtselskab.Pages
 
         public void OnGet()
         {
-            Rapporter = _vagtRapportRepo.GetAllVagtRapport();
+            Rapporter = _vagtRapportRepo.GetAllRapportOversigt();
         }
     }
 }

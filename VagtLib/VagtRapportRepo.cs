@@ -102,6 +102,7 @@ namespace VagtLib
         }
 
         public void DeleteVagtRapport(int id)
+       
         {
             using (SqlConnection conn = _db.GetConnection())
             {
@@ -111,6 +112,40 @@ namespace VagtLib
                 cmd.Parameters.AddWithValue("@id", id);
                 cmd.ExecuteNonQuery();
             }
+        }
+        // Tilføjet af Sofyane Amrhar: US11, henter rapporter med virksomhed og medarbejdernavn
+
+        public List<RapportOversigt> GetAllRapportOversigt()
+        {
+            List<RapportOversigt> oversigt = new List<RapportOversigt>();
+            using (SqlConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+
+                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, r.Rapport" +
+                             "FROM VagtRapport r " +
+                             "JOIN vagter v ON r.vagtId = v.vagtId" +
+                             "JOIN Bruger b ON r.BrugerId = b.BrugerId" +
+                             "ORDER BY v.starttid DESC";
+                
+                SqlCommand cmd = new SqlCommand(sql, conn);
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    RapportOversigt linje = new RapportOversigt
+                    {
+                        VagtRapportId = reader.GetInt32(0),
+                        Virksomhed = reader.GetString(1),
+                        StartTid = reader.GetDateTime(2),
+                        MedarbejderNavn = reader.GetString(3),
+                        Rapport = reader.GetString(4)
+                    };
+                    oversigt.Add(linje);
+                }
+                
+            }
+            return oversigt;
         }
     }
 }
