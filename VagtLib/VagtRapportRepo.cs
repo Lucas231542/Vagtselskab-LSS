@@ -19,17 +19,23 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "SELECT * FROM VagtRapport";
+               // Rettet af Sofyane Amrhar; Valgt kolonner ved navn i stedet for *,
+               // fordi kolonne 1 er vagtId (int) og ikke Rapport (Tekst)
+                string sql = "SELECT VagtRapportId, VagtId, BrugerId, Rapport FROM VagtRapport";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
 
 
                 while (reader.Read())
                 {
+                    // Rettet af Sofyane Amrhar; Læser nu alle 4 kolonner i rækkefølge
+                    // (VagtId og BrugerId blev ikke læst før, og rapport er kolonne 3)
                     VagtRapport vagtRapport = new VagtRapport
                     {
                         VagtRapportId = reader.GetInt32(0),
-                        Rapport = reader.GetString(1)
+                        VagtId = reader.GetInt32(1),
+                        BrugerId = reader.GetInt32(2),
+                        Rapport = reader.GetString(3)
                     };
                     vagtRapporter.Add(vagtRapport);
                 }
@@ -40,12 +46,13 @@ namespace VagtLib
             }
         }
 
-        public VagtRapport GetVagtRapportById(int id)
+        public VagtRapport GetVagtRapportById(int id) 
+            // Rettet af Sofyane Amrhar; Samme rettelse som i GetAllVagtRapport
         {
             using (SqlConnection conn = _db.GetConnection())
             {
                 conn.Open();
-                string sql = "SELECT * FROM VagtRapport WHERE VagtRapportId = @id";
+                string sql = "SELECT VagtRapportId, VagtId, BrugerId, Rapport FROM VagtRapport WHERE VagtRapportId = @id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", id);
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -54,7 +61,9 @@ namespace VagtLib
                     VagtRapport vagtRapport = new VagtRapport
                     {
                         VagtRapportId = reader.GetInt32(0),
-                        Rapport = reader.GetString(1)
+                        VagtId = reader.GetInt32(1),
+                        BrugerId = reader.GetInt32(2),
+                        Rapport = reader.GetString(3)
                     };
                     return vagtRapport;
                 }
