@@ -1,5 +1,5 @@
 // Udviklet af Ahmad Jakob Meshal (US1, US2, US3 og US8)
-using Microsoft.Data.SqlClient; // Samme databasebibliotek som holdet bruger
+using System.Data.Common; // Fælles databaseklasser for SQL Server og MySQL
 
 namespace VagtLib // Samme navnerum som holdets klasser
 { // Start på navnerummet
@@ -34,7 +34,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
             Dictionary<int, Vagtopgave> opgaveEfterId = new Dictionary<int, Vagtopgave>(); // Gør det nemt at finde en opgave ud fra id
             Dictionary<int, Vagtbestilling> bestillingEfterId = new Dictionary<int, Vagtbestilling>(); // Så flere opgaver kan dele samme bestilling
 
-            using (SqlConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den igen til sidst
+            using (DbConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den igen til sidst
             { // Start på using
                 conn.Open(); // Forbinder til databasen
 
@@ -50,8 +50,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                                 LEFT JOIN Bekraeftelse bk ON bk.VagtbestillingId = b.Id -- kobler Bekraeftelse på (kan mangle)
                                 {betingelse} -- evt. betingelse (WHERE) fra metoden
                                 ORDER BY v.StartTid"; // SQL'en: LEFT JOIN fordi gamle vagter kan mangle en bestilling
-                using (SqlCommand cmd = LavKommando(sql, conn, vaerdi)) // Laver kommandoen med evt. værdi
-                using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en og læser svaret
+                using (DbCommand cmd = LavKommando(sql, conn, vaerdi)) // Laver kommandoen med evt. værdi
+                using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en og læser svaret
                 { // Start på using
                     while (r.Read()) // Én gang for hver række
                     { // Start på while
@@ -129,8 +129,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                          LEFT JOIN Vagtbestilling b ON b.Id = v.VagtbestillingId -- kobler Vagtbestilling på (kan mangle)
                          {betingelse} -- evt. betingelse (WHERE) fra metoden
                          ORDER BY m.Navn"; // Samme betingelse som før, så vi kun henter det vi skal bruge
-                using (SqlCommand cmd = LavKommando(sql, conn, vaerdi)) // Laver kommandoen
-                using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en
+                using (DbCommand cmd = LavKommando(sql, conn, vaerdi)) // Laver kommandoen
+                using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en
                 { // Start på using
                     while (r.Read()) // Én gang for hver tildeling
                     { // Start på while
@@ -167,8 +167,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                          LEFT JOIN Vagtbestilling b ON b.Id = v.VagtbestillingId -- kobler Vagtbestilling på (kan mangle)
                          {betingelse} -- evt. betingelse (WHERE) fra metoden
                          ORDER BY r.OprettetTidspunkt"; // Samme betingelse igen
-                using (SqlCommand cmd = LavKommando(sql, conn, vaerdi)) // Laver kommandoen
-                using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en
+                using (DbCommand cmd = LavKommando(sql, conn, vaerdi)) // Laver kommandoen
+                using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en
                 { // Start på using
                     while (r.Read()) // Én gang for hver rapport
                     { // Start på while
@@ -193,9 +193,9 @@ namespace VagtLib // Samme navnerum som holdets klasser
             return opgaver; // Sender listen tilbage
         } // Slut på metoden
 
-        private static SqlCommand LavKommando(string sql, SqlConnection conn, int? vaerdi) // Hjælpemetode der laver en SQL-kommando
+        private static DbCommand LavKommando(string sql, DbConnection conn, int? vaerdi) // Hjælpemetode der laver en SQL-kommando
         { // Start på metoden
-            SqlCommand cmd = new SqlCommand(sql, conn); // Ny kommando på forbindelsen
+            DbCommand cmd = conn.LavKommando(sql); // Ny kommando på forbindelsen
             if (vaerdi != null) // Er der en værdi til betingelsen?
             { // Start på if
                 cmd.Parameters.AddWithValue("@Vaerdi", vaerdi.Value); // Sættes ind som parameter (beskytter mod SQL-injection)

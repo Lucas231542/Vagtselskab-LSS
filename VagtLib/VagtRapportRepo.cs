@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using System.Data.Common;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -15,13 +15,13 @@ namespace VagtLib
         public List<VagtRapport> GetAllVagtRapport()
         {
             List<VagtRapport> vagtRapporter = new List<VagtRapport>();
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
 
                 string sql = "SELECT * FROM VagtRapport";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                SqlDataReader reader = cmd.ExecuteReader();
+                DbCommand cmd = conn.LavKommando(sql);
+                DbDataReader reader = cmd.ExecuteReader();
 
 
                 while (reader.Read())
@@ -42,13 +42,13 @@ namespace VagtLib
 
         public VagtRapport GetVagtRapportById(int id)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = "SELECT * FROM VagtRapport WHERE VagtRapportId = @id";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@id", id);
-                SqlDataReader reader = cmd.ExecuteReader();
+                DbDataReader reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {
                     VagtRapport vagtRapport = new VagtRapport
@@ -66,11 +66,11 @@ namespace VagtLib
 
         public void CreateVagtRapport(VagtRapport vagtRapport)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = "INSERT INTO VagtRapport (VagtId, BrugerId, Rapport) VALUES (@vagtId, @brugerId, @rapport)";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@vagtId", vagtRapport.VagtId);
                 cmd.Parameters.AddWithValue("@brugerId", vagtRapport.BrugerId);
                 cmd.Parameters.AddWithValue("@rapport", vagtRapport.Rapport);
@@ -81,11 +81,11 @@ namespace VagtLib
 
         public void UpdateVagtRapport(VagtRapport vagtRapport)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = "UPDATE VagtRapport SET Rapport = @rapport WHERE VagtRapportId = @id";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@rapport", vagtRapport.Rapport);
                 cmd.Parameters.AddWithValue("@id", vagtRapport.VagtRapportId);
                 cmd.ExecuteNonQuery();
@@ -94,11 +94,11 @@ namespace VagtLib
 
         public void DeleteVagtRapport(int id)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = "DELETE FROM VagtRapport WHERE VagtRapportId = @id";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@id", id);
                 cmd.ExecuteNonQuery();
             }

@@ -1,6 +1,6 @@
 // Udviklet af Ahmad Jakob Meshal
 // Falske repos til testene: de gemmer alt i lister i hukommelsen i stedet for i databasen.
-using Microsoft.Data.SqlClient; // Kun fordi holdets IBrugerRepo bruger SqlDataReader
+using System.Data.Common; // Kun fordi holdets IBrugerRepo bruger DbDataReader
 using VagtLib; // Klasserne der testes
 
 namespace VagtLib.Tests // Navnerum for testene
@@ -77,6 +77,6 @@ namespace VagtLib.Tests // Navnerum for testene
         public Bruger? Login(string brugernavn, string adgangskode) => null; // Bruges ikke i testene
         public void Opret(Bruger bruger) => _db.Brugere[bruger.BrugerId] = bruger; // Bruges ikke i testene
         public void Update(Bruger bruger) => _db.Brugere[bruger.BrugerId] = bruger; // Bruges ikke i testene
-        public Bruger LavBruger(SqlDataReader r) => throw new NotSupportedException(); // Bruges ikke i testene
+        public Bruger LavBruger(DbDataReader r) => throw new NotSupportedException(); // Bruges ikke i testene
     } // Slut på klassen
 } // Slut på navnerummet

@@ -1,9 +1,8 @@
 ﻿Drop Table if exists VagtRapport
 Drop Table if exists Tilmelding
 Drop Table if exists VagtOpgave
-Drop Table if exists Bruger
 Drop Table if exists Vagter
-
+Drop Table if exists Bruger
 
 Create Table vagter(
 vagtId int primary key identity(1,1),

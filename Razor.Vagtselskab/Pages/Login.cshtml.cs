@@ -65,7 +65,7 @@ namespace Razor.Vagtselskab
                 Response.Cookies.Delete("BrugerNavn");
             }
 
-            return RedirectToPage("/RegBrugere");
+            return RedirectToPage("/Dashboard"); // Sender videre til dashboardet, der passer til rollen
         }
     }
 }

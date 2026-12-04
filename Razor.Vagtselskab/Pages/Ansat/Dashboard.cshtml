@@ -1,0 +1,98 @@
+@page
+@model Razor.Vagtselskab.Pages.Ansat.DashboardModel
+@{
+    ViewData["Title"] = "Overblik";
+    var o = Model.Overblik;
+    var n = o.Naeste;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/forside.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+@section Top {
+    <section class="forside-top forside-top-lille">
+        <div class="container">
+            <p class="forside-dato">@Dansk.Dato(DateTime.Now, "dddd 'den' d. MMMM yyyy")</p>
+            <h1>Velkommen, @Model.Bruger.Navn</h1>
+            <div class="forside-knapper">
+                <a class="btn btn-guld" asp-page="/VagtRapportSkr">Skriv vagtrapport</a>
+                <a class="btn btn-outline-light" href="@Kontakt.TelefonLink">Ring til LSS</a>
+                <a class="btn btn-outline-light" href="@Kontakt.EmailLink">Skriv til LSS</a>
+            </div>
+            <ul class="noegletal">
+                <li><a href="#vagter"><strong>@o.Kommende.Count</strong> kommende @(o.Kommende.Count == 1 ? "vagt" : "vagter")</a></li>
+                <li><a href="#vagter"><strong>@o.TimerNaeste30Dage.ToString("0.#", System.Globalization.CultureInfo.GetCultureInfo("da-DK"))</strong> timer de næste 30 dage</a></li>
+                <li><a href="#rapporter-mangler"><strong class="@(o.ManglerRapport.Count > 0 ? "mangler" : "")">@o.ManglerRapport.Count</strong> @(o.ManglerRapport.Count == 1 ? "rapport" : "rapporter") mangler</a></li>
+            </ul>
+        </div>
+    </section>
+}
+
+<div class="dashboard">
+    <div>
+        <section class="naeste-vagt">
+            @if (n == null)
+            {
+                <h2>Ingen kommende vagter</h2>
+                <p class="mb-0">Du er ikke sat på nogen vagter lige nu.</p>
+            }
+            else
+            {
+                <p class="forloeb-tid">@(n.Starttid <= DateTime.Now ? "Du er på vagt nu" : $"Din næste vagt er {Dansk.OmTid(n.Starttid)}")</p>
+                <h2>@n.KundensOpgavebeskrivelse</h2>
+                <dl>
+                    <div><dt>Tid</dt><dd>@Dansk.Dato(n.Starttid, "dddd 'den' d. MMMM"), @Dansk.Klokken(n.Starttid) – @Dansk.Klokken(n.Sluttid)</dd></div>
+                    <div><dt>Virksomhed</dt><dd>@n.Virksomhed</dd></div>
+                    <div><dt>Adresse</dt><dd>@n.Adresse</dd></div>
+                    <div><dt>Opgave</dt><dd>@n.LSSBeskrivelse</dd></div>
+                    <div><dt>Krav</dt><dd>@n.Krav</dd></div>
+                    <div><dt>Kolleger</dt><dd>@(n.AktiveTildelinger.Any(t => t.MedarbejderId != Model.Bruger.BrugerId) ? string.Join(", ", n.AktiveTildelinger.Where(t => t.MedarbejderId != Model.Bruger.BrugerId).Select(t => t.Medarbejder?.Navn)) : "Du er alene på vagten")</dd></div>
+                </dl>
+                <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=@Uri.EscapeDataString(n.Adresse)" target="_blank" rel="noopener noreferrer">Vis på kort</a>
+            }
+        </section>
+
+        <section id="vagter" class="forside-liste">
+            <h2>Dine kommende vagter</h2>
+            @if (o.Kommende.Count == 0) { <p class="text-muted">Her kommer dine vagter, når administratoren har sat dig på.</p> }
+            <ul>
+                @foreach (var v in o.Kommende)
+                {
+                    <li>
+                        <partial name="_VagtLinje" model="v" />
+                        <span class="vagt-note">@v.Virksomhed<br />@Dansk.OmTid(v.Starttid)</span>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <aside>
+        <section id="rapporter-mangler" class="sideboks">
+            <h2>Rapporter du mangler</h2>
+            @if (o.ManglerRapport.Count == 0) { <p class="text-muted mb-0">Du har skrevet alle dine rapporter.</p> }
+            <ul>
+                @foreach (var v in o.ManglerRapport)
+                {
+                    <li>
+                        <strong>@v.KundensOpgavebeskrivelse</strong>
+                        <span>@Dansk.Dato(v.Starttid, "dddd d. MMM"), @v.Virksomhed</span>
+                        <a asp-page="/VagtRapportSkr" asp-fragment="vagt-@v.Id">Skriv rapport</a>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="sideboks">
+            <h2>Din ferie og fridage</h2>
+            @if (o.Fravær.Count == 0) { <p class="text-muted mb-0">Du har ingen registreret fravær.</p> }
+            <ul>
+                @foreach (var f in o.Fravær) { <li><strong>@f.Type</strong><span>@Dansk.Periode(f)</span></li> }
+            </ul>
+        </section>
+
+        <partial name="_KontaktBoks" model="@("Kan du ikke møde på en vagt?")" />
+    </aside>
+</div>

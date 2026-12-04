@@ -1,5 +1,5 @@
 // Udviklet af Ahmad Jakob Meshal (US8)
-using Microsoft.Data.SqlClient; // Samme databasebibliotek som holdet bruger
+using System.Data.Common; // Fælles databaseklasser for SQL Server og MySQL
 
 namespace VagtLib // Samme navnerum som holdets klasser
 { // Start på navnerummet
@@ -15,7 +15,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
 
         public Rapportvisning? HentForKunde(int rapportId, int kundeId) // US8: "en side med den specifikke vagtrapport"
         { // Start på metoden
-            using (SqlConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
+            using (DbConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
             { // Start på using
                 conn.Open(); // Forbinder til databasen
                 string sql = @"SELECT r.VagtRapportId, r.BrugerId, r.Rapport, r.OprettetTidspunkt, m.Navn AS SkrevetAf, -- kolonnerne der hentes
@@ -28,11 +28,11 @@ namespace VagtLib // Samme navnerum som holdets klasser
                                JOIN Vagtbestilling b ON b.Id = v.VagtbestillingId -- kobler Vagtbestilling på
                                JOIN Bruger k ON k.BrugerId = b.KundeId -- kobler Bruger på
                                WHERE r.VagtRapportId = @RapportId AND b.KundeId = @KundeId"; // Sikkerhed: kun kundens egne rapporter
-                using (SqlCommand cmd = new SqlCommand(sql, conn)) // Laver kommandoen
+                using (DbCommand cmd = conn.LavKommando(sql)) // Laver kommandoen
                 { // Start på using
                     cmd.Parameters.AddWithValue("@RapportId", rapportId); // Rapportens nummer fra adressen
                     cmd.Parameters.AddWithValue("@KundeId", kundeId); // Kunden der er logget ind
-                    using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en
+                    using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en
                     { // Start på using
                         if (!r.Read()) // Ingen række fundet?
                         { // Start på if

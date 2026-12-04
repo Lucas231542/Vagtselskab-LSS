@@ -1,5 +1,5 @@
 // Udviklet af Ahmad Jakob Meshal (US2 og US3)
-using Microsoft.Data.SqlClient; // Samme databasebibliotek som holdet bruger
+using System.Data.Common; // Fælles databaseklasser for SQL Server og MySQL
 
 namespace VagtLib // Samme navnerum som holdets klasser
 { // Start på navnerummet
@@ -28,14 +28,14 @@ namespace VagtLib // Samme navnerum som holdets klasser
             Dictionary<int, Medarbejder> medarbejdere = new Dictionary<int, Medarbejder>(); // Medarbejderne efter id
             string filter = id == null ? "" : "AND m.BrugerId = @Id"; // Ekstra betingelse hvis vi kun skal have én
 
-            using (SqlConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
+            using (DbConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
             { // Start på using
                 conn.Open(); // Forbinder til databasen
 
                 // 1) Medarbejderne
                 string sql = $"SELECT m.BrugerId, m.Navn, m.Email, m.Brugernavn, m.Telefonnummer FROM Bruger m WHERE m.ErMedarbejder = 1 {filter} ORDER BY m.Navn"; // Kun brugere der er medarbejdere
-                using (SqlCommand cmd = LavKommando(sql, conn, id)) // Laver kommandoen
-                using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en
+                using (DbCommand cmd = LavKommando(sql, conn, id)) // Laver kommandoen
+                using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en
                 { // Start på using
                     while (r.Read()) // Én gang for hver medarbejder
                     { // Start på while
@@ -61,8 +61,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                          JOIN vagter v ON v.VagtId = t.VagtId -- kobler vagter på
                          JOIN Bruger m ON m.BrugerId = t.BrugerId -- kobler Bruger på
                          WHERE t.Status = 'Aktiv' AND m.ErMedarbejder = 1 {filter}"; // Kun aktive tildelinger
-                using (SqlCommand cmd = LavKommando(sql, conn, id)) // Laver kommandoen
-                using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en
+                using (DbCommand cmd = LavKommando(sql, conn, id)) // Laver kommandoen
+                using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en
                 { // Start på using
                     while (r.Read()) // Én gang for hver tildeling
                     { // Start på while
@@ -83,8 +83,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
 
                 // 3) Fravær (fridage og ferie)
                 sql = $"SELECT f.Id, f.MedarbejderId, f.Type, f.Startdato, f.Slutdato, f.Status FROM Fravaer f JOIN Bruger m ON m.BrugerId = f.MedarbejderId WHERE m.ErMedarbejder = 1 {filter}"; // Fravær for medarbejdere (evt. kun én)
-                using (SqlCommand cmd = LavKommando(sql, conn, id)) // Laver kommandoen
-                using (SqlDataReader r = cmd.ExecuteReader()) // Kører SQL'en
+                using (DbCommand cmd = LavKommando(sql, conn, id)) // Laver kommandoen
+                using (DbDataReader r = cmd.ExecuteReader()) // Kører SQL'en
                 { // Start på using
                     while (r.Read()) // Én gang for hvert fravær
                     { // Start på while
@@ -110,9 +110,9 @@ namespace VagtLib // Samme navnerum som holdets klasser
             return liste[id]; // Slår op på id
         } // Slut på metoden
 
-        private static SqlCommand LavKommando(string sql, SqlConnection conn, int? id) // Hjælpemetode der laver en kommando
+        private static DbCommand LavKommando(string sql, DbConnection conn, int? id) // Hjælpemetode der laver en kommando
         { // Start på metoden
-            SqlCommand cmd = new SqlCommand(sql, conn); // Ny kommando
+            DbCommand cmd = conn.LavKommando(sql); // Ny kommando
             if (id != null) // Skal der filtreres på én medarbejder?
             { // Start på if
                 cmd.Parameters.AddWithValue("@Id", id.Value); // Id'et sættes ind som parameter

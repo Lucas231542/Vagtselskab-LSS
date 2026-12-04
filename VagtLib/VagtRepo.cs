@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using VagtLib;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace Razor.Vagtselskab.Repositories
 {
@@ -19,7 +19,7 @@ namespace Razor.Vagtselskab.Repositories
         // Opret vagt
         public void Add(Vagt vagt)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
 
@@ -30,7 +30,7 @@ namespace Razor.Vagtselskab.Repositories
                 (@Virksomhed, @Dato, @StartTid,
                 @SlutTid, @Adresse, @KundensOpgaveBeskrivelse, @LSSBeskrivelse, @Krav, @AntalMedarbejder)";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (DbCommand cmd = conn.LavKommando(sql))
                 {
                     cmd.Parameters.AddWithValue("@VagtId", vagt.VagtId);
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);
@@ -51,17 +51,17 @@ namespace Razor.Vagtselskab.Repositories
         // Find vagt
         public Vagt GetById(int id)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
 
                 string sql = "SELECT * FROM Vagter WHERE VagtId = @VagtId";
 
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 
                     cmd.Parameters.AddWithValue("@VagtId", id);
 
-                    SqlDataReader reader = cmd.ExecuteReader();
+                    DbDataReader reader = cmd.ExecuteReader();
                     if (reader.Read())
                     {
                         Vagt vagt = new Vagt
@@ -88,7 +88,7 @@ namespace Razor.Vagtselskab.Repositories
         // Rediger vagt
         public void Update(Vagt vagt)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
 
@@ -105,7 +105,7 @@ namespace Razor.Vagtselskab.Repositories
                 Status = @Status
                 WHERE VagtId = @VagtId";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (DbCommand cmd = conn.LavKommando(sql))
                 {
                     cmd.Parameters.AddWithValue("@VagtId", vagt.VagtId);
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);
@@ -126,13 +126,13 @@ namespace Razor.Vagtselskab.Repositories
         // Slet vagt
         public void Delete(int id)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
 
                 string sql = "DELETE FROM Vagter WHERE VagtId = @VagtId";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (DbCommand cmd = conn.LavKommando(sql))
                 {
                     cmd.Parameters.AddWithValue("@VagtId", id);
                     cmd.ExecuteNonQuery();

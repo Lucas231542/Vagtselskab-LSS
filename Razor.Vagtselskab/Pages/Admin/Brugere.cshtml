@@ -1,0 +1,79 @@
+@page
+@using VagtLib
+@model Razor.Vagtselskab.Pages.Admin.BrugereModel
+@{ ViewData["Title"] = "Medarbejdere og kunder"; }
+
+<h1 class="h3 mb-1">Medarbejdere og kunder</h1>
+<p class="text-muted mb-4">Opret nye brugere, og se dem der allerede findes.</p>
+
+@if (!string.IsNullOrEmpty(Model.Besked)) { <div class="alert alert-success" role="status">@Model.Besked</div> }
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card"><div class="card-body">
+            <h2 class="h5 mb-3">Opret ny bruger</h2>
+            <form method="post">
+                <fieldset class="mb-3">
+                    <legend class="form-label fs-6">Hvem vil du oprette?</legend>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="Ny.Type" value="@Brugertype.Medarbejder" id="typeMedarbejder" />
+                        <label class="form-check-label" for="typeMedarbejder">Medarbejder</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" asp-for="Ny.Type" value="@Brugertype.Kunde" id="typeKunde" />
+                        <label class="form-check-label" for="typeKunde">Kunde</label>
+                    </div>
+                    <div><span asp-validation-for="Ny.Type" class="text-danger small felt-fejl"></span></div>
+                </fieldset>
+                <div class="mb-1">
+                    <label asp-for="Ny.Navn" class="form-label">Navn (virksomhedens navn for kunder)</label>
+                    <input asp-for="Ny.Navn" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Ny.Navn" class="text-danger small felt-fejl"></span>
+                </div>
+                <div class="mb-1">
+                    <label asp-for="Ny.Email" class="form-label">E-mail</label>
+                    <input asp-for="Ny.Email" type="email" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Ny.Email" class="text-danger small felt-fejl"></span>
+                </div>
+                <div class="mb-1">
+                    <label asp-for="Ny.Telefonnummer" class="form-label">Telefonnummer</label>
+                    <input asp-for="Ny.Telefonnummer" type="tel" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Ny.Telefonnummer" class="text-danger small felt-fejl"></span>
+                </div>
+                <div class="mb-1">
+                    <label asp-for="Ny.Brugernavn" class="form-label">Brugernavn</label>
+                    <input asp-for="Ny.Brugernavn" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Ny.Brugernavn" class="text-danger small felt-fejl"></span>
+                </div>
+                <div class="mb-1">
+                    <label asp-for="Ny.Adgangskode" class="form-label">Adgangskode (mindst 8 tegn)</label>
+                    <input asp-for="Ny.Adgangskode" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Ny.Adgangskode" class="text-danger small felt-fejl"></span>
+                </div>
+                <button type="submit" class="btn btn-dark">Opret bruger</button>
+            </form>
+        </div></div>
+    </div>
+
+    <div class="col-lg-7">
+        @foreach (var (titel, liste) in new[] { ("Medarbejdere", Model.Medarbejdere), ("Kunder", Model.Kunder) })
+        {
+            <h2 class="h5">@titel (@liste.Count)</h2>
+            <div class="table-responsive mb-4">
+                <table class="table table-sm align-middle">
+                    <thead><tr><th>Navn</th><th>E-mail</th><th>Telefon</th><th>Brugernavn</th></tr></thead>
+                    <tbody>
+                        @foreach (var b in liste)
+                        {
+                            <tr><td>@b.Navn</td><td>@b.Email</td><td class="text-nowrap">@b.Telefonnummer</td><td>@b.Brugernavn</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

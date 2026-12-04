@@ -1,0 +1,158 @@
+@* Landing page: vises på forsiden, når ingen er logget ind. Alle vagter og navne her er eksempler. *@
+@{
+    bool loggetInd = Context.Session.ErLoggetInd(); // Så vises en knap til ens eget overblik i stedet for login
+}
+
+@* 1. Toppen *@
+<section class="forside-top">
+    <div class="container forside-top-grid">
+        <div>
+            <h1>Styr på hver vagt, <span class="guld">døgnet rundt</span></h1>
+            <p class="forside-intro">
+                A.S.O.S (Administrative Security Ordering System) samler vagtplan, bemanding og vagtrapporter ét sted,
+                for administratoren, medarbejderen og kunden.
+            </p>
+            <div class="forside-knapper">
+                @if (loggetInd) { <a class="btn btn-guld btn-lg" asp-page="/Dashboard">Gå til dit overblik</a> }
+                else { <a class="btn btn-guld btn-lg" asp-page="/Login">Log ind</a> }
+                <a class="btn btn-outline-light btn-lg" href="#funktioner">Se funktionerne</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* 2. Funktionerne *@
+<section id="funktioner" class="container landing-sektion">
+    <h2>Det kan du i programmet</h2>
+
+    <div class="funktion">
+        <div>
+            <h3>Se straks, hvor der mangler folk</h3>
+            <p>Vagtlisten viser dag, tidsrum, virksomhed og adresse. Hver vagt viser, hvor mange pladser der er besat, så en ubemandet aften ikke bliver overset.</p>
+        </div>
+        <figure class="skaerm" aria-label="Eksempel på vagtlisten">
+            <ul>
+                <li><span><strong>Dørmand fredag aften</strong><small>Fredag 22:00 – 03:00</small></span><span class="vagt-status mangler"><partial name="_Pladser" model="(1, 2)" />Mangler 1</span></li>
+                <li><span><strong>Koncert</strong><small>Lørdag 16:00 – 23:00</small></span><span class="vagt-status"><partial name="_Pladser" model="(4, 4)" />Fuldt bemandet</span></li>
+                <li><span><strong>Julekoncert</strong><small>Lørdag 15:00 – 23:30</small></span><span class="vagt-status mangler"><partial name="_Pladser" model="(0, 3)" />Mangler 3</span></li>
+            </ul>
+        </figure>
+    </div>
+
+    <div class="funktion funktion-vendt">
+        <div>
+            <h3>Tildel kun dem, der kan</h3>
+            <p>Når du bemander en vagt, kan du kun vælge medarbejdere, der er ledige. Programmet tager højde for andre vagter, fridage og ferie. Bliver nogen forhindret, fjerner du dem fra vagten igen.</p>
+        </div>
+        <figure class="skaerm" aria-label="Eksempel på tildeling af medarbejdere">
+            <ul>
+                <li><span><strong>Emma N.</strong></span><span class="maerke ledig">Ledig</span></li>
+                <li><span><strong>Rasmus K.</strong></span><span class="maerke ledig">Ledig</span></li>
+                <li class="daempet"><span><strong>Jonas P.</strong></span><span class="maerke">Ferie</span></li>
+                <li class="daempet"><span><strong>Mikkel H.</strong></span><span class="maerke">Anden vagt</span></li>
+            </ul>
+        </figure>
+    </div>
+
+    <div class="funktion">
+        <div>
+            <h3>Rapporten når frem til kunden</h3>
+            <p>Medarbejderen skriver vagtrapporten i programmet. Kunden finder den under sine egne vagter og kan læse, hvad der skete, og hvem der har skrevet det.</p>
+        </div>
+        <figure class="skaerm skaerm-rapport" aria-label="Eksempel på en vagtrapport">
+            <p class="skaerm-titel">Vagtrapport</p>
+            <p class="skaerm-fakta">Nattevagt på lager, 22:00 – 06:00<br />Skrevet af Sara A.</p>
+            <p>Rolig nat. Ved runderingen kl. 02.10 stod porten ved rampe 3 på klem. Den blev lukket og låst, og der var ingen tegn på indbrud.</p>
+        </figure>
+    </div>
+
+    <div class="funktion funktion-vendt">
+        <div>
+            <h3>Opret kunder og medarbejdere</h3>
+            <p>Administratoren opretter nye brugere på få felter. Nye medarbejdere kan sættes på vagt med det samme, og nye kunder kan logge ind og følge deres vagter.</p>
+        </div>
+        <figure class="skaerm" aria-label="Eksempel på oprettelse af en bruger">
+            <div class="skaerm-valg"><span class="valgt">Medarbejder</span><span>Kunde</span></div>
+            <dl class="skaerm-felter">
+                <div><dt>Navn</dt><dd>Line T.</dd></div>
+                <div><dt>E-mail</dt><dd>line@eksempel.dk</dd></div>
+                <div><dt>Brugernavn</dt><dd>linet</dd></div>
+            </dl>
+        </figure>
+    </div>
+</section>
+
+@* 3. Forløbet, én kolonne pr. rolle *@
+<section id="forloeb" class="landing-baand">
+    <div class="container landing-sektion">
+        <h2>Fra vagtplan til vagtrapport</h2>
+        <div class="forloeb-grid">
+            <article>
+                <p class="forloeb-tid">Før vagten</p>
+                <h3>Administrator</h3>
+                <ul>
+                    <li>Ser alle vagter, og hvilke der mangler bemanding</li>
+                    <li>Tildeler og fjerner medarbejdere</li>
+                    <li>Opretter medarbejdere og kunder</li>
+                </ul>
+            </article>
+            <article>
+                <p class="forloeb-tid">På vagten</p>
+                <h3>Medarbejder</h3>
+                <ul>
+                    <li>Ser sine egne vagter med tid og virksomhed</li>
+                    <li>Skriver vagtrapporten på vagten</li>
+                </ul>
+            </article>
+            <article>
+                <p class="forloeb-tid">Efter vagten</p>
+                <h3>Kunde</h3>
+                <ul>
+                    <li>Følger sine bestilte vagter</li>
+                    <li>Ser hvem der kommer, når LSS har bekræftet</li>
+                    <li>Læser rapporten om, hvad der skete</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* 4. Spørgsmål og svar *@
+<section id="spoergsmaal" class="container landing-sektion spoergsmaal">
+    <h2>Spørgsmål og svar</h2>
+    <div>
+        <details open>
+            <summary>Hvordan får jeg et login?</summary>
+            <p>Administratoren hos LSS opretter dig som kunde eller medarbejder og giver dig brugernavn og adgangskode. Mangler du et login, så kontakt os på @Kontakt.Telefon.</p>
+        </details>
+        <details>
+            <summary>Hvornår kan jeg læse vagtrapporten?</summary>
+            <p>Så snart medarbejderen har skrevet den. Den ligger under "Mine bestilte vagter".</p>
+        </details>
+        <details>
+            <summary>Kan jeg se, hvem der kommer?</summary>
+            <p>Ja. Når LSS har bekræftet din bestilling, kan du se navnene på de medarbejdere, der er sat på vagten.</p>
+        </details>
+        <details>
+            <summary>Kan andre kunder læse mine rapporter?</summary>
+            <p>Nej. En kunde kan kun åbne rapporter fra sine egne vagter.</p>
+        </details>
+        <details>
+            <summary>Kan en medarbejder blive sat på to vagter samtidig?</summary>
+            <p>Nej. Programmet afviser tildelingen, hvis medarbejderen har en anden vagt, fridag eller ferie i tidsrummet.</p>
+        </details>
+    </div>
+</section>
+
+@* 5. Kontakt *@
+<section id="kontakt" class="landing-slut">
+    <div class="container">
+        <img src="~/img/lss-emblem.png" alt="" width="96" height="91" />
+        <h2>Kontakt LSS</h2>
+        <p class="landing-kontakt">
+            <a href="@Kontakt.TelefonLink">@Kontakt.Telefon</a>
+            <a href="@Kontakt.EmailLink">@Kontakt.Email</a>
+        </p>
+        <p class="mb-0">Har du brug for en vagt, eller mangler du et login? Ring eller skriv til os.</p>
+    </div>
+</section>

@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using System.Data.Common;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,7 +10,7 @@ namespace VagtLib
         private readonly DBConnecter _db = new DBConnecter();
 
 
-        public Bruger LavBruger(SqlDataReader r)
+        public Bruger LavBruger(DbDataReader r)
         // Hjælpemetode: Laver en række fra databasen om til et bruger-objekt
         // Skrives en gang bruges 3 steder (GetAll, GetById, Login) Undgå at gentage kode
         {
@@ -33,12 +33,12 @@ namespace VagtLib
         {
             List<Bruger> brugere = new List<Bruger>();
 
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = "SELECT BrugerId, Navn, Email, Brugernavn, Adgangskode, Telefonnummer, ErLeder, ErMedarbejder, ErKunde FROM Bruger";
-                SqlCommand cmd = new SqlCommand(sql, conn);
-                SqlDataReader r = cmd.ExecuteReader();
+                DbCommand cmd = conn.LavKommando(sql);
+                DbDataReader r = cmd.ExecuteReader();
 
                 while (r.Read())
                 {
@@ -53,14 +53,14 @@ namespace VagtLib
         // Read: Hent en bruger ud fra id 
         public Bruger? GetById(int brugerId)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql =
                     "SELECT BrugerId, Navn, Email, Brugernavn, Adgangskode, Telefonnummer, ErLeder, ErMedarbejder, ErKunde FROM Bruger WHERE  BrugerId = @brugerId";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@BrugerId", brugerId);
-                SqlDataReader r = cmd.ExecuteReader();
+                DbDataReader r = cmd.ExecuteReader();
 
                 if (r.Read())
                 {
@@ -74,15 +74,15 @@ namespace VagtLib
         // Read: Tjek brugernavn og adgangskode ved Login
         public Bruger? Login(string brugernavn, string adgangskode)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql =
                     "SELECT BrugerId, Navn, Email, Brugernavn, Adgangskode, Telefonnummer, ErLeder, ErMedarbejder, ErKunde FROM Bruger WHERE Brugernavn = @Brugernavn AND Adgangskode = @Adgangskode ";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@Brugernavn", brugernavn);
                 cmd.Parameters.AddWithValue("@Adgangskode", adgangskode);
-                SqlDataReader r = cmd.ExecuteReader();
+                DbDataReader r = cmd.ExecuteReader();
 
                 if (r.Read())
                 {
@@ -98,12 +98,12 @@ namespace VagtLib
 
         public void Opret(Bruger bruger)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = " INSERT INTO Bruger (Navn, Email, Brugernavn, Adgangskode, Telefonnummer, ErLeder, ErMedarbejder, ErKunde)" +
                              "VALUES (@Navn, @Email, @Brugernavn, @Adgangskode, @Telefonnummer, @ErLeder, @ErMedarbejder, @ErKunde)";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@Navn", bruger.Navn);
                 cmd.Parameters.AddWithValue("@Email", bruger.Email);
                 cmd.Parameters.AddWithValue("@Brugernavn", bruger.Brugernavn);
@@ -120,13 +120,13 @@ namespace VagtLib
 
         public void Update(Bruger bruger)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = "UPDATE Bruger SET Navn = @Navn, Email = @Email, Brugernavn = @Brugernavn," +
                              "Adgangskode = @Adgangskode, Telefonnummer = @Telefonnummer, ErLeder = @ErLeder, ErMedarbejder = @ErMedarbejder, ErKunde = @ErKunde" +
                              "WHERE BrugerId = @BrugerId";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@Navn", bruger.Navn);
                 cmd.Parameters.AddWithValue("@Email", bruger.Email);
                 cmd.Parameters.AddWithValue("@Brugernavn", bruger.Brugernavn);
