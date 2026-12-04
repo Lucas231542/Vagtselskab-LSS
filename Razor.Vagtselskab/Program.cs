@@ -1,4 +1,4 @@
-using VagtLib.Lib;
+using VagtLib;
 using Razor.Vagtselskab.Repositories;
 
 
@@ -16,8 +16,8 @@ builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 var connectionString = builder.Configuration["DefaultConnection"];
 
-builder.Services.AddScoped<DBConnecter>(serviceProvider =>
-    new DBConnecter());
+//builder.Services.AddScoped<DBConnecter>(serviceProvider =>
+//    new DBConnecter());
 
 builder.Services.AddScoped<VagtRepo>();
 var app = builder.Build();
