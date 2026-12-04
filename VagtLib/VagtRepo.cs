@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using VagtLib;
 using Microsoft.EntityFrameworkCore;
-using VagtLib.Lib;
 using Microsoft.Data.SqlClient;
 
 namespace Razor.Vagtselskab.Repositories
@@ -52,7 +51,7 @@ namespace Razor.Vagtselskab.Repositories
                 }
             }
         }
-         
+
 
         // Find vagt
         public Vagt GetById(int id)
@@ -83,17 +82,19 @@ namespace Razor.Vagtselskab.Repositories
                                 Krav = reader.GetString(8),
                                 AntalMedarbejder = reader.GetInt32(9)
                             };
-                            return vagt;
+                            return vagt; 
+                        
 
-                            );
+                            
                         }
                     }
                 }
             }
+        
 
             return null;
         }
-        } 
+        
 
 
         // Rediger vagt
