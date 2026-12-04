@@ -48,7 +48,7 @@ namespace Razor.Vagtselskab.Repositories
                 }
             }
         }
-
+         
 
         // Find vagt
         public Vagt GetById(int id)

@@ -14,7 +14,7 @@ CREATE TABLE Vagter
     SlutTid DATETIME NOT NULL,
     Adresse NVARCHAR(200),
     KundensOpgaveBeskrivelse NVARCHAR(MAX),
-    LSSBeskrivelse NVARCHAR(MAX),
+    LSSBeskrivelse NVARCHAR(MAX), 
     Krav NVARCHAR(MAX),
     AntalMedarbejder INT
 );
