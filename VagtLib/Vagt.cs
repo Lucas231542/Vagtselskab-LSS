@@ -1,15 +1,11 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+
 
 namespace VagtLib
 {
 
     public class Vagt
     {
-    public Vagt()
-        {
-        }
         //properties
         public int VagtId { get; set; }
         public DateTime StartTid { get; set; }
@@ -21,11 +17,26 @@ namespace VagtLib
 
         public string Krav { get; set; }
         public int AntalMedarbejder { get; set; }
+        public Vagt()
+        {
+        }
 
-
-        public Vagt(int vagtId, DateTime startTid, DateTime slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
+        // Konstrutør til oprettelse af en ny vagt
+        public Vagt(DateTime startTid, DateTime slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
         {
             //tildeling af værdier 
+            StartTid = startTid;
+            SlutTid = slutTid;
+            Adresse = adresse;
+            KundensOpgaveBeskrivelse = kundensOpgaveBeskrivelse;
+            Virksomhed = virksomhed; 
+            LSSBeskrivelse = lSSBeskrivelse;
+            Krav = krav;
+            AntalMedarbejder = antalMedarbejder;
+        }
+        // Konstruktør til hentning af en eksisterende vagt 
+        public Vagt(int vagtId, DateTime startTid, DateTime slutTid, string adresse, string kundensOpgaveBeskrivelse, string virksomhed, string lSSBeskrivelse, string krav, int antalMedarbejder)
+        {
             VagtId = vagtId;
             StartTid = startTid;
             SlutTid = slutTid;
@@ -36,6 +47,7 @@ namespace VagtLib
             Krav = krav;
             AntalMedarbejder = antalMedarbejder;
         }
+
     }
 }
 

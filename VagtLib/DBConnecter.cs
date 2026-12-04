@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+﻿
+using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.UserSecrets;
 using System;
@@ -36,6 +37,6 @@ namespace VagtLib
 
             private void DisconnectFromDB()
             { _conn.Close(); }
-        }
     }
+}
 

@@ -3,32 +3,38 @@ using System.Collections.Generic;
 using System.Text;
 using VagtLib;
 using Microsoft.EntityFrameworkCore;
+using VagtLib.Lib;
 using Microsoft.Data.SqlClient;
 
 namespace Razor.Vagtselskab.Repositories
 {
     public class VagtRepo : IVagtRepo
     {
-        private readonly DBConnecter _db = new DBConnecter();
+        private readonly DBConnecter _dbConnecter;
 
         public VagtRepo(DBConnecter dbConnecter)
         {
-            _db = dbConnecter;
+            _dbConnecter = dbConnecter;
         }
+        
 
         // Opret vagt
-        public void Add(Vagt vagt)
+        public int Add(Vagt vagt)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (SqlConnection conn = _dbConnecter.GetConnection())
             {
                 conn.Open();
 
                 string sql = @"INSERT INTO Vagter
-                (Virksomhed, StartTid,
-                SlutTid, Adresse, KundensOpgaveBeskrivelse, LSSBeskrivelse, Krav, AntalMedarbejder)
-                VALUES
-                (@Virksomhed, @StartTid,
-                @SlutTid, @Adresse, @KundensOpgaveBeskrivelse, @LSSBeskrivelse, @Krav, @AntalMedarbejder)";
+        (Virksomhed, StartTid, SlutTid, Adresse,
+        KundensOpgaveBeskrivelse, LSSBeskrivelse, Krav,
+        AntalMedarbejder)
+        VALUES
+        (@Virksomhed, @StartTid, @SlutTid, @Adresse,
+        @KundensOpgaveBeskrivelse, @LSSBeskrivelse, @Krav,
+        @AntalMedarbejder);
+
+        SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
                 using (SqlCommand cmd = new SqlCommand(sql, conn))
                 {
@@ -42,15 +48,16 @@ namespace Razor.Vagtselskab.Repositories
                     cmd.Parameters.AddWithValue("@Krav", vagt.Krav);
                     cmd.Parameters.AddWithValue("@AntalMedarbejder", vagt.AntalMedarbejder);
 
-                    cmd.ExecuteNonQuery();
+                    return (int)cmd.ExecuteScalar();
                 }
             }
         }
+         
 
         // Find vagt
         public Vagt GetById(int id)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (SqlConnection conn = _dbConnecter.GetConnection())
             {
                 conn.Open();
 
@@ -78,19 +85,21 @@ namespace Razor.Vagtselskab.Repositories
                             };
                             return vagt;
 
+                            );
                         }
                     }
                 }
-
-                return null;
             }
+
+            return null;
+        }
         } 
-                
+
 
         // Rediger vagt
         public void Update(Vagt vagt)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (SqlConnection conn = _dbConnecter.GetConnection())
             {
                 conn.Open();
 
@@ -126,16 +135,16 @@ namespace Razor.Vagtselskab.Repositories
         // Slet vagt
         public void Delete(int id)
         {
-            using (SqlConnection conn = _db.GetConnection())
+            using (SqlConnection conn = _dbConnecter.GetConnection())
             {
                 conn.Open();
 
                 string sql = "DELETE FROM Vagter WHERE VagtId = @VagtId";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (SqlCommand cmd = new SqlCommand(sql, conn)) 
                 {
-                    cmd.Parameters.AddWithValue("@VagtId", id);
-                    cmd.ExecuteNonQuery();
+                    cmd.Parameters.AddWithValue("@VagtId", id); 
+                    cmd.ExecuteNonQuery(); 
                 }
             }
         }
