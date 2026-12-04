@@ -51,7 +51,15 @@ namespace Razor.Vagtselskab.Pages
 
         public IActionResult OnPostSkrivRapport(int vagtId, string rapport)
         {
-        if (!ModelState.IsValid)
+            if (string.IsNullOrWhiteSpace(rapport))
+            {
+                ModelState.AddModelError($"rapport_{vagtId}", "Rapporten må ikke være tom.");
+            }
+        else if (rapport.Length < 40)
+            {
+                ModelState.AddModelError($"rapport_{vagtId}", "Rapporten skal være mindst 40 tegn lang.");
+            }
+            if (!ModelState.IsValid)
             {
                 int brugerId = HttpContext.Session.GetInt32("BrugerId").Value;
                 Vagter = _tildeleVagtRepo.HentMineVagter(brugerId);

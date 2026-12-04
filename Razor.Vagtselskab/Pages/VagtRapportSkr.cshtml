@@ -10,6 +10,8 @@
     <p class="lead">Her kan du skrive rapporter for dine vagter.</p>
 </div>
 
+
+
 @if (Model.Vagter.Count == 0)
 {
     <p>Du er ikke tilmeldt nogen vagter endnu.</p>
@@ -50,7 +52,7 @@ else
                                              class="form-control"
                                              rows="6"
                                              placeholder="Skriv din vagtrapport her..."></textarea>
-                            @* <span asp-validation-for="VagtRapport.Rapport" class="text-danger"></span> *@
+                            <span class="text-danger"> @Html.ValidationMessage($"rapport_{vagt.VagtId}")</span>
                                </div>
                         
                 
