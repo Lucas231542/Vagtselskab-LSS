@@ -45,8 +45,12 @@ else
                                value="@vagt.VagtId" />
                                <div class="mb-3">
                                    <label class="form-label fw-bold">Vagtrapport</label>
-                                    <textarea asp-for="VagtRapport.Rapport" class="form-control"rows="6"placeholder="Skriv din vagtrapport her..."></textarea>
-                            <span asp-validation-for="VagtRapport.Rapport" class="text-danger"></span>
+                                   @*  <textarea asp-for="VagtRapport.Rapport" class="form-control"rows="6"placeholder="Skriv din vagtrapport her..."></textarea> *@
+                                   <textarea name="rapport"
+                                             class="form-control"
+                                             rows="6"
+                                             placeholder="Skriv din vagtrapport her..."></textarea>
+                            @* <span asp-validation-for="VagtRapport.Rapport" class="text-danger"></span> *@
                                </div>
                         
                 

@@ -49,7 +49,7 @@ namespace Razor.Vagtselskab.Pages
             return Page();
         }
 
-        public IActionResult OnPostSkrivRapport(int vagtId)
+        public IActionResult OnPostSkrivRapport(int vagtId, string rapport)
         {
         if (!ModelState.IsValid)
             {
@@ -57,14 +57,14 @@ namespace Razor.Vagtselskab.Pages
                 Vagter = _tildeleVagtRepo.HentMineVagter(brugerId);
                 return Page();
             }
-            VagtRapport reapport = new VagtRapport
+            VagtRapport nyrapport = new VagtRapport
             {
-                Rapport = VagtRapport.Rapport,
+                Rapport = rapport,
                 VagtId = vagtId,
                 BrugerId = HttpContext.Session.GetInt32("BrugerId").Value
             };
 
-            _vagtRapportRepo.CreateVagtRapport(VagtRapport);
+            _vagtRapportRepo.CreateVagtRapport(nyrapport);
 
             return RedirectToPage();
         }

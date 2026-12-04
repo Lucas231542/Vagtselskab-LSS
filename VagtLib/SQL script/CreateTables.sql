@@ -33,7 +33,7 @@ vagtId int not null,
 BrugerId int not null,
 Rapport varchar(500) not null,
 Foreign Key (BrugerId) references Bruger(BrugerId),
-Foreign Key (vagtId) references vagter(vagtId),
+Foreign Key (vagtId) references vagter(vagtId)
 
 )
 
@@ -45,6 +45,5 @@ CREATE TABLE Tilmelding
     FOREIGN KEY (VagtId) REFERENCES Vagter(VagtId),
     FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId),
 );
-
 
 
