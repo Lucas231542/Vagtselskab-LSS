@@ -7,6 +7,7 @@ DELETE FROM Vagter;
 DELETE FROM Bruger;
 DBCC CHECKIDENT ('Bruger', RESEED, 0);
 DBCC CHECKIDENT ('Vagter', RESEED, 0);
+DBCC CHECKIDENT ('VagtRapport', RESEED, 0);
 
 INSERT INTO Bruger
 (Navn, Email, Brugernavn, Adgangskode, Telefonnummer, ErLeder, ErMedarbejder, ErKunde)
@@ -55,6 +56,7 @@ VALUES
 'Konflikthåndtering',
 2
 );
+
 INSERT INTO VagtRapport
 (VagtId, BrugerId, Rapport)
 VALUES
@@ -85,3 +87,6 @@ VALUES
 (2,3),
 (2,4),
 (3,2);
+
+
+Select * From vagtRapport

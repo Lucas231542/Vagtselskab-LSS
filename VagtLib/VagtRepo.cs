@@ -66,6 +66,23 @@ namespace Razor.Vagtselskab.Repositories
                 {
                     cmd.Parameters.AddWithValue("@VagtId", id);
 
+                    //using (SqlDataReader reader = cmd.ExecuteReader())
+                    //{
+                    //    if (reader.Read())
+                    //    {
+                    //        Vagt vagt = new Vagt
+                    //        {
+                    //            VagtId = reader.GetInt32(0),
+                    //            StartTid = reader.GetDateTime(2),
+                    //            SlutTid = reader.GetDateTime(3),
+                    //            Adresse = reader.GetString(4),
+                    //            KundensOpgaveBeskrivelse = reader.GetString(5),
+                    //            Virksomhed = reader.GetString(6),
+                    //            LSSBeskrivelse = reader.GetString(7),
+                    //            Krav = reader.GetString(8),
+                    //            AntalMedarbejder = reader.GetInt32(9)
+                    //        };
+                    //        return vagt; 
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
@@ -85,15 +102,15 @@ namespace Razor.Vagtselskab.Repositories
                             return vagt; 
                         
 
-                            
-                        }
-                    }
+
+                }
+                    return null;
                 }
             }
         
 
-            return null;
-        }
+            
+        
         
 
 
