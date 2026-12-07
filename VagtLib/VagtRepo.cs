@@ -99,14 +99,17 @@ namespace Razor.Vagtselskab.Repositories
                                 Krav = reader.GetString(7),
                                 AntalMedarbejder = reader.GetInt32(8)
                             };
-                            return vagt; 
-                        
+                            return vagt;
 
 
+
+                        }
+                        return null;
+                    }
                 }
-                    return null;
-                }
+
             }
+        }
         
 
             
