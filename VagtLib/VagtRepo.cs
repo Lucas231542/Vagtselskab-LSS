@@ -73,14 +73,14 @@ namespace Razor.Vagtselskab.Repositories
                             Vagt vagt = new Vagt
                             {
                                 VagtId = reader.GetInt32(0),
-                                StartTid = reader.GetDateTime(2),
-                                SlutTid = reader.GetDateTime(3),
-                                Adresse = reader.GetString(4),
-                                KundensOpgaveBeskrivelse = reader.GetString(5),
-                                Virksomhed = reader.GetString(6),
-                                LSSBeskrivelse = reader.GetString(7),
-                                Krav = reader.GetString(8),
-                                AntalMedarbejder = reader.GetInt32(9)
+                                StartTid = reader.GetDateTime(1),
+                                SlutTid = reader.GetDateTime(2),
+                                Adresse = reader.GetString(3),
+                                KundensOpgaveBeskrivelse = reader.GetString(4),
+                                Virksomhed = reader.GetString(5),
+                                LSSBeskrivelse = reader.GetString(6),
+                                Krav = reader.GetString(7),
+                                AntalMedarbejder = reader.GetInt32(8)
                             };
                             return vagt; 
                         
@@ -113,7 +113,6 @@ namespace Razor.Vagtselskab.Repositories
                 LSSBeskrivelse = @LSSBeskrivelse,
                 Krav = @Krav,
                 AntalMedarbejder = @AntalMedarbejder
-                Status = @Status
                 WHERE VagtId = @VagtId";
 
                 using (SqlCommand cmd = new SqlCommand(sql, conn))

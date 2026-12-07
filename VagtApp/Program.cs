@@ -1,7 +1,6 @@
 ﻿
 using System;
 using VagtLib;
-using VagtLib.Lib;
 using Razor.Vagtselskab.Repositories;
 
 class Program
