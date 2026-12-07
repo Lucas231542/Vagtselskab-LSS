@@ -36,11 +36,13 @@ namespace Razor.Vagtselskab.Pages
             if (brugerId == null)
             {
                 // Redirect to Login page or handle the case when BrugerId is not found in session
+                TempData["ErrorMessage"] = "Login er krævet for adgang";
                 return RedirectToPage("/Login");
 
             }
             if (!ErMedarbejder())
         {
+                TempData["ErrorMessage"] = $"Du har ikke adgang til denne side.";
                 return RedirectToPage("/Index");
         }
 
