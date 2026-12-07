@@ -29,7 +29,9 @@ namespace VagtLib
                     VagtRapport vagtRapport = new VagtRapport
                     {
                         VagtRapportId = reader.GetInt32(0),
-                        Rapport = reader.GetString(1)
+                        VagtId = reader.GetInt32(1),
+                        BrugerId = reader.GetInt32(2),
+                        Rapport = reader.GetString(3)
                     };
                     vagtRapporter.Add(vagtRapport);
                 }
@@ -54,7 +56,9 @@ namespace VagtLib
                     VagtRapport vagtRapport = new VagtRapport
                     {
                         VagtRapportId = reader.GetInt32(0),
-                        Rapport = reader.GetString(1)
+                        VagtId = reader.GetInt32(1),
+                        BrugerId = reader.GetInt32(2),
+                        Rapport = reader.GetString(3)
                     };
                     return vagtRapport;
                 }
