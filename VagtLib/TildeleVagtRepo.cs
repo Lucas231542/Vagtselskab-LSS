@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.Data.SqlClient;
 
 namespace VagtLib
 {
@@ -14,28 +15,29 @@ namespace VagtLib
             using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
-                string sql = @"SELECT v.VagtId, v.StartTid, v.SlutTid, v.Adresse, v.KundensOpgaveBeskrivelse, v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder
+                string sql = @"SELECT v.VagtId, v.Dato, v.StartTid, v.SlutTid, v.Adresse, v.KundensOpgaveBeskrivelse, v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder
                              FROM Vagter v
                              JOIN Tilmelding t ON v.VagtId = t.VagtId
                              WHERE t.BrugerId = @BrugerId
                              ORDER BY v.startTid";
                 DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@BrugerId", brugerId);
-                using (SqlDataReader r = cmd.ExecuteReader())
+                using (DbDataReader r = cmd.ExecuteReader())
                 {
                     while (r.Read())
                     {
                         liste.Add(new Vagt
                         {
                             VagtId = r.GetInt32(0),
-                            StartTid = r.GetDateTime(1),
-                            SlutTid = r.GetDateTime(2),
-                            Adresse = r.GetString(3),
-                            KundensOpgaveBeskrivelse = r.GetString(4),
-                            Virksomhed = r.GetString(5),
-                            LSSBeskrivelse = r.GetString(6),
-                            Krav = r.GetString(7),
-                            AntalMedarbejder = r.GetInt32(8)
+                            Dato = r.GetDateTime(1),
+                            StartTid = r.GetDateTime(2),
+                            SlutTid = r.GetDateTime(3),
+                            Adresse = r.GetString(4),
+                            KundensOpgaveBeskrivelse = r.GetString(5),
+                            Virksomhed = r.GetString(6),
+                            LSSBeskrivelse = r.GetString(7),
+                            Krav = r.GetString(8),
+                            AntalMedarbejder = r.GetInt32(9)
                         });
                     }
                 }

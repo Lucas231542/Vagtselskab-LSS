@@ -43,7 +43,8 @@ namespace Razor.Vagtselskab.Pages
                 return NotFound();
             }
 
-           eksisterendeVagt.Virksomhed = Vagt.Virksomhed;  
+           eksisterendeVagt.Virksomhed = Vagt.Virksomhed;
+            eksisterendeVagt.Dato = Vagt.Dato;
             eksisterendeVagt.StartTid = Vagt.StartTid;
             eksisterendeVagt.SlutTid = Vagt.SlutTid;
             eksisterendeVagt.Adresse = Vagt.Adresse;

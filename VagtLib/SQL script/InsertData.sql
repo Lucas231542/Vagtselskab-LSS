@@ -22,9 +22,10 @@ VALUES
 
 ('Dansk Industri', 'kontakt@danskindustri.dk', 'kunde1', '1234', '32116677', 0, 0, 1);
 INSERT INTO Vagter
-(StartTid, SlutTid, Adresse, KundensOpgaveBeskrivelse, Virksomhed, LSSbeskrivelse, Krav, AntalMedarbejder)
+(Dato, StartTid, SlutTid, Adresse, KundensOpgaveBeskrivelse, Virksomhed, LSSbeskrivelse, Krav, AntalMedarbejder)
 VALUES
 (
+'2026-12-01',
 '2026-12-01 08:00:00',
 '2026-12-01 16:00:00',
 'Nørregade 15, Næstved',
@@ -36,6 +37,7 @@ VALUES
 ),
 
 (
+'2026-12-05',
 '2026-12-05 16:00:00',
 '2026-12-05 23:00:00',
 'Arena Næstved',
@@ -47,6 +49,7 @@ VALUES
 ),
 
 (
+'2026-12-10',
 '2026-12-10 18:00:00',
 '2026-12-11 02:00:00',
 'Grønnegade 8, Næstved',
