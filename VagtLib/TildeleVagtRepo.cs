@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using System.Data.Common;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,7 +11,7 @@ namespace VagtLib
         public List<Vagt> HentMineVagter(int brugerId)
         {
             List<Vagt> liste = new List<Vagt>();
-            using (SqlConnection conn = _db.GetConnection())
+            using (DbConnection conn = _db.GetConnection())
             {
                 conn.Open();
                 string sql = @"SELECT v.VagtId, v.StartTid, v.SlutTid, v.Adresse, v.KundensOpgaveBeskrivelse, v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder
@@ -19,7 +19,7 @@ namespace VagtLib
                              JOIN Tilmelding t ON v.VagtId = t.VagtId
                              WHERE t.BrugerId = @BrugerId
                              ORDER BY v.startTid";
-                SqlCommand cmd = new SqlCommand(sql, conn);
+                DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@BrugerId", brugerId);
                 using (SqlDataReader r = cmd.ExecuteReader())
                 {

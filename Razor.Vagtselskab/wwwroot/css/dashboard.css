@@ -1,0 +1,44 @@
+/* Dashboards. Bygger oven på forside.css */
+.noegletal { display: flex; flex-wrap: wrap; gap: 1rem 3rem; list-style: none; margin: 2rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid rgba(226, 180, 65, .22); }
+.noegletal a { display: block; color: #c7ccd4; text-decoration: none; }
+.noegletal a:hover { color: #fff; text-decoration: underline; }
+.noegletal strong { display: block; font-size: 2.3rem; font-weight: 800; line-height: 1.1; color: var(--lss-guld); font-variant-numeric: tabular-nums; }
+.noegletal strong.mangler { color: var(--lss-mangler); }
+
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 3.5rem; }
+.dashboard .forside-liste h2 { margin-bottom: .75rem; }
+.dashboard .vagt-status, .dashboard .vagt-note { flex-basis: 11rem; }
+.dashboard section[id] { scroll-margin-top: 1.5rem; }
+.dashboard .forside-liste li .btn { flex-basis: 9.5rem; }
+
+.naeste-vagt { margin-bottom: 3rem; padding: 1.75rem; background: #f6f4ee; border-left: 4px solid var(--lss-guld); border-radius: 0 10px 10px 0; }
+.naeste-vagt h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; margin: .1rem 0 1rem; }
+.naeste-vagt h2::first-letter { text-transform: uppercase; }
+.naeste-vagt dl { margin: 0 0 1.2rem; }
+.naeste-vagt dl:last-child { margin-bottom: 0; }
+.naeste-vagt dl div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding: .35rem 0; }
+.naeste-vagt dt { font-weight: 500; color: #565d68; }
+.naeste-vagt dd { margin: 0; }
+.naeste-vagt dd::first-letter { text-transform: uppercase; }
+
+.sideboks { margin-bottom: 2.5rem; padding-top: 1rem; border-top: 3px solid var(--lss-guld); }
+.sideboks h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 .6rem; }
+.sideboks ul { list-style: none; margin: 0; padding: 0; }
+.sideboks li { padding: .65rem 0; border-top: 1px solid #e3e4e8; }
+.sideboks li:first-child { border-top: 0; padding-top: 0; }
+.sideboks li > * { display: block; }
+.sideboks li span { color: #565d68; }
+.sideboks strong::first-letter { text-transform: uppercase; }
+.dashboard aside a { color: var(--lss-guld-moerk); font-weight: 500; }
+
+.rapport { padding: .85rem 0; border-top: 1px solid #e3e4e8; }
+.rapport summary { cursor: pointer; font-weight: 600; }
+.rapport summary span { font-weight: 400; color: #565d68; margin-left: .4rem; }
+.rapport p { margin: .6rem 0 0; white-space: pre-line; max-width: 42em; }
+
+@media (max-width: 991.98px) { .dashboard { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+@media (max-width: 575.98px) {
+  .noegletal { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .naeste-vagt { padding: 1.25rem; }
+  .naeste-vagt dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

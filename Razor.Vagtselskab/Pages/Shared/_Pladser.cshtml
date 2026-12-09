@@ -1,0 +1,8 @@
+@* Én prik pr. plads på vagten: fyldt = besat, tom = mangler. Model = (besat, i alt). *@
+@model (int Besat, int IAlt)
+<span class="pladser" aria-hidden="true">
+    @for (int i = 0; i < Model.IAlt; i++)
+    {
+        <span class="plads @(i < Model.Besat ? "besat" : "")"></span>
+    }
+</span>

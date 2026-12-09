@@ -1,0 +1,25 @@
+<!-- Udviklet af Ahmad Jakob Meshal: testprojekt til US1, US2, US3 og US8 -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework> <!-- Samme .NET som resten af løsningen -->
+    <ImplicitUsings>enable</ImplicitUsings> <!-- Almindelige using-linjer kommer automatisk med -->
+    <Nullable>enable</Nullable> <!-- Advarer om værdier der kan være null -->
+    <IsPackable>false</IsPackable> <!-- Testprojektet skal ikke pakkes -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" /> <!-- Kører testene -->
+    <PackageReference Include="xunit" Version="2.9.3" /> <!-- Test-biblioteket -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" /> <!-- Viser testene i Visual Studio -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" /> <!-- [Fact] og Assert kan bruges uden using-linje -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VagtLib\VagtLib.csproj" /> <!-- Klasserne der testes -->
+  </ItemGroup>
+
+</Project>

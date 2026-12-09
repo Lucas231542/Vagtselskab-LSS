@@ -29,3 +29,35 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Menuen i LSS' farver */
+.lss-menu {
+  background: #07080c;
+  border-bottom: 1px solid rgba(226, 180, 65, .22);
+}
+
+.lss-menu .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font-weight: 700;
+  color: #e2b441;
+}
+
+.lss-menu .navbar-brand:hover {
+  color: #f5d77e;
+}
+
+.lss-menu .nav-link {
+  color: #d5d9df;
+}
+
+.lss-menu .nav-link:hover {
+  color: #fff;
+}
+
+/* Fast plads til fejlteksten, så knappen ikke flytter sig, når fejlen forsvinder */
+.felt-fejl {
+  display: block;
+  min-height: 1.5em;
+}

@@ -1,5 +1,13 @@
 ﻿@page
 @model IndexModel
 @{
+    ViewData["Title"] = "Forside";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/forside.css" asp-append-version="true" />
+}
+
+@section Top {
+    <partial name="_Landing" />
+}

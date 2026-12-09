@@ -1,0 +1,157 @@
+/* Forsiden. Farverne er LSS' egne: næsten sort og guld. */
+:root {
+  --lss-sort: #07080c;
+  --lss-kort: #111318;
+  --lss-guld: #e2b441;
+  --lss-guld-lys: #f5d77e;
+  --lss-guld-moerk: #7d5b0f; /* Guld der kan læses på hvid */
+  --lss-tekst: #eef0f3;
+  --lss-daempet: #a3abb7;
+  --lss-mangler: #ff8f7a;
+  --lss-mangler-moerk: #b3261e;
+}
+
+/* Toppen */
+.forside-top {
+  margin-top: -1rem; /* Fjerner luften under menuen */
+  padding: 4.5rem 0 5rem;
+  background: var(--lss-sort);
+  color: var(--lss-tekst);
+}
+.forside-top-lille { padding: 2.5rem 0 2.75rem; margin-bottom: 2.5rem; }
+.forside-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: center;
+}
+.forside-top h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.forside-top-lille h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+.guld { color: var(--lss-guld); }
+.forside-intro { max-width: 34em; margin: 1.1rem 0 1.9rem; font-size: 1.15rem; color: #c7ccd4; }
+.forside-top-lille .forside-intro { margin: .6rem 0 0; }
+.forside-knapper { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+.forside-dato { margin-bottom: .4rem; color: var(--lss-guld); }
+.forside-dato::first-letter { text-transform: uppercase; }
+.forside-note { margin: .9rem 0 0; font-size: .9rem; color: var(--lss-daempet); }
+.btn-guld { background: var(--lss-guld); border-color: var(--lss-guld); color: #14110a; font-weight: 600; padding-inline: 2rem; }
+.btn-guld:hover, .btn-guld:focus-visible, .btn-guld:active { background: var(--lss-guld-lys) !important; border-color: var(--lss-guld-lys) !important; color: #14110a !important; }
+
+/* Eksemplet på et vagtdøgn */
+.plan { margin: 0; padding: 1.5rem; background: var(--lss-kort); border: 1px solid rgba(226, 180, 65, .22); border-radius: 10px; }
+.plan figcaption { margin-bottom: 1.1rem; font-weight: 600; }
+.plan ul { list-style: none; margin: 0; padding: 0; }
+.plan li { margin-bottom: 1.1rem; }
+.plan-linje { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; margin-bottom: .4rem; font-size: .92rem; }
+.plan-linje small { color: var(--lss-daempet); font-size: .85rem; margin-left: .35rem; }
+.plan-status { display: inline-flex; align-items: center; gap: .5rem; color: var(--lss-daempet); font-size: .85rem; }
+.plan-status.mangler { color: var(--lss-mangler); }
+.plan-spor {
+  position: relative;
+  height: 12px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .16) 0 1px, transparent 1px 25%) rgba(255, 255, 255, .05);
+}
+.plan-bjaelke {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--fra) / 24 * 100%);
+  width: calc(var(--timer) / 24 * 100%);
+  border-radius: 3px;
+  background: var(--lss-guld);
+}
+.plan-bjaelke.mangler { background: repeating-linear-gradient(135deg, var(--lss-guld) 0 7px, #6d5520 7px 12px); }
+.plan-akse { display: flex; justify-content: space-between; font-size: .8rem; color: var(--lss-daempet); font-variant-numeric: tabular-nums; }
+
+/* Prikkerne der viser bemanding */
+.pladser { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.plads { width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50%; }
+.plads.besat { background: var(--lss-guld); border-color: var(--lss-guld); }
+
+/* Hvad hver rolle kan */
+.forside-liste h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.forloeb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 1.75rem; }
+.forloeb-grid article { border-top: 3px solid var(--lss-guld); padding-top: 1.1rem; }
+.forloeb-tid { margin: 0; font-weight: 600; color: var(--lss-guld-moerk); }
+.forloeb-grid h3 { font-size: 1.3rem; font-weight: 700; margin: .1rem 0 .8rem; }
+.forloeb-grid ul { padding-left: 1.1rem; margin: 0; }
+.forloeb-grid li { margin-bottom: .45rem; }
+.forloeb-grid li::marker { color: var(--lss-guld-moerk); }
+
+/* Listerne når man er logget ind */
+.forside-liste { margin-bottom: 3rem; }
+.forside-liste-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+.forside-liste ul { list-style: none; margin: 0; padding: 0; }
+.forside-liste li { display: flex; align-items: center; gap: 1.25rem; padding: .95rem 0; border-top: 1px solid #e3e4e8; }
+.vagt-dato { flex: 0 0 3.4rem; text-align: center; line-height: 1.1; }
+.vagt-dag { display: block; font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vagt-maaned { font-size: .85rem; color: var(--lss-guld-moerk); font-weight: 600; }
+.vagt-tekst { flex: 1 1 auto; min-width: 0; }
+.vagt-tekst strong { display: block; }
+.vagt-tekst strong::first-letter { text-transform: uppercase; }
+.vagt-tekst span { display: block; color: #565d68; }
+.vagt-tekst span::first-letter { text-transform: uppercase; }
+.vagt-status, .vagt-note { flex: 0 0 12rem; font-size: .92rem; color: #565d68; }
+.vagt-status { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.vagt-status.mangler { color: var(--lss-mangler-moerk); font-weight: 600; }
+.forside-liste li .btn { flex: 0 0 10.5rem; }
+
+/* Landing page */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.landing-sektion { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+.landing-sektion h2, .landing-slut h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -.022em; margin: 0; }
+.funktion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; margin-top: 3.5rem; }
+.funktion-vendt > :first-child { order: 2; }
+.funktion h3 { font-size: 1.45rem; font-weight: 700; letter-spacing: -.015em; }
+.funktion p { max-width: 34em; margin: 0; color: #3d434d; font-size: 1.05rem; }
+.skaerm { margin: 0; padding: 1.5rem 1.75rem; background: #f6f4ee; border-radius: 10px; }
+.skaerm ul { list-style: none; margin: 0; padding: 0; }
+.skaerm li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem 1rem; padding: .8rem 0; border-top: 1px solid #e2ddcf; }
+.skaerm li:first-child { border-top: 0; }
+.skaerm small { display: block; color: #565d68; }
+.skaerm .vagt-status { flex: 0 0 auto; }
+.skaerm .daempet strong { color: #6a6f79; font-weight: 500; }
+.maerke { padding: .1rem .7rem; border-radius: 99px; background: #e6e2d6; color: #4d525b; font-size: .88rem; }
+.maerke.ledig { background: var(--lss-guld); color: #14110a; font-weight: 600; }
+.skaerm-rapport { border-left: 4px solid var(--lss-guld); border-radius: 0 10px 10px 0; }
+.skaerm .skaerm-titel { font-size: 1.15rem; font-weight: 700; color: inherit; }
+.skaerm .skaerm-fakta { margin: .3rem 0 1rem; font-size: .92rem; color: #565d68; }
+.skaerm-valg { display: flex; gap: .5rem; margin-bottom: 1.1rem; }
+.skaerm-valg span { padding: .3rem 1rem; border: 1px solid #cfc8b4; border-radius: 6px; }
+.skaerm-valg .valgt { background: var(--lss-sort); border-color: var(--lss-sort); color: var(--lss-guld); }
+.skaerm-felter { margin: 0; }
+.skaerm-felter div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: .55rem 0; border-top: 1px solid #e2ddcf; }
+.skaerm-felter dt { font-weight: 500; color: #565d68; }
+.skaerm-felter dd { margin: 0; }
+.landing-baand { background: var(--lss-sort); color: var(--lss-tekst); }
+.landing-baand .forloeb-tid, .landing-baand .forloeb-grid li::marker { color: var(--lss-guld); }
+.spoergsmaal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3rem; }
+.spoergsmaal details { border-top: 1px solid #e3e4e8; padding: 1rem 0; }
+.spoergsmaal summary { font-weight: 600; font-size: 1.08rem; cursor: pointer; }
+.spoergsmaal details p { margin: .6rem 0 0; max-width: 40em; color: #3d434d; }
+.landing-slut { padding: 4rem 0 4.5rem; background: var(--lss-sort); color: var(--lss-tekst); text-align: center; }
+.landing-slut h2 { margin: 1.1rem 0 1rem; }
+.landing-kontakt { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2.5rem; font-size: clamp(1.25rem, 3vw, 1.6rem); font-weight: 600; }
+.landing-kontakt a { color: var(--lss-guld); }
+.landing-kontakt a:hover { color: var(--lss-guld-lys); }
+
+@media (max-width: 991.98px) {
+  .forside-top { padding: 3rem 0 3.25rem; }
+  .forside-top-lille { padding: 2rem 0 2.25rem; }
+  .forside-top-grid { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+}
+@media (max-width: 767.98px) {
+  .landing-sektion { padding-top: 3rem; padding-bottom: 3rem; }
+  .funktion { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2.75rem; }
+  .funktion-vendt > :first-child { order: 0; }
+  .spoergsmaal { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .forloeb-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .forside-liste li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .5rem 1rem; }
+  .forside-liste li .vagt-dato { align-self: start; }
+  .forside-liste li > :nth-child(n + 3) { grid-column: 2; justify-self: start; }
+}

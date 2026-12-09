@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using VagtLib;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Data.SqlClient;
+using System.Data.Common;
 
 namespace Razor.Vagtselskab.Repositories
 {
@@ -135,7 +135,7 @@ namespace Razor.Vagtselskab.Repositories
                 AntalMedarbejder = @AntalMedarbejder
                 WHERE VagtId = @VagtId";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (DbCommand cmd = conn.LavKommando(sql))
                 {
                     cmd.Parameters.AddWithValue("@VagtId", vagt.VagtId);
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed);

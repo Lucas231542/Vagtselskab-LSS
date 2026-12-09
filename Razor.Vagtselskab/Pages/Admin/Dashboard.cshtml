@@ -1,0 +1,120 @@
+@page
+@model Razor.Vagtselskab.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Overblik";
+    var o = Model.Overblik;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/forside.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+@section Top {
+    <section class="forside-top forside-top-lille">
+        <div class="container">
+            <p class="forside-dato">@Dansk.Dato(DateTime.Now, "dddd 'den' d. MMMM yyyy")</p>
+            <h1>Velkommen, @Model.Bruger.Navn</h1>
+            <div class="forside-knapper">
+                <a class="btn btn-guld" asp-page="/Admin/Vagter">Alle vagtopgaver</a>
+                <a class="btn btn-outline-light" asp-page="/Admin/Brugere" asp-route-type="Medarbejder">Opret konto</a>
+            </div>
+            <ul class="noegletal">
+                <li><a href="#bemanding"><strong class="@(o.LedigePladser > 0 ? "mangler" : "")">@o.LedigePladser</strong> @(o.LedigePladser == 1 ? "ledig plads" : "ledige pladser") på @o.ManglerBemanding.Count @(o.ManglerBemanding.Count == 1 ? "vagt" : "vagter")</a></li>
+                <li><a href="#uge"><strong>@o.NaesteSyvDage.Count</strong> @(o.NaesteSyvDage.Count == 1 ? "vagt" : "vagter") de næste 7 dage</a></li>
+                <li><a href="#bestillinger"><strong>@o.AfventerBekraeftelse.Count</strong> @(o.AfventerBekraeftelse.Count == 1 ? "bestilling" : "bestillinger") afventer</a></li>
+                <li><a href="#rapporter-mangler"><strong>@o.ManglerRapport.Count</strong> @(o.ManglerRapport.Count == 1 ? "rapport" : "rapporter") mangler</a></li>
+            </ul>
+        </div>
+    </section>
+}
+
+<div class="dashboard">
+    <div>
+        <section id="bemanding" class="forside-liste">
+            <h2>Mangler bemanding</h2>
+            @if (o.ManglerBemanding.Count == 0) { <p class="text-muted">Alle kommende vagter er fuldt bemandet.</p> }
+            <ul>
+                @foreach (var v in o.ManglerBemanding)
+                {
+                    <li>
+                        <partial name="_VagtLinje" model="v" />
+                        <span class="vagt-status mangler"><partial name="_Pladser" model="(v.AktiveTildelinger.Count, v.AntalMedarbejdere)" />Mangler @v.Mangler, @Dansk.OmTid(v.Starttid)</span>
+                        <a class="btn btn-sm btn-dark" asp-page="/Admin/Vagt" asp-route-id="@v.Id" aria-label="Tildel medarbejder til @v.KundensOpgavebeskrivelse">Tildel medarbejder</a>
+                    </li>
+                }
+            </ul>
+           <a asp-page="/Admin/Vagter">Se alle vagter</a>
+        </section>
+
+        <section id="uge" class="forside-liste">
+            <h2>De næste 7 dage</h2>
+            @if (o.NaesteSyvDage.Count == 0) { <p class="text-muted">Ingen vagter de næste 7 dage.</p> }
+            <ul>
+                @foreach (var v in o.NaesteSyvDage)
+                {
+                    <li>
+                        <partial name="_VagtLinje" model="v" />
+                        <span class="vagt-note">@v.Virksomhed<br />@(v.AktiveTildelinger.Count == 0 ? "Ingen medarbejdere endnu" : string.Join(", ", v.AktiveTildelinger.Select(t => t.Medarbejder?.Navn)))</span>
+                        <a class="btn btn-sm btn-outline-dark" asp-page="/Admin/Vagt" asp-route-id="@v.Id" aria-label="Administrer @v.KundensOpgavebeskrivelse">Administrer</a>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="forside-liste">
+            <h2>Nyeste vagtrapporter</h2>
+            @if (o.NyesteRapporter.Count == 0) { <p class="text-muted">Der er ingen vagtrapporter endnu.</p> }
+            @foreach (var r in o.NyesteRapporter.Take(4))
+            {
+                <details class="rapport">
+                    <summary>@r.Vagtopgave?.KundensOpgavebeskrivelse <span>@r.SkrevetAf, @Dansk.Dato(r.OprettetTidspunkt, "d. MMM") kl. @Dansk.Klokken(r.OprettetTidspunkt)</span></summary>
+                    <p>@r.Indhold</p>
+                </details>
+            }
+        </section>
+    </div>
+
+    <aside>
+        <section id="bestillinger" class="sideboks">
+            <h2>Afventer bekræftelse</h2>
+            @if (o.AfventerBekraeftelse.Count == 0) { <p class="text-muted mb-0">Alle bestillinger er bekræftet.</p> }
+            <ul>
+                @foreach (var b in o.AfventerBekraeftelse)
+                {
+                    <li>
+                        <strong>@b.Kunde?.Virksomhedsnavn</strong>
+                        <span>@b.Opgaver.Count @(b.Opgaver.Count == 1 ? "vagt" : "vagter"), bestilt @Dansk.Dato(b.Bestillingsdato, "d. MMM")</span>
+                        <a href="tel:@b.Kunde?.Telefon">Ring @b.Kunde?.Telefon</a>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section id="rapporter-mangler" class="sideboks">
+            <h2>Mangler rapport</h2>
+            @if (o.ManglerRapport.Count == 0) { <p class="text-muted mb-0">Alle afsluttede vagter har en rapport.</p> }
+            <ul>
+                @foreach (var v in o.ManglerRapport.Take(5))
+                {
+                    <li>
+                        <strong>@v.KundensOpgavebeskrivelse</strong>
+                        <span>@Dansk.Dato(v.Starttid, "dddd d. MMM")</span>
+                        @foreach (var t in v.AktiveTildelinger) { <a href="tel:@t.Medarbejder?.Telefon">Ring til @t.Medarbejder?.Navn</a> }
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section class="sideboks">
+            <h2>Fravær de næste 14 dage</h2>
+            @if (o.Fravær.Count == 0) { <p class="text-muted mb-0">Ingen har fri eller ferie.</p> }
+            <ul>
+                @foreach (var x in o.Fravær)
+                {
+                    <li><strong>@x.Medarbejder.Navn</strong><span>@x.Fravær.Type, @Dansk.Periode(x.Fravær)</span></li>
+                }
+            </ul>
+        </section>
+    </aside>
+</div>

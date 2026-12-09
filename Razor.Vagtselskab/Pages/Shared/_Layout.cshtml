@@ -1,27 +1,34 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+@* Bruges til at vise de menupunkter, der passer til brugerens rolle *@
+@inject VagtLib.IBrugerRepo BrugerRepo
+@{
+    int? brugerId = Razor.Vagtselskab.Adgang.BrugerId(Context.Session);
+    VagtLib.Bruger? bruger = brugerId == null ? null : BrugerRepo.GetById(brugerId.Value);
+}
+<html lang="da">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Razor.Vagtselskab</title>
+    <title>@ViewData["Title"] - LSS Vagtselskab</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Razor.Vagtselskab.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-toggleable-lg lss-menu mb-3" data-bs-theme="dark">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Razor.Vagtselskab</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand" asp-area="" asp-page="/Index"><img src="~/img/lss-emblem.png" alt="" width="34" height="32" /> LSS Vagtselskab</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu"
+                        aria-expanded="false" aria-label="Åbn menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <div id="menu" class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-page="/Index">Forside</a>
                         </li>
                        
                         <li class="nav-item">
@@ -35,7 +42,30 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-page="/Login">Login</a>
                     </li>
+                    @if (!Razor.Vagtselskab.Adgang.ErLoggetInd(Context.Session))
+                    {
+                        @* Links til afsnittene på landing page *@
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index" asp-fragment="funktioner">Funktioner</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index" asp-fragment="forloeb">Sådan virker det</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index" asp-fragment="spoergsmaal">Spørgsmål</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Index" asp-fragment="kontakt">Kontakt</a></li>
+                    }
+                    @* Menupunkter efter rolle. Administrator: US1, kunde: US8 (tilføjet af Ahmad Jakob Meshal) *@
+                    @if (bruger != null) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Dashboard">Overblik</a></li> }
+                    @if (bruger?.ErMedarbejder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/VagtRapportSkr">Vagter</a></li> }
+                    @if (bruger?.ErLeder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Admin/Vagter">Alle vagter</a></li> }
+                    @if (bruger?.ErLeder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Admin/Brugere">Medarbejdere og kunder</a></li> }
+                    @if (bruger?.ErKunde == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Kunde/MineVagter">Mine bestilte vagter</a></li> }
                     </ul>
+                    @if (Razor.Vagtselskab.Adgang.ErLoggetInd(Context.Session))
+                    {
+                        @* Bruger holdets LogUd på siden RegBrugere *@
+                        <form method="post" asp-page="/RegBrugere" asp-page-handler="LogUd"><button type="submit" class="btn btn-outline-light btn-sm">Log ud</button></form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-light btn-sm" asp-area="" asp-page="/Login">Log ind</a>
+                    }
                 </div>
             </div>
         </nav>
@@ -48,13 +78,16 @@
 					@TempData["ErrorMessage"]
 				</div>
 			}
+    <main role="main">
+        @await RenderSectionAsync("Top", required: false) @* Fuld bredde, bruges af forsiden *@
+        <div class="container pb-3">
             @RenderBody()
-        </main>
-    </div>
+        </div>
+    </main>
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - Razor.Vagtselskab - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2026 LSS Vagtselskab - <a asp-area="" asp-page="/Privacy">Privatliv</a>
         </div>
     </footer>
 

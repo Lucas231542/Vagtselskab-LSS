@@ -1,0 +1,26 @@
+@page "{id:int}"
+@* Udviklet af Ahmad Jakob Meshal - US8 (siden med den specifikke vagtrapport) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.Kunde.VagtrapportModel
+@{ ViewData["Title"] = "Vagtrapport"; } @* Titlen i browserens fane *@
+
+<a asp-page="/Kunde/MineVagter" class="d-inline-block mb-3">&larr; Tilbage til mine vagter</a> @* Link tilbage til oversigten *@
+
+@if (Model.Rapport == null) { <div class="alert alert-warning">Vagtrapporten blev ikke fundet. Gå tilbage og vælg en rapport fra dine vagter.</div> } @* Rapporten findes ikke eller er ikke kundens *@
+else { @* Rapporten blev fundet *@
+    var r = Model.Rapport; @* Kort genvej til rapporten *@
+    var o = r.Vagtopgave!; @* Kort genvej til vagten *@
+    <article class="card"><div class="card-body p-4"> @* Rapporten vises i et kort *@
+        <p class="text-uppercase text-muted small mb-1">Vagtrapport nr. @r.Id</p> @* Rapportens nummer *@
+        <h1 class="h3 mb-3">@o.KundensOpgavebeskrivelse</h1> @* Vagtens titel *@
+        <dl class="row mb-4"> @* Fakta om vagten *@
+            <dt class="col-sm-3">Dag</dt><dd class="col-sm-9">@Dansk.Dato(o.Dato, "dddd d. MMMM yyyy")</dd> @* Dagen *@
+            <dt class="col-sm-3">Tidsrum</dt><dd class="col-sm-9">@Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)</dd> @* Start og slut *@
+            <dt class="col-sm-3">Adresse</dt><dd class="col-sm-9">@o.Adresse</dd> @* Hvor *@
+            <dt class="col-sm-3">Skrevet af</dt><dd class="col-sm-9">@r.SkrevetAf</dd> @* Medarbejderen der skrev rapporten *@
+            <dt class="col-sm-3">Oprettet</dt><dd class="col-sm-9">@Dansk.Dato(r.OprettetTidspunkt, "d. MMMM yyyy") kl. @Dansk.Klokken(r.OprettetTidspunkt)</dd> @* Hvornår rapporten blev skrevet *@
+        </dl> @* Slut på fakta *@
+        <h2 class="h5">Hvad skete der på vagten?</h2> @* Overskrift *@
+        <p class="mb-0" style="white-space: pre-line">@r.Indhold</p> @* Selve rapporten (linjeskift bevares) *@
+    </div></article> @* Slut på kortet *@
+} @* Slut på else *@

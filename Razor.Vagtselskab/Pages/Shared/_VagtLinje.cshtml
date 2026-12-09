@@ -1,0 +1,10 @@
+@* Dato, titel, tid og sted for én vagt. Bruges i listerne på forsiden. *@
+@model VagtLib.Vagtopgave
+<time class="vagt-dato" datetime="@Model.Starttid.ToString("yyyy-MM-dd")">
+    <span class="vagt-dag">@Model.Starttid.Day</span>
+    <span class="vagt-maaned">@Dansk.Dato(Model.Starttid, "MMM").TrimEnd('.')</span>
+</time>
+<div class="vagt-tekst">
+    <strong>@Model.KundensOpgavebeskrivelse</strong>
+    <span>@Dansk.Dato(Model.Starttid, "dddd") @Dansk.Klokken(Model.Starttid) – @Dansk.Klokken(Model.Sluttid), @Model.Adresse</span>
+</div>

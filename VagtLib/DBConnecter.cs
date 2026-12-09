@@ -3,7 +3,9 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.UserSecrets;
 using System;
+using MySqlConnector;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -19,13 +21,19 @@ namespace VagtLib
 
             // konstruktør
 
-            public SqlConnection GetConnection()
+            public DbConnection GetConnection()
             {
                 var config = new ConfigurationBuilder()
                 .AddUserSecrets(Assembly.GetExecutingAssembly())
                 .Build();
 
                 String ConnectionString = config["DefaultConnection"];
+                // "DatabaseType" = "MySql" i user secrets bruger MySQL. Mangler den, bruges SQL Server som hidtil.
+                if (string.Equals(config["DatabaseType"], "MySql", StringComparison.OrdinalIgnoreCase))
+                {
+                    return new MySqlConnection(ConnectionString);
+                }
+
                 return new SqlConnection(ConnectionString);
             }
 

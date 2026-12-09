@@ -1,0 +1,89 @@
+@page
+@model Razor.Vagtselskab.Pages.Kunde.DashboardModel
+@{
+    ViewData["Title"] = "Overblik";
+    var o = Model.Overblik;
+    var n = o.Naeste;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/forside.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+@section Top {
+    <section class="forside-top forside-top-lille">
+        <div class="container">
+            <p class="forside-dato">@Dansk.Dato(DateTime.Now, "dddd 'den' d. MMMM yyyy")</p>
+            <h1>Velkommen, @Model.Bruger.Navn</h1>
+            <div class="forside-knapper">
+                <a class="btn btn-guld" asp-page="/Kunde/MineVagter">Alle jeres vagter</a>
+                <a class="btn btn-outline-light" href="@Kontakt.TelefonLink">Ring til LSS</a>
+                <a class="btn btn-outline-light" href="@Kontakt.EmailLink">Skriv til LSS</a>
+            </div>
+            <ul class="noegletal">
+                <li><a href="#vagter"><strong>@o.Kommende.Count</strong> kommende @(o.Kommende.Count == 1 ? "vagt" : "vagter")</a></li>
+                <li><a href="#vagter"><strong>@o.AfventerBekraeftelse</strong> afventer bekræftelse</a></li>
+                <li><a href="#rapporter"><strong>@o.Rapporter.Count</strong> @(o.Rapporter.Count == 1 ? "vagtrapport" : "vagtrapporter")</a></li>
+            </ul>
+        </div>
+    </section>
+}
+
+<div class="dashboard">
+    <div>
+        <section class="naeste-vagt">
+            @if (n == null)
+            {
+                <h2>Ingen kommende vagter</h2>
+                <p class="mb-0">Kontakt LSS, hvis I har brug for en vagt.</p>
+            }
+            else
+            {
+                bool bekraeftet = n.Vagtbestilling?.ErBekræftet == true;
+                <p class="forloeb-tid">@(n.Starttid <= DateTime.Now ? "I har en vagt i gang nu" : $"Jeres næste vagt er {Dansk.OmTid(n.Starttid)}")</p>
+                <h2>@n.KundensOpgavebeskrivelse</h2>
+                <dl>
+                    <div><dt>Tid</dt><dd>@Dansk.Dato(n.Starttid, "dddd 'den' d. MMMM"), @Dansk.Klokken(n.Starttid) – @Dansk.Klokken(n.Sluttid)</dd></div>
+                    <div><dt>Adresse</dt><dd>@n.Adresse</dd></div>
+                    <div><dt>Status</dt><dd>@(bekraeftet ? "Bekræftet af LSS" : "Afventer bekræftelse fra LSS")</dd></div>
+                    @* Medarbejderne vises først efter LSS' bekræftelse, ligesom på Mine vagter *@
+                    <div><dt>Hvem kommer</dt><dd>@(!bekraeftet ? "Vises, når LSS har bekræftet" : n.AktiveTildelinger.Count == 0 ? "LSS har endnu ikke sat medarbejdere på" : string.Join(", ", n.AktiveTildelinger.Select(t => t.Medarbejder?.Navn)))</dd></div>
+                </dl>
+            }
+        </section>
+
+        <section id="vagter" class="forside-liste">
+            <h2>Jeres kommende vagter</h2>
+            @if (o.Kommende.Count == 0) { <p class="text-muted">I har ingen kommende vagter.</p> }
+            <ul>
+                @foreach (var v in o.Kommende)
+                {
+                    <li>
+                        <partial name="_VagtLinje" model="v" />
+                        <span class="vagt-note">@(v.Vagtbestilling?.ErBekræftet == true ? "Bekræftet" : "Afventer bekræftelse")<br />@Dansk.OmTid(v.Starttid)</span>
+                    </li>
+                }
+            </ul>
+        </section>
+
+        <section id="rapporter" class="forside-liste">
+            <h2>Nyeste vagtrapporter</h2>
+            @if (o.Rapporter.Count == 0) { <p class="text-muted">Der er ingen vagtrapporter endnu. De kommer her, når en vagt er slut.</p> }
+            <ul>
+                @foreach (var r in o.Rapporter.Take(5))
+                {
+                    <li>
+                        <partial name="_VagtLinje" model="r.Vagtopgave" />
+                        <span class="vagt-note">Skrevet af @r.SkrevetAf</span>
+                        <a class="btn btn-sm btn-dark" asp-page="/Kunde/Vagtrapport" asp-route-id="@r.Id" aria-label="Læs rapport om @r.Vagtopgave?.KundensOpgavebeskrivelse">Læs rapport</a>
+                    </li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <aside>
+        <partial name="_KontaktBoks" model="@("Vil I bestille eller ændre en vagt?")" />
+    </aside>
+</div>

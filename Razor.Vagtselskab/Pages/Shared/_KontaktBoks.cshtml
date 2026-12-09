@@ -1,0 +1,7 @@
+@* Kontaktoplysninger til LSS. Model = overskriften *@
+@model string
+<section class="sideboks">
+    <h2>@Model</h2>
+    <p>Ring eller skriv til LSS.</p>
+    <p class="mb-0"><a href="@Kontakt.TelefonLink">@Kontakt.Telefon</a><br /><a href="@Kontakt.EmailLink">@Kontakt.Email</a></p>
+</section>
