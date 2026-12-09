@@ -28,6 +28,7 @@ namespace Razor.Vagtselskab.Pages
         // Opret vagt
         public IActionResult OnPostOpret()
         {
+            Vagt.Dato = Vagt.StartTid.Date;
             _vagtRepo.Add(Vagt);
 
             return RedirectToPage();

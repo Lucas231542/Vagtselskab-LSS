@@ -36,7 +36,7 @@ namespace Razor.Vagtselskab.Repositories
 
         SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
-                using (DbCommand cmd = new SqlCommand(sql))
+                using (DbCommand cmd = conn.LavKommando(sql))
                 {
                     cmd.Parameters.AddWithValue("@Dato", vagt.Dato);
                     cmd.Parameters.AddWithValue("@StartTid", vagt.StartTid);
@@ -63,7 +63,7 @@ namespace Razor.Vagtselskab.Repositories
 
                 string sql = "SELECT * FROM Vagter WHERE VagtId = @VagtId";
 
-                using (DbCommand cmd = new SqlCommand(sql))
+                using (DbCommand cmd = new SqlCommand(sql, (SqlConnection)conn))
                 {
                     cmd.Parameters.AddWithValue("@VagtId", id);
 
