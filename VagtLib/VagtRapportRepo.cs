@@ -122,11 +122,7 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, r.Rapport" +
-                             "FROM VagtRapport r " +
-                             "JOIN vagter v ON r.vagtId = v.vagtId" +
-                             "JOIN Bruger b ON r.BrugerId = b.BrugerId" +
-                             "ORDER BY v.starttid DESC";
+                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, b.Navn, r.Rapport FROM vagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.starttid DESC";
                 
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
