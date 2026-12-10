@@ -65,13 +65,31 @@
                     <tbody>
                         @foreach (var b in liste)
                         {
-                            <tr><td>@b.Navn</td><td>@b.Email</td><td class="text-nowrap">@b.Telefonnummer</td><td>@b.Brugernavn</td></tr>
+                            <tr><td>@b.Navn</td><td>@b.Email</td><td class="text-nowrap">@b.Telefonnummer</td><td>@b.Brugernavn</td>
+                                <td>
+                                    <form method="Post">
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@b.BrugerId" />
+                
+                                        <button asp-page-handler="Slet"
+                                                type="submit"
+                                                class="btn btn-danger"
+                                                onclick="return confirm('Er du sikker på at slette @b.Navn?')"> 
+                                            Slet
+                                        </button>
+                                    </form>
+                                </td>
+                            
+                            
+                            </tr>
                         }
                     </tbody>
                 </table>
             </div>
         }
     </div>
+    
 </div>
 
 @section Scripts {

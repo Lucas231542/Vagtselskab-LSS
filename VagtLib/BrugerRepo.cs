@@ -140,6 +140,19 @@ namespace VagtLib
             }
         }
 
-      
+        // Delete: Slet en bruger ud fra id
+        public void Delete(int brugerId)
+        {
+            using (DbConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+                string sql = "DELETE FROM Bruger WHERE BrugerId = @BrugerId";
+                DbCommand cmd = conn.LavKommando(sql);
+                cmd.Parameters.AddWithValue("@BrugerId", brugerId);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+
     }
 }
