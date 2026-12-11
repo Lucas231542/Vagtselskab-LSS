@@ -1,0 +1,14 @@
+@page
+@model Razor.Vagtselskab.Pages.RapportDetaljerModel
+
+<h1 class="text-center mb-4 display-5">Rapport</h1>
+
+<div class="container"> 
+<p><strong>Virksomhed:</strong>@Model.Rapport.Virksomhed</p>
+<p><strong>Vagtens start:</strong> @Model.Rapport.StartTid.ToString("dd-MM-yyyy HH:mm")</p>
+<p><strong>Medarbejder:</strong> @Model.Rapport.MedarbejderNavn</p>
+<p><strong>Rapport:</strong> @Model.Rapport.Rapport</p>
+<p><strong>Læst af admin:</strong> @(Model.Rapport.LaestAfAdmin?.ToString("dd-MM-yyyy HH:mm") ?? "Ikke læst endnu")</p>
+</div>
+
+    

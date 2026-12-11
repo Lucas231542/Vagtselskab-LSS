@@ -126,7 +126,7 @@ namespace VagtLib
                 conn.Open();
 
                 string sql =
-                    "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, b.Navn, r.Rapport FROM vagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.starttid DESC";
+                    "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, b.Navn, r.Rapport, r.LaestAfAdmin FROM vagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.starttid DESC";
 
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -139,7 +139,8 @@ namespace VagtLib
                         Virksomhed = reader.GetString(1),
                         StartTid = reader.GetDateTime(2),
                         MedarbejderNavn = reader.GetString(3),
-                        Rapport = reader.GetString(4)
+                        Rapport = reader.GetString(4),
+                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5)
                     };
                     oversigt.Add(linje);
                 }
@@ -187,6 +188,17 @@ namespace VagtLib
 
         public void MarkRapportSomLaest(int vagtRapportId)
         {
+            string sql = "UPDATE VagtRapport SET LaestAfAdmin = GETDATE() WHERE VagtRapportId = @id";
+
+            using (SqlConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", vagtRapportId);
+                    cmd.ExecuteNonQuery();
+                }
+            }
 
         }
     }
