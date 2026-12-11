@@ -32,15 +32,14 @@
                         </li>
                        
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Vagt">Vagt</a>
+                            <a class="nav-link text-white" asp-area="" asp-page="/Vagt">Vagt</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                            <a class="nav-link text-white" asp-area="" asp-page="/Privacy">Privacy</a>
                         </li>
-					<li class="nav-item">
-					<a class="nav-link text-dark" asp-area="" asp-page="/VagtRapportSkr">Vagter</a> </li>
+				
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-page="/Login">Login</a>
+                        <a class="nav-link text-white" asp-area="" asp-page="/Login">Login</a>
                     </li>
                     @if (!Razor.Vagtselskab.Adgang.ErLoggetInd(Context.Session))
                     {
@@ -52,7 +51,7 @@
                     }
                     @* Menupunkter efter rolle. Administrator: US1, kunde: US8 (tilføjet af Ahmad Jakob Meshal) *@
                     @if (bruger != null) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Dashboard">Overblik</a></li> }
-                    @if (bruger?.ErMedarbejder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/VagtRapportSkr">Vagter</a></li> }
+                    @if (bruger?.ErMedarbejder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/VagtRapportSkr">Vagt Rapport</a></li> }
                     @if (bruger?.ErLeder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Admin/Vagter">Alle vagter</a></li> }
                     @if (bruger?.ErLeder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Admin/Brugere">Medarbejdere og kunder</a></li> }
                     @if (bruger?.ErKunde == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Kunde/MineVagter">Mine bestilte vagter</a></li> }
