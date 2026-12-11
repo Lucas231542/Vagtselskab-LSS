@@ -105,11 +105,15 @@ namespace Razor.Vagtselskab.Pages.Admin
                 HentLister();
                 return Page();
             }
+            Bruger bruger = _brugerRepo.GetById(id)!;
             _brugerRepo.Delete(id);
-            Besked = "Brugeren er slettet.";
+            Besked = $"{bruger.Navn} er slettet fra systemet.";
 
             return RedirectToPage();
         }
+
+       
+
 
         private void HentLister()
         {

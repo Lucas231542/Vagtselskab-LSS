@@ -124,7 +124,7 @@ namespace VagtLib
             {
                 conn.Open();
                 string sql = "UPDATE Bruger SET Navn = @Navn, Email = @Email, Brugernavn = @Brugernavn," +
-                             "Adgangskode = @Adgangskode, Telefonnummer = @Telefonnummer, ErLeder = @ErLeder, ErMedarbejder = @ErMedarbejder, ErKunde = @ErKunde" +
+                             "Adgangskode = @Adgangskode, Telefonnummer = @Telefonnummer, ErLeder = @ErLeder, ErMedarbejder = @ErMedarbejder, ErKunde = @ErKunde " +
                              "WHERE BrugerId = @BrugerId";
                 DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@Navn", bruger.Navn);
