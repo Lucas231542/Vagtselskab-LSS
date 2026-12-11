@@ -32,6 +32,8 @@ VagtRapportId int primary key identity(1,1),
 vagtId int not null,
 BrugerId int not null,
 Rapport varchar(500) not null,
+OprettetTidspunkt datetime not null default getdate(),
+LaestAfAdmin datetime null, -- Tilføjet Af Sofyane Amrhar: US12
 Foreign Key (BrugerId) references Bruger(BrugerId),
 Foreign Key (vagtId) references vagter(vagtId),
 
