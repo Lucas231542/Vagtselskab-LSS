@@ -7,5 +7,6 @@ public class RapportOversigt
     public DateTime StartTid { get; set; }
     public string MedarbejderNavn { get; set; } = "";
     public string Rapport { get; set; } = "";
+    public DateTime? LaestAfAdmin { get; set; }
 
 }

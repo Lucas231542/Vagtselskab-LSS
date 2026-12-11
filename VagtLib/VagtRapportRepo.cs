@@ -19,8 +19,8 @@ namespace VagtLib
             {
                 conn.Open();
 
-               // Rettet af Sofyane Amrhar; Valgt kolonner ved navn i stedet for *,
-               // fordi kolonne 1 er vagtId (int) og ikke Rapport (Tekst)
+                // Rettet af Sofyane Amrhar; Valgt kolonner ved navn i stedet for *,
+                // fordi kolonne 1 er vagtId (int) og ikke Rapport (Tekst)
                 string sql = "SELECT VagtRapportId, VagtId, BrugerId, Rapport FROM VagtRapport";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -46,13 +46,14 @@ namespace VagtLib
             }
         }
 
-        public VagtRapport GetVagtRapportById(int id) 
+        public VagtRapport GetVagtRapportById(int id)
             // Rettet af Sofyane Amrhar; Samme rettelse som i GetAllVagtRapport
         {
             using (SqlConnection conn = _db.GetConnection())
             {
                 conn.Open();
-                string sql = "SELECT VagtRapportId, VagtId, BrugerId, Rapport FROM VagtRapport WHERE VagtRapportId = @id";
+                string sql =
+                    "SELECT VagtRapportId, VagtId, BrugerId, Rapport FROM VagtRapport WHERE VagtRapportId = @id";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", id);
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -69,6 +70,7 @@ namespace VagtLib
                 }
 
             }
+
             return null;
 
         }
@@ -78,7 +80,8 @@ namespace VagtLib
             using (SqlConnection conn = _db.GetConnection())
             {
                 conn.Open();
-                string sql = "INSERT INTO VagtRapport (VagtId, BrugerId, Rapport) VALUES (@vagtId, @brugerId, @rapport)";
+                string sql =
+                    "INSERT INTO VagtRapport (VagtId, BrugerId, Rapport) VALUES (@vagtId, @brugerId, @rapport)";
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@vagtId", vagtRapport.VagtId);
                 cmd.Parameters.AddWithValue("@brugerId", vagtRapport.BrugerId);
@@ -102,7 +105,7 @@ namespace VagtLib
         }
 
         public void DeleteVagtRapport(int id)
-       
+
         {
             using (SqlConnection conn = _db.GetConnection())
             {
@@ -122,8 +125,9 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, b.Navn, r.Rapport FROM vagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.starttid DESC";
-                
+                string sql =
+                    "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, b.Navn, r.Rapport FROM vagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.starttid DESC";
+
                 SqlCommand cmd = new SqlCommand(sql, conn);
                 SqlDataReader reader = cmd.ExecuteReader();
 
@@ -139,9 +143,51 @@ namespace VagtLib
                     };
                     oversigt.Add(linje);
                 }
-                
+
             }
+
             return oversigt;
+        }
+
+        public RapportOversigt GetRapportOversigtById(int vagtRapportId)
+        {
+            RapportOversigt rapport = null;
+
+            string sql =
+                "SELECT r.VagtRapportId, v.Virksomhed, v.starttid, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN  vagter v ON r.vagtId = v.VagtId JOIN Bruger b ON r.BrugerId = b.BrugerId WHERE r.VagtRapportId = @id";
+
+            using (SqlConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", vagtRapportId);
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            rapport = new RapportOversigt
+                            {
+                                VagtRapportId = reader.GetInt32(0),
+                                Virksomhed = reader.GetString(1),
+                                StartTid = reader.GetDateTime(2),
+                                MedarbejderNavn = reader.GetString(3),
+                                Rapport = reader.GetString(4),
+                                LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5)
+                            };
+                        }
+                    }
+                }
+            }
+
+            return rapport;
+        }
+
+
+        public void MarkRapportSomLaest(int vagtRapportId)
+        {
+
         }
     }
 }
