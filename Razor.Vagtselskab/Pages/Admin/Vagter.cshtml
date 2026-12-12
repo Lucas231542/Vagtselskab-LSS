@@ -4,6 +4,15 @@
 @model Razor.Vagtselskab.Pages.Admin.VagterModel
 @{ ViewData["Title"] = "Alle vagter"; } @* Titlen i browserens fane *@
 
+@if (TempData["SletBesked"] != null) @* US19: hvis en vagt lige er slettet *@
+{ @* Start på if *@
+    <div class="alert alert-success">@TempData["SletBesked"]</div> @* Grøn besked om at vagten er slettet *@
+} @* Slut på if *@
+@if (TempData["SletFejl"] != null) @* US19: hvis en vagt ikke kunne slettes *@
+{ @* Start på if *@
+    <div class="alert alert-danger">@TempData["SletFejl"]</div> @* Rød besked med grunden *@
+} @* Slut på if *@
+
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4"> @* Overskrift og tal på samme linje *@
     <div> @* Venstre side *@
         <h1 class="h3 mb-1">Alle vagter</h1> @* Overskrift *@
@@ -43,7 +52,12 @@ else { @* Der er vagter *@
                             else if (o.ErFuldtBemandet()) { <span class="badge text-bg-success">Fuldt bemandet @o.AktiveTildelinger.Count/@o.AntalMedarbejdere</span> } @* Alle pladser er dækket *@
                             else { <span class="badge text-bg-danger">Mangler @o.Mangler (@o.AktiveTildelinger.Count/@o.AntalMedarbejdere)</span> } @* Der mangler folk *@
                         </td> @* Slut på cellen *@
-                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-page="/Admin/Vagt" asp-route-id="@o.Id">Administrer</a></td> @* Knap til US2 og US3 *@
+                        <td class="text-end"> @* Celle med knapperne (de står under hinanden hvis der ikke er plads) *@
+                            <a class="btn btn-sm btn-outline-primary" asp-page="/Admin/Vagt" asp-route-id="@o.Id">Administrer</a> @* Knap til US2 og US3 *@
+                            <form method="post" asp-page-handler="Slet" asp-route-id="@o.Id" class="d-inline-block mt-1" onsubmit="return confirm('Er du sikker på at du vil slette vagten for @o.Virksomhed?');"> @* US19: formular der sletter vagten efter et ja *@
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Slet</button> @* US19: rød Slet-knap *@
+                            </form> @* Slut på formularen *@
+                        </td> @* Slut på cellen *@
                     </tr> @* Slut på rækken *@
                 } @* Slut på løkken *@
             </tbody> @* Slut på indholdet *@
