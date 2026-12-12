@@ -1,0 +1,158 @@
+// Udviklet af Ahmad Jakob Meshal
+// US18 (Opret vagtopgave): Som administrator vil jeg kunne oprette en ny vagtopgave,
+// så den kan blive tildelt en vagt.
+using Microsoft.AspNetCore.Mvc; // Bruges til IActionResult og BindProperty
+using Microsoft.AspNetCore.Mvc.RazorPages; // Bruges til PageModel
+using VagtLib; // Her ligger Vagt og IVagtRepo
+
+namespace Razor.Vagtselskab.Pages.Admin // Navnerum for administratorens sider
+{ // Start på navnerummet
+    public class OpretVagtModel : PageModel // Modellen til siden Opret vagt
+    { // Start på klassen
+        private IVagtRepo _vagtRepo; // Repo som gemmer vagten i databasen
+
+        public OpretVagtModel(IVagtRepo vagtRepo) // Konstruktør, repo'et kommer fra Program.cs
+        { // Start på konstruktøren
+            _vagtRepo = vagtRepo; // Gemmer repo'et i en variabel
+        } // Slut på konstruktøren
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public string Virksomhed { get; set; } = ""; // Kundens virksomhed
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public string Adresse { get; set; } = ""; // Hvor vagten foregår
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public DateTime StartTid { get; set; } // Hvornår vagten starter
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public DateTime SlutTid { get; set; } // Hvornår vagten slutter
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public string KundensOpgaveBeskrivelse { get; set; } = ""; // Hvad kunden vil have lavet
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public string LSSBeskrivelse { get; set; } = ""; // LSS' egen beskrivelse af opgaven
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public string Krav { get; set; } = ""; // Krav til medarbejderne
+
+        [BindProperty] // Feltet bliver udfyldt fra formularen
+        public int AntalMedarbejder { get; set; } = 1; // Hvor mange vagter der skal bruges
+
+        public List<string> Fejl { get; set; } = new List<string>(); // Liste med fejlbeskeder der vises på siden
+
+        public IActionResult OnGet() // Kører når siden bliver åbnet
+        { // Start på metoden
+            if (HttpContext.Session.ErLoggetInd() == false) // Hvis brugeren ikke er logget ind
+            { // Start på if
+                return RedirectToPage("/Login"); // Send brugeren til login
+            } // Slut på if
+            if (HttpContext.Session.ErAdministrator() == false) // Hvis brugeren ikke er administrator
+            { // Start på if
+                return RedirectToPage("/IngenAdgang"); // Send brugeren til ingen adgang
+            } // Slut på if
+
+            StartTid = DateTime.Today.AddDays(1).AddHours(18); // Forslag til starttid: i morgen kl. 18
+            SlutTid = DateTime.Today.AddDays(1).AddHours(23); // Forslag til sluttid: i morgen kl. 23
+            return Page(); // Vis siden
+        } // Slut på metoden
+
+        public IActionResult OnPost() // Kører når administratoren trykker på Opret
+        { // Start på metoden
+            if (HttpContext.Session.ErLoggetInd() == false) // Hvis brugeren ikke er logget ind
+            { // Start på if
+                return RedirectToPage("/Login"); // Send brugeren til login
+            } // Slut på if
+            if (HttpContext.Session.ErAdministrator() == false) // Hvis brugeren ikke er administrator
+            { // Start på if
+                return RedirectToPage("/IngenAdgang"); // Send brugeren til ingen adgang
+            } // Slut på if
+
+            if (string.IsNullOrWhiteSpace(Virksomhed)) // Tjek om virksomhed er tom
+            { // Start på if
+                Fejl.Add("Du skal skrive en virksomhed."); // Tilføj en fejlbesked
+            } // Slut på if
+            else if (Virksomhed.Length > 50) // Tjek om virksomhed er for lang
+            { // Start på else if
+                Fejl.Add("Virksomhed må højst være 50 tegn."); // Tilføj en fejlbesked
+            } // Slut på else if
+
+            if (string.IsNullOrWhiteSpace(Adresse)) // Tjek om adresse er tom
+            { // Start på if
+                Fejl.Add("Du skal skrive en adresse."); // Tilføj en fejlbesked
+            } // Slut på if
+            else if (Adresse.Length > 50) // Tjek om adresse er for lang
+            { // Start på else if
+                Fejl.Add("Adresse må højst være 50 tegn."); // Tilføj en fejlbesked
+            } // Slut på else if
+
+            if (StartTid == DateTime.MinValue) // Tjek om starttid mangler
+            { // Start på if
+                Fejl.Add("Du skal vælge en starttid."); // Tilføj en fejlbesked
+            } // Slut på if
+
+            if (SlutTid == DateTime.MinValue) // Tjek om sluttid mangler
+            { // Start på if
+                Fejl.Add("Du skal vælge en sluttid."); // Tilføj en fejlbesked
+            } // Slut på if
+            else if (SlutTid <= StartTid) // Tjek om sluttid ligger før starttid
+            { // Start på else if
+                Fejl.Add("Sluttid skal være efter starttid."); // Tilføj en fejlbesked
+            } // Slut på else if
+
+            if (string.IsNullOrWhiteSpace(KundensOpgaveBeskrivelse)) // Tjek om kundens beskrivelse er tom
+            { // Start på if
+                Fejl.Add("Du skal skrive kundens opgavebeskrivelse."); // Tilføj en fejlbesked
+            } // Slut på if
+            else if (KundensOpgaveBeskrivelse.Length > 100) // Tjek om beskrivelsen er for lang
+            { // Start på else if
+                Fejl.Add("Kundens opgavebeskrivelse må højst være 100 tegn."); // Tilføj en fejlbesked
+            } // Slut på else if
+
+            if (string.IsNullOrWhiteSpace(LSSBeskrivelse)) // Tjek om LSS-beskrivelsen er tom
+            { // Start på if
+                Fejl.Add("Du skal skrive LSS' beskrivelse."); // Tilføj en fejlbesked
+            } // Slut på if
+            else if (LSSBeskrivelse.Length > 100) // Tjek om beskrivelsen er for lang
+            { // Start på else if
+                Fejl.Add("LSS' beskrivelse må højst være 100 tegn."); // Tilføj en fejlbesked
+            } // Slut på else if
+
+            if (string.IsNullOrWhiteSpace(Krav)) // Tjek om krav er tom
+            { // Start på if
+                Fejl.Add("Du skal skrive krav til medarbejderne."); // Tilføj en fejlbesked
+            } // Slut på if
+            else if (Krav.Length > 100) // Tjek om krav er for lang
+            { // Start på else if
+                Fejl.Add("Krav må højst være 100 tegn."); // Tilføj en fejlbesked
+            } // Slut på else if
+
+            if (AntalMedarbejder < 1) // Tjek om antal medarbejdere er under 1
+            { // Start på if
+                Fejl.Add("Der skal være mindst 1 medarbejder."); // Tilføj en fejlbesked
+            } // Slut på if
+
+            if (Fejl.Count > 0) // Hvis der er fundet fejl
+            { // Start på if
+                return Page(); // Vis siden igen med fejlbeskederne
+            } // Slut på if
+
+            Vagt vagt = new Vagt(); // Lav en ny tom vagt
+            vagt.Dato = StartTid.Date; // Datoen er dagen hvor vagten starter
+            vagt.StartTid = StartTid; // Sæt starttid
+            vagt.SlutTid = SlutTid; // Sæt sluttid
+            vagt.Virksomhed = Virksomhed.Trim(); // Sæt virksomhed uden mellemrum i enderne
+            vagt.Adresse = Adresse.Trim(); // Sæt adresse uden mellemrum i enderne
+            vagt.KundensOpgaveBeskrivelse = KundensOpgaveBeskrivelse.Trim(); // Sæt kundens beskrivelse
+            vagt.LSSBeskrivelse = LSSBeskrivelse.Trim(); // Sæt LSS' beskrivelse
+            vagt.Krav = Krav.Trim(); // Sæt krav
+            vagt.AntalMedarbejder = AntalMedarbejder; // Sæt antal medarbejdere
+
+            _vagtRepo.Add(vagt); // Gem vagten i databasen
+
+            TempData["Besked"] = "Vagtopgaven for " + vagt.Virksomhed + " er oprettet."; // Besked der vises på listen
+            return RedirectToPage("/Admin/Vagter"); // Gå tilbage til listen over alle vagter
+        } // Slut på metoden
+    } // Slut på klassen
+} // Slut på navnerummet

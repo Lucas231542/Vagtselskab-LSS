@@ -1,0 +1,68 @@
+@page
+@* Udviklet af Ahmad Jakob Meshal - US18 (Opret vagtopgave) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.Admin.OpretVagtModel
+@{ ViewData["Title"] = "Opret vagtopgave"; } @* Titlen i browserens fane *@
+
+<h1 class="h3 mb-1">Opret vagtopgave</h1> @* Overskrift *@
+<p class="text-muted mb-4">Udfyld alle felter og tryk på Opret.</p> @* Undertekst *@
+
+@if (Model.Fejl.Count > 0) @* Hvis der er fejl i formularen *@
+{ @* Start på if *@
+    <div class="alert alert-danger"> @* Rød boks til fejlene *@
+        <ul class="mb-0"> @* Liste med fejl *@
+            @foreach (string fejl in Model.Fejl) @* Gå igennem alle fejl *@
+            { @* Start på løkken *@
+                <li>@fejl</li> @* Vis én fejl *@
+            } @* Slut på løkken *@
+        </ul> @* Slut på listen *@
+    </div> @* Slut på boksen *@
+} @* Slut på if *@
+
+<form method="post" class="card card-body" style="max-width: 700px;"> @* Formularen *@
+    <div class="mb-3"> @* Felt til virksomhed *@
+        <label asp-for="Virksomhed" class="form-label">Virksomhed</label> @* Tekst over feltet *@
+        <input asp-for="Virksomhed" class="form-control" maxlength="50" /> @* Tekstfelt *@
+    </div> @* Slut på feltet *@
+
+    <div class="mb-3"> @* Felt til adresse *@
+        <label asp-for="Adresse" class="form-label">Adresse</label> @* Tekst over feltet *@
+        <input asp-for="Adresse" class="form-control" maxlength="50" /> @* Tekstfelt *@
+    </div> @* Slut på feltet *@
+
+    <div class="row"> @* Række med to felter ved siden af hinanden *@
+        <div class="col-md-6 mb-3"> @* Felt til starttid *@
+            <label asp-for="StartTid" class="form-label">Starttid</label> @* Tekst over feltet *@
+            <input asp-for="StartTid" type="datetime-local" class="form-control" /> @* Dato og klokkeslæt *@
+        </div> @* Slut på feltet *@
+        <div class="col-md-6 mb-3"> @* Felt til sluttid *@
+            <label asp-for="SlutTid" class="form-label">Sluttid</label> @* Tekst over feltet *@
+            <input asp-for="SlutTid" type="datetime-local" class="form-control" /> @* Dato og klokkeslæt *@
+        </div> @* Slut på feltet *@
+    </div> @* Slut på rækken *@
+
+    <div class="mb-3"> @* Felt til kundens beskrivelse *@
+        <label asp-for="KundensOpgaveBeskrivelse" class="form-label">Kundens opgavebeskrivelse</label> @* Tekst over feltet *@
+        <textarea asp-for="KundensOpgaveBeskrivelse" class="form-control" rows="2" maxlength="100"></textarea> @* Tekstboks *@
+    </div> @* Slut på feltet *@
+
+    <div class="mb-3"> @* Felt til LSS' beskrivelse *@
+        <label asp-for="LSSBeskrivelse" class="form-label">LSS' beskrivelse</label> @* Tekst over feltet *@
+        <textarea asp-for="LSSBeskrivelse" class="form-control" rows="2" maxlength="100"></textarea> @* Tekstboks *@
+    </div> @* Slut på feltet *@
+
+    <div class="mb-3"> @* Felt til krav *@
+        <label asp-for="Krav" class="form-label">Krav til medarbejderne</label> @* Tekst over feltet *@
+        <input asp-for="Krav" class="form-control" maxlength="100" /> @* Tekstfelt *@
+    </div> @* Slut på feltet *@
+
+    <div class="mb-3"> @* Felt til antal medarbejdere *@
+        <label asp-for="AntalMedarbejder" class="form-label">Antal medarbejdere</label> @* Tekst over feltet *@
+        <input asp-for="AntalMedarbejder" type="number" min="1" class="form-control" style="max-width: 150px;" /> @* Talfelt *@
+    </div> @* Slut på feltet *@
+
+    <div class="d-flex gap-2"> @* Knapperne *@
+        <button type="submit" class="btn btn-primary">Opret</button> @* Knap der gemmer vagten *@
+        <a asp-page="/Admin/Vagter" class="btn btn-outline-secondary">Annuller</a> @* Tilbage til listen uden at gemme *@
+    </div> @* Slut på knapperne *@
+</form> @* Slut på formularen *@
