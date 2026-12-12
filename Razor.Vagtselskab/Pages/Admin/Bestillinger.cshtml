@@ -1,0 +1,75 @@
+@page
+@* Udviklet af Ahmad Jakob Meshal - US21 (Admin skal bekræfte bestilling) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.Admin.BestillingerModel
+@using VagtLib @* Så siden kender Vagtbestilling og Vagtopgave *@
+@{ ViewData["Title"] = "Bestillinger"; } @* Titlen i browserens fane *@
+
+<h1 class="h3 mb-1">Nye bestillinger</h1> @* Overskrift *@
+<p class="text-muted mb-4">Bestillinger fra kunder der venter på at blive bekræftet.</p> @* Undertekst *@
+
+@if (TempData["BestillingBesked"] != null) @* Hvis en bestilling lige er bekræftet eller afvist *@
+{ @* Start på if *@
+    <div class="alert alert-success">@TempData["BestillingBesked"]</div> @* Grøn besked *@
+} @* Slut på if *@
+@if (TempData["BestillingFejl"] != null) @* Hvis noget gik galt *@
+{ @* Start på if *@
+    <div class="alert alert-danger">@TempData["BestillingFejl"]</div> @* Rød besked *@
+} @* Slut på if *@
+
+@if (Model.Afventende.Count == 0) @* Hvis der ikke er nogen bestillinger der venter *@
+{ @* Start på if *@
+    <div class="alert alert-info">Der er ingen bestillinger der afventer.</div> @* Blå besked *@
+} @* Slut på if *@
+
+@foreach (Vagtbestilling b in Model.Afventende) @* Ét kort for hver bestilling *@
+{ @* Start på løkken *@
+    <div class="card mb-3"> @* Kortet *@
+        <div class="card-body"> @* Indholdet i kortet *@
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2"> @* Overskrift og knapper på samme linje *@
+                <div> @* Venstre side *@
+                    <h2 class="h5 mb-1">@b.Kunde?.Virksomhedsnavn</h2> @* Kundens navn *@
+                    <p class="text-muted mb-0">Bestilling nr. @b.Id, bestilt @b.Bestillingsdato.ToString("dd-MM-yyyy HH:mm") · Tlf. @b.Kunde?.Telefon</p> @* Nummer, dato og telefon *@
+                    <span class="badge text-bg-warning mt-2">@b.Status</span> @* Status (Afventer) *@
+                </div> @* Slut på venstre side *@
+                <div class="d-flex gap-2"> @* Højre side med knapper *@
+                    <form method="post" asp-page-handler="Bekraeft" asp-route-id="@b.Id"> @* Formular til Bekræft *@
+                        <button type="submit" class="btn btn-success">Bekræft</button> @* Grøn knap *@
+                    </form> @* Slut på formularen *@
+                    <form method="post" asp-page-handler="Afvis" asp-route-id="@b.Id" onsubmit="return confirm('Er du sikker på at du vil afvise bestillingen?');"> @* Formular til Afvis (spørger først) *@
+                        <button type="submit" class="btn btn-outline-danger">Afvis</button> @* Rød knap *@
+                    </form> @* Slut på formularen *@
+                </div> @* Slut på højre side *@
+            </div> @* Slut på linjen *@
+
+            @if (b.Opgaver.Count == 0) @* Hvis bestillingen ikke har nogen vagter *@
+            { @* Start på if *@
+                <p class="text-muted mt-3 mb-0">Bestillingen har ingen vagter endnu.</p> @* Besked *@
+            } @* Slut på if *@
+            else @* Hvis der er vagter *@
+            { @* Start på else *@
+                <table class="table table-sm mt-3 mb-0"> @* Tabel med vagterne *@
+                    <thead> @* Overskrifter *@
+                        <tr> @* Overskriftsrækken *@
+                            <th>Dato og tid</th> @* Kolonne 1 *@
+                            <th>Opgave</th> @* Kolonne 2 *@
+                            <th>Adresse</th> @* Kolonne 3 *@
+                            <th>Medarbejdere</th> @* Kolonne 4 *@
+                        </tr> @* Slut på rækken *@
+                    </thead> @* Slut på overskrifterne *@
+                    <tbody> @* Indholdet *@
+                        @foreach (Vagtopgave o in b.Opgaver) @* Én række for hver vagt *@
+                        { @* Start på løkken *@
+                            <tr> @* Rækken *@
+                                <td>@o.Starttid.ToString("dd-MM-yyyy HH:mm") – @o.Sluttid.ToString("HH:mm")</td> @* Hvornår *@
+                                <td>@o.KundensOpgavebeskrivelse</td> @* Hvad *@
+                                <td>@o.Adresse</td> @* Hvor *@
+                                <td>@o.AntalMedarbejdere</td> @* Hvor mange *@
+                            </tr> @* Slut på rækken *@
+                        } @* Slut på løkken *@
+                    </tbody> @* Slut på indholdet *@
+                </table> @* Slut på tabellen *@
+            } @* Slut på else *@
+        </div> @* Slut på indholdet *@
+    </div> @* Slut på kortet *@
+} @* Slut på løkken *@
