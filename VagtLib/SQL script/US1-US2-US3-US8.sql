@@ -45,7 +45,7 @@ CREATE TABLE Bekraeftelse ( -- Ny tabel
 -- Fravær: "Medarbejder har Fravær" (1 til 0..*)
 CREATE TABLE Fravaer ( -- Ny tabel
     Id INT IDENTITY(1,1) PRIMARY KEY, -- Fraværets nummer
-    MedarbejderId INT NOT NULL REFERENCES Bruger(BrugerId), -- Medarbejderen der har fri
+    MedarbejderId INT NOT NULL REFERENCES Bruger(BrugerId) ON DELETE CASCADE, -- Medarbejderen der har fri
     Type NVARCHAR(20) NOT NULL, -- Fridag eller Ferie
     Startdato DATE NOT NULL, -- Første fridag
     Slutdato DATE NOT NULL, -- Sidste fridag

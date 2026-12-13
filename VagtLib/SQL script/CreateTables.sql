@@ -31,9 +31,9 @@ ErKunde bit not null
 Create Table vagtRapport(
 VagtRapportId int primary key identity(1,1),
 vagtId int not null,
-BrugerId int not null,
+BrugerId int null,
 Rapport varchar(500) not null,
-Foreign Key (BrugerId) references Bruger(BrugerId),
+Foreign Key (BrugerId) references Bruger(BrugerId) ON DELETE SET NULL,
 Foreign Key (vagtId) references vagter(vagtId)
 
 )
@@ -44,7 +44,6 @@ CREATE TABLE Tilmelding
     BrugerId INT NOT NULL,
 
     FOREIGN KEY (VagtId) REFERENCES Vagter(VagtId),
-    FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId),
+    FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId) ON DELETE CASCADE,
 );
-
 

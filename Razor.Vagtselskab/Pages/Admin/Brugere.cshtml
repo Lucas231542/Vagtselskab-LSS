@@ -67,18 +67,12 @@
                         {
                             <tr><td>@b.Navn</td><td>@b.Email</td><td class="text-nowrap">@b.Telefonnummer</td><td>@b.Brugernavn</td>
                                 <td>
-                                    <form method="Post">
-                                        <input type="hidden"
-                                               name="id"
-                                               value="@b.BrugerId" />
-                
-                                        <button asp-page-handler="Slet"
-                                                type="submit"
-                                                class="btn btn-danger"
-                                                onclick="return confirm('Er du sikker på at slette @b.Navn?')"> 
-                                            Slet
-                                        </button>
-                                    </form>
+                                     <a asp-page="/Admin/AdministrerBruger"
+                                        asp-route-id="@b.BrugerId"
+                                        class="btn btn-primary btn-sm">
+                                            Administer
+                                        </a>
+                                        
                                 </td>
                             
                             

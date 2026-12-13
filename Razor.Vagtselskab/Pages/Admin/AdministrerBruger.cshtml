@@ -1,0 +1,65 @@
+﻿@page
+@model Razor.Vagtselskab.Pages.Admin.AdministrerBrugerModel
+@{
+}
+
+<div class="card">
+	<div class="card-body">
+		<form method="post">
+			<input asp-for="bruger.BrugerId" type="hidden"/>
+			
+			<div class="mb-3">
+				<label asp-for="bruger.Navn" class="form-label"></label>
+				<input asp-for="bruger.Navn" class="form-control"/>
+			</div>
+			<div class="mb-3">
+				<label asp-for="bruger.Email" class="form-label"></label>
+				<input asp-for="bruger.Email" class="form-control" />
+			</div>
+			<div class="mb-3">
+				<label asp-for="bruger.Telefonnummer" class="form-label"></label>
+				<input asp-for="bruger.Telefonnummer" class="form-control" />
+			</div>
+			<div class="mb-3">
+				<label asp-for="bruger.Brugernavn" class="form-label"></label>
+				<input asp-for="bruger.Brugernavn" class="form-control" />
+			</div>
+			<div class="mb-3">
+				<label asp-for="bruger.Adgangskode" class="form-label"></label>
+				<input asp-for="bruger.Adgangskode" class="form-control" />
+			</div>
+			
+			<div class="mb-3">
+				<button asp-page-handler="Gem"
+						type="submit"
+						class="btn btn-success">
+					Gem ændringer
+					</button>
+					<form method="post">
+						<input type="hidden"
+						name="id"
+						value="@Model.bruger.BrugerId"/>
+					<button asp-page-handler="Slet"
+							type="submit"
+							class="btn btn-danger"
+							onclick="return confirm('Er du sikker på at slette Brugeren?')">
+						Slet
+					</button>
+
+					</form>
+			
+				<a asp-page="Brugere"
+				class="btn btn-secondary">
+			Tilbage
+			</a>
+
+			</div>
+
+
+
+		</form>
+
+
+	</div>
+
+</div>
