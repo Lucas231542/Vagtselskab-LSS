@@ -10,5 +10,26 @@
 <p><strong>Rapport:</strong> @Model.Rapport.Rapport</p>
 <p><strong>Læst af admin:</strong> @(Model.Rapport.LaestAfAdmin?.ToString("dd-MM-yyyy HH:mm") ?? "Ikke læst endnu")</p>
 </div>
+@* Tilføjet af Sofyane Amrhar: US9 (feedback på rapport) *@
+<h3>Feedback</h3>
 
+@if (Model.FeedbackListe.Count == 0)
+{
+    <p>Der er ingen feedback endnu.</p>
+}
+else
+{
+    <ul>
+        @foreach (var feedback in Model.FeedbackListe)
+        {
+            <li>@feedback.OprettetTidspunkt.ToString("dd-MM-yyyy HH:mm"): @feedback.Tekst</li>
+        }
+    </ul>
+}
+
+<form method="post" asp-route-id="@Model.Rapport.VagtRapportId">
+    <textarea asp-for="NyFeedback" rows="4" cols="50"></textarea>
+    <br />
+    <button type="submit">Send feedback</button>
+</form>
     
