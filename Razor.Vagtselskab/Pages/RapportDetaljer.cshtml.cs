@@ -4,41 +4,51 @@ using VagtLib;
 
 namespace Razor.Vagtselskab.Pages
 {
-    // Lavet af Sofyane Amrhar: US12 RapportDetaljer 
+    //  US12 RapportDetaljer 
 
     public class RapportDetaljerModel : PageModel
     {
         private readonly IVagtRapportRepo _vagtRapportRepo;
-        private readonly IFeedbackRepo _feedbackRepo; // Tilføjet af Sofyane Amrhar: US9
+        private readonly IFeedbackRepo _feedbackRepo; 
+        private readonly IBrugerRepo _brugerRepo; 
         
         public RapportOversigt Rapport { get; set; }
-        // Tilføjet af Sofyane Amrhar: US9 (feedback på rapport)
+        // US9 (feedback på rapport)
         public List<Feedback> FeedbackListe { get; set; } = new List<Feedback>();
 
         [BindProperty]
         public string NyFeedback { get; set; }
 
-        public RapportDetaljerModel(IVagtRapportRepo vagtRapportRepo, IFeedbackRepo feedbackRepo)
+        public RapportDetaljerModel(IVagtRapportRepo vagtRapportRepo, IFeedbackRepo feedbackRepo, IBrugerRepo brugerRepo)
         {
         
             _vagtRapportRepo = vagtRapportRepo;
             _feedbackRepo = feedbackRepo;
+            _brugerRepo = brugerRepo;
         }
 
         public IActionResult OnGet(int id)
         {
+            // US12 (kun admin markerer rapport som læst)
+            int? brugerId = HttpContext.Session.BrugerId();
+            Bruger? bruger = brugerId == null ? null : _brugerRepo.GetById(brugerId.Value);
+            if (bruger != null && bruger.ErLeder)
+            {
+                _vagtRapportRepo.MarkRapportSomLaest(id);
+            }
+
             Rapport = _vagtRapportRepo.GetRapportOversigtById(id);
 
             if (Rapport == null)
             {
                 return NotFound();
             }
-            _vagtRapportRepo.MarkRapportSomLaest(id);
+
             FeedbackListe = _feedbackRepo.GetByVagtRapportId(id);
             return Page();
         }
         
-        // Tilføjet af Sofyane Amrhar: US9 (kunde sender feedback)
+        //  US9 (kunde sender feedback)
         public IActionResult OnPost(int id)
         {
             int? brugerId = HttpContext.Session.BrugerId();
