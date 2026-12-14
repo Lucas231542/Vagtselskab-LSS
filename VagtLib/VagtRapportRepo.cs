@@ -107,5 +107,82 @@ namespace VagtLib
                 cmd.ExecuteNonQuery();
             }
         }
+        
+        // Tilføjet af Sofyane Amrhar: US12 (rapportliste og detaljeside)
+        public List<RapportOversigt> GetAllRapportOversigt()
+        {
+            List<RapportOversigt> liste = new List<RapportOversigt>();
+
+            using (DbConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+
+                string sql = "\"SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.Dato DESC\"";
+                DbCommand cmd = conn.LavKommando(sql);
+                DbDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    RapportOversigt rapport = new RapportOversigt
+                    {
+                        VagtRapportId = reader.GetInt32(0),
+                        Virksomhed = reader.GetString(1),
+                        StartTid = reader.GetDateTime(2),
+                        MedarbejderNavn = reader.GetString(3),
+                        Rapport = reader.GetString(4),
+                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5)
+                    };
+                    liste.Add(rapport);
+                }
+            }
+
+            return liste;
+        }
+        
+        public RapportOversigt GetRapportOversigtById(int vagtRapportId)
+        {
+            RapportOversigt rapport = null;
+
+            using (DbConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+
+                string sql = "\"SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId WHERE r.VagtRapportId = @id\"";
+                DbCommand cmd = conn.LavKommando(sql);
+                cmd.Parameters.AddWithValue("@id", vagtRapportId);
+                DbDataReader reader = cmd.ExecuteReader();
+
+                if (reader.Read())
+                {
+                    rapport = new RapportOversigt
+                    {
+                        VagtRapportId = reader.GetInt32(0),
+                        Virksomhed = reader.GetString(1),
+                        StartTid = reader.GetDateTime(2),
+                        MedarbejderNavn = reader.GetString(3),
+                        Rapport = reader.GetString(4),
+                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5)
+                    };
+                }
+                
+                
+            }
+
+            return rapport;
+        }
+        
+        // Tilføjet af Sofyane Amrhar: US12 (markér rapport som læst)
+        public void MarkRapportSomLaest(int vagtRapportId)
+        {
+            using (DbConnection conn = _db.GetConnection())
+            {
+                conn.Open();
+
+                string sql = "";
+                DbCommand cmd = conn.LavKommando(sql);
+                cmd.Parameters.AddWithValue("@id", vagtRapportId);
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }
