@@ -172,6 +172,34 @@ namespace Razor.Vagtselskab.Repositories
                 }
             }
         }
+        
+        // Tilføjet af Sofyane Amrhar: US10 (vagter pr. virksomhed)
+        public Dictionary<string, int> GetAntalVagterPrVirksomhed(DateTime fra, DateTime til)
+        {
+            Dictionary<string, int> antal = new Dictionary<string, int>();
+
+            using (DbConnection conn = _dbConnecter.GetConnection())
+            {
+                conn.Open();
+
+                string sql = "SELECT Virksomhed, COUNT(*) FROM Vagter WHERE Dato >= @fra AND Dato < @til GROUP BY Virksomhed ORDER BY Virksomhed";
+                using (DbCommand cmd = conn.LavKommando(sql))
+                {
+                    cmd.Parameters.AddWithValue("@fra", fra);
+                    cmd.Parameters.AddWithValue("@til", til);
+
+                    using (DbDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            antal.Add(reader.GetString(0), reader.GetInt32(1));
+                        }
+                    }
+                }
+            }
+
+            return antal;
+        }
     }
 }
 
