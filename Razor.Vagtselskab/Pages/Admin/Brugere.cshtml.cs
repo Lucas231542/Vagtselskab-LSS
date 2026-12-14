@@ -94,42 +94,6 @@ namespace Razor.Vagtselskab.Pages.Admin
             return Page();
         }
 
-        //public IActionResult OnPostSlet(int id)
-        //{
-
-        //    IActionResult? afvis = AfvisHvisIkkeAdministrator();
-        //    if (afvis != null) return afvis;
-        //    if (_brugerRepo.GetById(id) == null)
-        //    {
-        //        ModelState.AddModelError("Slet", "Bruger findes ikke.");
-        //        HentLister();
-        //        return Page();
-        //    }
-        //    Bruger bruger = _brugerRepo.GetById(id)!;
-        //    _brugerRepo.Delete(id);
-        //    Besked = $"{bruger.Navn} er slettet fra systemet.";
-
-        //    return RedirectToPage();
-        //}
-
-       //public IActionResult OnPostUpdate(int id)
-       //{
-       //     IActionResult? afvis = AfvisHvisIkkeAdministrator();
-       //     if (afvis != null) return afvis;
-       //     if (_brugerRepo.GetById(id) == null)
-       //     {
-       //         ModelState.AddModelError("Update", "Bruger findes ikke.");
-       //         HentLister();
-       //         return Page();
-       //     }
-       //     Bruger bruger = _brugerRepo.GetById(id)!;
-       //     Besked = $"{bruger.Navn} oplysninger er opdateret";
-       //     _brugerRepo.Update(bruger);
-
-       //     return RedirectToPage();
-
-       // }
-
 
         private void HentLister()
         {
