@@ -46,6 +46,8 @@ namespace Razor.Vagtselskab.Pages.Admin
         }
 
         [BindProperty] public NyBruger Ny { get; set; } = new();
+        [BindProperty] public int SletId { get; set; }
+
         [TempData] public string? Besked { get; set; }
 
         public List<Bruger> Medarbejdere { get; set; } = new();
@@ -91,6 +93,7 @@ namespace Razor.Vagtselskab.Pages.Admin
             HentLister();
             return Page();
         }
+
 
         private void HentLister()
         {

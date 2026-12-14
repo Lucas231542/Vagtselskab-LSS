@@ -13,7 +13,8 @@ namespace VagtLib
         Bruger? Login(string brugernavn, string adgangskode);
         void Opret(Bruger bruger);
         void Update(Bruger bruger);
-     
+        void Delete(int brugerId);
+
 
     }
 }

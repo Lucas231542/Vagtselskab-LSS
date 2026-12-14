@@ -1,0 +1,24 @@
+@page
+@model Razor.Vagtselskab.Pages.VagtFrekvensModel
+
+<h2>Vagt frekvens</h2>
+
+<form method="get">
+    <label>Fra: <input type="date" name="fra" value="@Model.Fra.ToString("yyyy-MM-dd")" /></label>
+    <label>Til: <input type="date" name="til" value="@Model.Til.ToString("yyyy-MM-dd")" /></label>
+    <button type="submit">Vis</button>
+</form>
+
+<table>
+    <tr>
+        <th>Virksomhed</th>
+        <th>Antal vagter</th>
+    </tr>
+    @foreach (var par in Model.Antal)
+    {
+        <tr>
+            <td>@par.Key</td>
+            <td>@par.Value</td>
+        </tr>
+    }
+</table>

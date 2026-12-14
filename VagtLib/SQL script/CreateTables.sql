@@ -1,6 +1,8 @@
-﻿Drop Table if exists VagtRapport
+﻿Drop Table if exists Feedback
+Drop Table if exists VagtRapport
 Drop Table if exists Tilmelding
 Drop Table if exists VagtOpgave
+Drop Table if exists OprettetTidspunkt
 Drop Table if exists Vagter
 Drop Table if exists Bruger
 
@@ -31,10 +33,13 @@ ErKunde bit not null
 Create Table vagtRapport(
 VagtRapportId int primary key identity(1,1),
 vagtId int not null,
-BrugerId int not null,
+BrugerId int null,
 Rapport varchar(500) not null,
-Foreign Key (BrugerId) references Bruger(BrugerId),
-Foreign Key (vagtId) references vagter(vagtId)
+
+OprettetTidspunkt datetime not null default getdate(),
+LaestAfAdmin datetime null, -- Tilføjet Af Sofyane Amrhar: US12
+Foreign Key (BrugerId) references Bruger(BrugerId) ON DELETE CASCADE,
+Foreign Key (vagtId) references vagter(vagtId),
 
 )
 
@@ -44,7 +49,17 @@ CREATE TABLE Tilmelding
     BrugerId INT NOT NULL,
 
     FOREIGN KEY (VagtId) REFERENCES Vagter(VagtId),
-    FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId),
+    FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId) ON DELETE CASCADE,
 );
 
+-- Tilføjet af Sofyane Amrhar: US9 (medarbejder feedback fra kunde)
+CREATE TABLE Feedback (
+                          FeedbackId INT IDENTITY(1,1) PRIMARY KEY,
+                          VagtRapportId INT NOT NULL,
+                          BrugerId INT NOT NULL,
+                          Tekst NVARCHAR(1000) NOT NULL,
+                          OprettetTidspunkt DATETIME NOT NULL DEFAULT GETDATE(),
+                          FOREIGN KEY (VagtRapportId) REFERENCES VagtRapport(VagtRapportId),
+                          FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId) ON DELETE CASCADE
+);
 

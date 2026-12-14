@@ -13,5 +13,12 @@ namespace VagtLib
             public void CreateVagtRapport(VagtRapport vagtRapport);
             public void UpdateVagtRapport(VagtRapport vagtRapport);
             public void DeleteVagtRapport(int vagtRapportId);
+            
+            // Tilføjet af Sofyane Amrhar: US11
+            public List<RapportOversigt>GetAllRapportOversigt();
+            
+            RapportOversigt GetRapportOversigtById(int rapportOversigtId);
+            void MarkRapportSomLaest(int vagtRapportId);
+
     }
 }

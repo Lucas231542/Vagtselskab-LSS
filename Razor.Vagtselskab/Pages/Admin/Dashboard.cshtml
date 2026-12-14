@@ -18,6 +18,8 @@
             <div class="forside-knapper">
                 <a class="btn btn-guld" asp-page="/Admin/Vagter">Alle vagtopgaver</a>
                 <a class="btn btn-outline-light" asp-page="/Admin/Brugere" asp-route-type="Medarbejder">Opret konto</a>
+                @* Tilføjet af Sofyane Amrhar: US10 (link til vagt frekvens) *@
+                <a class="btn btn-outline-light" asp-page="/VagtFrekvens">Vagt frekvens</a>
             </div>
             <ul class="noegletal">
                 <li><a href="#bemanding"><strong class="@(o.LedigePladser > 0 ? "mangler" : "")">@o.LedigePladser</strong> @(o.LedigePladser == 1 ? "ledig plads" : "ledige pladser") på @o.ManglerBemanding.Count @(o.ManglerBemanding.Count == 1 ? "vagt" : "vagter")</a></li>

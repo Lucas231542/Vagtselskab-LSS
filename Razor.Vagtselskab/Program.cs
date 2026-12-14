@@ -11,6 +11,7 @@ builder.Services.AddScoped<IVagtRapportRepo, VagtRapportRepo>();
 builder.Services.AddScoped<ITildeleVagtRepo, TildeleVagtRepo>();
 builder.Services.AddScoped<IBrugerRepo, BrugerRepo>();
 builder.Services.AddScoped<IVagtRepo, VagtRepo>();
+builder.Services.AddScoped<IFeedbackRepo, FeedbackRepo>(); // Tilføjet af Sofyane Amrhar: US9
 builder.Services.AddScoped<DBConnecter>();
 // Tilføjet af Ahmad Jakob Meshal: repos og service til US1, US2, US3 og US8
 builder.Services.AddScoped<IVagtopgaveRepo, VagtopgaveRepo>(); // Henter vagtopgaver (US1, US2, US3, US8)

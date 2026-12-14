@@ -37,6 +37,7 @@ namespace Razor.Vagtselskab.Pages
         // Rediger vagt
         public IActionResult OnPostRediger()
         {
+            Vagt.Dato = Vagt.StartTid.Date;
             var eksisterendeVagt = _vagtRepo.GetById(Vagt.VagtId);
 
             if (eksisterendeVagt == null)

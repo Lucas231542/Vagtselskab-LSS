@@ -65,13 +65,25 @@
                     <tbody>
                         @foreach (var b in liste)
                         {
-                            <tr><td>@b.Navn</td><td>@b.Email</td><td class="text-nowrap">@b.Telefonnummer</td><td>@b.Brugernavn</td></tr>
+                            <tr><td>@b.Navn</td><td>@b.Email</td><td class="text-nowrap">@b.Telefonnummer</td><td>@b.Brugernavn</td>
+                                <td>
+                                     <a asp-page="/Admin/AdministrerBruger"
+                                        asp-route-id="@b.BrugerId"
+                                        class="btn btn-primary btn-sm">
+                                            Administer
+                                        </a>
+                                        
+                                </td>
+                            
+                            
+                            </tr>
                         }
                     </tbody>
                 </table>
             </div>
         }
     </div>
+    
 </div>
 
 @section Scripts {

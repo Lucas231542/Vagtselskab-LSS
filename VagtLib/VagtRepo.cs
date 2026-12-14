@@ -67,23 +67,7 @@ namespace Razor.Vagtselskab.Repositories
                 {
                     cmd.Parameters.AddWithValue("@VagtId", id);
 
-                    //using (SqlDataReader reader = cmd.ExecuteReader())
-                    //{
-                    //    if (reader.Read())
-                    //    {
-                    //        Vagt vagt = new Vagt
-                    //        {
-                    //            VagtId = reader.GetInt32(0),
-                    //            StartTid = reader.GetDateTime(2),
-                    //            SlutTid = reader.GetDateTime(3),
-                    //            Adresse = reader.GetString(4),
-                    //            KundensOpgaveBeskrivelse = reader.GetString(5),
-                    //            Virksomhed = reader.GetString(6),
-                    //            LSSBeskrivelse = reader.GetString(7),
-                    //            Krav = reader.GetString(8),
-                    //            AntalMedarbejder = reader.GetInt32(9)
-                    //        };
-                    //        return vagt; 
+                  
                     using (DbDataReader reader = cmd.ExecuteReader())
                     {
                         if (reader.Read())
@@ -171,6 +155,34 @@ namespace Razor.Vagtselskab.Repositories
                     cmd.ExecuteNonQuery(); 
                 }
             }
+        }
+        
+        // Tilføjet af Sofyane Amrhar: US10 (vagter pr. virksomhed)
+        public Dictionary<string, int> GetAntalVagterPrVirksomhed(DateTime fra, DateTime til)
+        {
+            Dictionary<string, int> antal = new Dictionary<string, int>();
+
+            using (DbConnection conn = _dbConnecter.GetConnection())
+            {
+                conn.Open();
+
+                string sql = "SELECT Virksomhed, COUNT(*) FROM Vagter WHERE Dato >= @fra AND Dato < @til GROUP BY Virksomhed ORDER BY Virksomhed";
+                using (DbCommand cmd = conn.LavKommando(sql))
+                {
+                    cmd.Parameters.AddWithValue("@fra", fra);
+                    cmd.Parameters.AddWithValue("@til", til);
+
+                    using (DbDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            antal.Add(reader.GetString(0), reader.GetInt32(1));
+                        }
+                    }
+                }
+            }
+
+            return antal;
         }
     }
 }
