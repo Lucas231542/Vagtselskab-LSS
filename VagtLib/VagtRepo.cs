@@ -60,7 +60,7 @@ namespace Razor.Vagtselskab.Repositories
             using (DbConnection conn = _dbConnecter.GetConnection())
             {
                 conn.Open();
-
+                 
                 string sql = "SELECT * FROM Vagter WHERE VagtId = @VagtId";
 
                 using (DbCommand cmd = new SqlCommand(sql, (SqlConnection)conn))
