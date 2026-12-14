@@ -39,7 +39,9 @@
                         </li>
 					<li class="nav-item">
 					<a class="nav-link text-dark" asp-area="" asp-page="/VagtRapportSkr">Vagter</a> </li>
-                    @* Login-linket er fjernet her, fordi knappen "Log ind" øverst til højre er nok (Ahmad Jakob Meshal) *@
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-page="/Login">Login</a>
+                    </li>
                     @if (!Razor.Vagtselskab.Adgang.ErLoggetInd(Context.Session))
                     {
                         @* Links til afsnittene på landing page *@
