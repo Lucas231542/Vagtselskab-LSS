@@ -1,6 +1,6 @@
 @* Landing page: vises på forsiden, når ingen er logget ind. Alle vagter og navne her er eksempler. *@
 @{
-    bool loggetInd = Context.Session.ErLoggetInd(); // Så vises en knap til ens eget overblik i stedet for login
+    bool loggetInd = Context.Session.ErLoggetInd(); // Så vises en knap til ens eget overblik
 }
 
 @* 1. Toppen *@
@@ -13,8 +13,9 @@
                 for administratoren, medarbejderen og kunden.
             </p>
             <div class="forside-knapper">
+                @* Knappen til overblikket vises kun, når man er logget ind *@
                 @if (loggetInd) { <a class="btn btn-guld btn-lg" asp-page="/Dashboard">Gå til dit overblik</a> }
-                else { <a class="btn btn-guld btn-lg" asp-page="/Login">Log ind</a> }
+                @* Ingen ekstra login-knap her, man logger ind med knappen øverst til højre (Ahmad Jakob Meshal) *@
                 <a class="btn btn-outline-light btn-lg" href="#funktioner">Se funktionerne</a>
             </div>
         </div>
