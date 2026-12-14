@@ -19,6 +19,7 @@ builder.Services.AddScoped<IVagttildelingRepo, VagttildelingRepo>(); // Gemmer o
 builder.Services.AddScoped<IRapportvisningRepo, RapportvisningRepo>(); // Henter en rapport til kunden (US8)
 builder.Services.AddScoped<TildelingService>(); // Reglerne for at tildele og fjerne (US2, US3)
 builder.Services.AddScoped<BrugerService>(); // Reglerne for at oprette kunder og medarbejdere
+builder.Services.AddScoped<IVagtbestillingRepo, VagtbestillingRepo>(); // US21: henter, bekræfter og afviser bestillinger
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 var connectionString = builder.Configuration["DefaultConnection"];
