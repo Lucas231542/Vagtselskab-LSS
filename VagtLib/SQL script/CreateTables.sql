@@ -1,6 +1,8 @@
-﻿Drop Table if exists VagtRapport
+﻿Drop Table if exists Feedback
+Drop Table if exists VagtRapport
 Drop Table if exists Tilmelding
 Drop Table if exists VagtOpgave
+Drop Table if exists OprettetTidspunkt
 Drop Table if exists Vagter
 Drop Table if exists Bruger
 
@@ -36,7 +38,7 @@ Rapport varchar(500) not null,
 
 OprettetTidspunkt datetime not null default getdate(),
 LaestAfAdmin datetime null, -- Tilføjet Af Sofyane Amrhar: US12
-Foreign Key (BrugerId) references Bruger(BrugerId),
+Foreign Key (BrugerId) references Bruger(BrugerId) ON DELETE CASCADE,
 Foreign Key (vagtId) references vagter(vagtId),
 
 )
@@ -58,6 +60,6 @@ CREATE TABLE Feedback (
                           Tekst NVARCHAR(1000) NOT NULL,
                           OprettetTidspunkt DATETIME NOT NULL DEFAULT GETDATE(),
                           FOREIGN KEY (VagtRapportId) REFERENCES VagtRapport(VagtRapportId),
-                          FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId)
+                          FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId) ON DELETE CASCADE
 );
 

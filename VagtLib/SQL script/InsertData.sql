@@ -92,4 +92,4 @@ VALUES
 (3,2);
 
 
-Select * From vagtRapport
+
