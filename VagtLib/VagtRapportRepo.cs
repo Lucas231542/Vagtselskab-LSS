@@ -117,7 +117,7 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "\"SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.Dato DESC\"";
+                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.Dato DESC";
                 DbCommand cmd = conn.LavKommando(sql);
                 DbDataReader reader = cmd.ExecuteReader();
 
@@ -147,7 +147,7 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "\"SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId WHERE r.VagtRapportId = @id\"";
+                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId WHERE r.VagtRapportId = @id";
                 DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@id", vagtRapportId);
                 DbDataReader reader = cmd.ExecuteReader();
@@ -178,7 +178,7 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "";
+                string sql = "UPDATE VagtRapport SET LaestAfAdmin = GETDATE() WHERE VagtRapportId = @id";
                 DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@id", vagtRapportId);
                 cmd.ExecuteNonQuery();
