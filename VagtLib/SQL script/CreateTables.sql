@@ -50,3 +50,14 @@ CREATE TABLE Tilmelding
     FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId) ON DELETE CASCADE,
 );
 
+-- Tilføjet af Sofyane Amrhar: US9 (medarbejder feedback fra kunde)
+CREATE TABLE Feedback (
+                          FeedbackId INT IDENTITY(1,1) PRIMARY KEY,
+                          VagtRapportId INT NOT NULL,
+                          BrugerId INT NOT NULL,
+                          Tekst NVARCHAR(1000) NOT NULL,
+                          OprettetTidspunkt DATETIME NOT NULL DEFAULT GETDATE(),
+                          FOREIGN KEY (VagtRapportId) REFERENCES VagtRapport(VagtRapportId),
+                          FOREIGN KEY (BrugerId) REFERENCES Bruger(BrugerId)
+);
+
