@@ -78,6 +78,16 @@
     <aside>
         <section id="bestillinger" class="sideboks">
             <h2>Afventer bekræftelse</h2>
+            @* Grøn besked når en bestilling er bekræftet (Ahmad Jakob Meshal) *@
+            @if (TempData["DashboardBesked"] != null)
+            {
+                <div class="alert alert-success py-2">@TempData["DashboardBesked"]</div> @* Viser beskeden *@
+            }
+            @* Rød besked hvis det ikke lykkedes *@
+            @if (TempData["DashboardFejl"] != null)
+            {
+                <div class="alert alert-danger py-2">@TempData["DashboardFejl"]</div> @* Viser fejlen *@
+            }
             @if (o.AfventerBekraeftelse.Count == 0) { <p class="text-muted mb-0">Alle bestillinger er bekræftet.</p> }
             <ul>
                 @foreach (var b in o.AfventerBekraeftelse)
@@ -86,6 +96,10 @@
                         <strong>@b.Kunde?.Virksomhedsnavn</strong>
                         <span>@b.Opgaver.Count @(b.Opgaver.Count == 1 ? "vagt" : "vagter"), bestilt @Dansk.Dato(b.Bestillingsdato, "d. MMM")</span>
                         <a href="tel:@b.Kunde?.Telefon">Ring @b.Kunde?.Telefon</a>
+                        @* Knap der bekræfter bestillingen med det samme *@
+                        <form method="post" asp-page-handler="Bekraeft" asp-route-id="@b.Id" class="mt-1">
+                            <button type="submit" class="btn btn-success btn-sm">Bekræft</button> @* Sender bestillingens nummer til OnPostBekraeft *@
+                        </form>
                     </li>
                 }
             </ul>
