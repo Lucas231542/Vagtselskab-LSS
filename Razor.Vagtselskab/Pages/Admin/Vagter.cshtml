@@ -12,8 +12,14 @@
     <div class="d-flex gap-2"> @* Højre side med små mærker *@
         <span class="badge text-bg-secondary fs-6">@Model.Vagtopgaver.Count vagter i alt</span> @* Antal vagter *@
         <span class="badge fs-6 @(Model.AntalManglerBemanding > 0 ? "text-bg-danger" : "text-bg-success")">@Model.AntalManglerBemanding mangler bemanding</span> @* Rød hvis der mangler folk *@
+        <a class="btn btn-primary btn-sm" asp-page="/Admin/OpretVagt">+ Opret vagtopgave</a> @* US18: knap til at oprette en ny vagtopgave *@
     </div> @* Slut på højre side *@
 </div> @* Slut på linjen *@
+
+@if (TempData["Besked"] != null) @* US18: hvis der lige er oprettet en vagtopgave *@
+{ @* Start på if *@
+    <div class="alert alert-success">@TempData["Besked"]</div> @* Grøn besked om at vagten er oprettet *@
+} @* Slut på if *@
 
 @if (Model.Vagtopgaver.Count == 0) { <div class="alert alert-info">Der er ingen vagter endnu.</div> } @* Besked i stedet for en tom tabel *@
 else { @* Der er vagter *@
