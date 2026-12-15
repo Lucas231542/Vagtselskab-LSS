@@ -31,6 +31,7 @@ namespace VagtLib.Tests // Navnerum for testene
 
         public List<Vagtopgave> HentAlle() => _db.Vagter.Keys.Select(id => HentMedId(id)!).Where(o => !o.ErArkiveret).ToList(); // Alle opgaver, der ikke er arkiveret
         public List<Vagtopgave> HentArkiverede() => _db.Vagter.Keys.Select(id => HentMedId(id)!).Where(o => o.ErArkiveret).ToList(); // US19: kun de arkiverede
+        public void SaetArkiveret(int vagtId, bool arkiveret) => _db.Vagter[vagtId].Arkiveret = arkiveret; // US19: arkiver eller gendan
         public List<Vagtopgave> HentForKunde(int kundeId) => HentAlle().Where(o => o.Vagtbestilling?.KundeId == kundeId).ToList(); // Kun kundens
     } // Slut på klassen
 

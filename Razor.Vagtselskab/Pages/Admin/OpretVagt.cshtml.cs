@@ -1,137 +1,84 @@
 // Udviklet af Ahmad Jakob Meshal
-// US18 (Opret vagtopgave): Som administrator vil jeg kunne oprette en ny vagtopgave,
-// så den kan blive tildelt en vagt.
+// US18 (Opret vagtopgave): Som administrator vil jeg oprette en vagtopgave for en kunde og sætte en medarbejder på,
+// så kunden kan se vagten og hvem der kommer.
 using Microsoft.AspNetCore.Mvc; // Bruges til IActionResult og BindProperty
 using Microsoft.AspNetCore.Mvc.RazorPages; // Bruges til PageModel
-using VagtLib; // Her ligger Vagt og IVagtRepo
+using VagtLib; // Her ligger Vagt og repos
 
 namespace Razor.Vagtselskab.Pages.Admin // Navnerum for administratorens sider
 { // Start på navnerummet
     public class OpretVagtModel : PageModel // Modellen til siden Opret vagt
     { // Start på klassen
-        private IVagtRepo _vagtRepo; // Repo som gemmer vagten i databasen
+        private IVagtbestillingRepo _bestillingRepo; // Laver bestillingen og vagten
+        private IBrugerRepo _brugerRepo; // Henter kunderne
+        private IMedarbejderRepo _medarbejderRepo; // Henter medarbejderne
+        private IVagtopgaveRepo _opgaveRepo; // Finder den nye vagt
+        private TildelingService _tildelingService; // Sætter medarbejderen på (samme regler som US2)
 
-        public OpretVagtModel(IVagtRepo vagtRepo) // Konstruktør, repo'et kommer fra Program.cs
+        public OpretVagtModel(IVagtbestillingRepo bestillingRepo, IBrugerRepo brugerRepo, IMedarbejderRepo medarbejderRepo, IVagtopgaveRepo opgaveRepo, TildelingService tildelingService) // Konstruktør, det hele kommer fra Program.cs
         { // Start på konstruktøren
-            _vagtRepo = vagtRepo; // Gemmer repo'et i en variabel
+            _bestillingRepo = bestillingRepo; // Gemmer bestillings-repo
+            _brugerRepo = brugerRepo; // Gemmer bruger-repo
+            _medarbejderRepo = medarbejderRepo; // Gemmer medarbejder-repo
+            _opgaveRepo = opgaveRepo; // Gemmer opgave-repo
+            _tildelingService = tildelingService; // Gemmer servicen
         } // Slut på konstruktøren
 
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public string Virksomhed { get; set; } = ""; // Kundens virksomhed
+        [BindProperty] public int KundeId { get; set; } // Den valgte kunde
+        [BindProperty] public int MedarbejderId { get; set; } // Den valgte medarbejder (0 = ingen endnu)
+        [BindProperty] public string Adresse { get; set; } = ""; // Hvor vagten foregår
+        [BindProperty] public DateTime StartTid { get; set; } // Hvornår vagten starter
+        [BindProperty] public DateTime SlutTid { get; set; } // Hvornår vagten slutter
+        [BindProperty] public string KundensOpgaveBeskrivelse { get; set; } = ""; // Hvad kunden vil have lavet
+        [BindProperty] public string LSSBeskrivelse { get; set; } = ""; // LSS' egen beskrivelse af opgaven
+        [BindProperty] public string Krav { get; set; } = ""; // Krav til medarbejderne
+        [BindProperty] public int AntalMedarbejder { get; set; } = 1; // Hvor mange vagter der skal bruges
 
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public string Adresse { get; set; } = ""; // Hvor vagten foregår
-
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public DateTime StartTid { get; set; } // Hvornår vagten starter
-
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public DateTime SlutTid { get; set; } // Hvornår vagten slutter
-
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public string KundensOpgaveBeskrivelse { get; set; } = ""; // Hvad kunden vil have lavet
-
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public string LSSBeskrivelse { get; set; } = ""; // LSS' egen beskrivelse af opgaven
-
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public string Krav { get; set; } = ""; // Krav til medarbejderne
-
-        [BindProperty] // Feltet bliver udfyldt fra formularen
-        public int AntalMedarbejder { get; set; } = 1; // Hvor mange vagter der skal bruges
-
+        public List<Bruger> Kunder { get; set; } = new List<Bruger>(); // Kunderne i listen
+        public List<Medarbejder> Medarbejdere { get; set; } = new List<Medarbejder>(); // Medarbejderne i listen
         public List<string> Fejl { get; set; } = new List<string>(); // Liste med fejlbeskeder der vises på siden
+
+        private void HentLister() // Hjælpemetode: fylder de to lister
+        { // Start på metoden
+            Kunder = _brugerRepo.GetAll().Where(b => b.ErKunde && !b.Arkiveret).OrderBy(b => b.Navn).ToList(); // Kun aktive kunder
+            Medarbejdere = _medarbejderRepo.HentAlle(); // Kun aktive medarbejdere
+        } // Slut på metoden
 
         public IActionResult OnGet() // Kører når siden bliver åbnet
         { // Start på metoden
-            if (HttpContext.Session.ErLoggetInd() == false) // Hvis brugeren ikke er logget ind
-            { // Start på if
-                return RedirectToPage("/Login"); // Send brugeren til login
-            } // Slut på if
-            if (HttpContext.Session.ErAdministrator() == false) // Hvis brugeren ikke er administrator
-            { // Start på if
-                return RedirectToPage("/IngenAdgang"); // Send brugeren til ingen adgang
-            } // Slut på if
+            if (HttpContext.Session.ErLoggetInd() == false) return RedirectToPage("/Login"); // Ikke logget ind
+            if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Ikke administrator
 
             StartTid = DateTime.Today.AddDays(1).AddHours(18); // Forslag til starttid: i morgen kl. 18
             SlutTid = DateTime.Today.AddDays(1).AddHours(23); // Forslag til sluttid: i morgen kl. 23
+            HentLister(); // Fylder listerne
             return Page(); // Vis siden
         } // Slut på metoden
 
         public IActionResult OnPost() // Kører når administratoren trykker på Opret
         { // Start på metoden
-            if (HttpContext.Session.ErLoggetInd() == false) // Hvis brugeren ikke er logget ind
-            { // Start på if
-                return RedirectToPage("/Login"); // Send brugeren til login
-            } // Slut på if
-            if (HttpContext.Session.ErAdministrator() == false) // Hvis brugeren ikke er administrator
-            { // Start på if
-                return RedirectToPage("/IngenAdgang"); // Send brugeren til ingen adgang
-            } // Slut på if
+            if (HttpContext.Session.ErLoggetInd() == false) return RedirectToPage("/Login"); // Ikke logget ind
+            if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Ikke administrator
+            HentLister(); // Fylder listerne (bruges også hvis siden vises igen)
 
-            if (string.IsNullOrWhiteSpace(Virksomhed)) // Tjek om virksomhed er tom
-            { // Start på if
-                Fejl.Add("Du skal skrive en virksomhed."); // Tilføj en fejlbesked
-            } // Slut på if
-            else if (Virksomhed.Length > 50) // Tjek om virksomhed er for lang
-            { // Start på else if
-                Fejl.Add("Virksomhed må højst være 50 tegn."); // Tilføj en fejlbesked
-            } // Slut på else if
+            Bruger? kunde = Kunder.FirstOrDefault(k => k.BrugerId == KundeId); // Finder den valgte kunde
+            if (kunde == null) Fejl.Add("Vælg en kunde."); // Ingen kunde valgt
 
-            if (string.IsNullOrWhiteSpace(Adresse)) // Tjek om adresse er tom
-            { // Start på if
-                Fejl.Add("Du skal skrive en adresse."); // Tilføj en fejlbesked
-            } // Slut på if
-            else if (Adresse.Length > 50) // Tjek om adresse er for lang
-            { // Start på else if
-                Fejl.Add("Adresse må højst være 50 tegn."); // Tilføj en fejlbesked
-            } // Slut på else if
+            if (string.IsNullOrWhiteSpace(Adresse)) Fejl.Add("Du skal skrive en adresse."); // Tom adresse
+            else if (Adresse.Length > 50) Fejl.Add("Adresse må højst være 50 tegn."); // For lang
 
-            if (StartTid == DateTime.MinValue) // Tjek om starttid mangler
-            { // Start på if
-                Fejl.Add("Du skal vælge en starttid."); // Tilføj en fejlbesked
-            } // Slut på if
+            if (SlutTid <= StartTid) Fejl.Add("Sluttid skal være efter starttid."); // Forkert rækkefølge
 
-            if (SlutTid == DateTime.MinValue) // Tjek om sluttid mangler
-            { // Start på if
-                Fejl.Add("Du skal vælge en sluttid."); // Tilføj en fejlbesked
-            } // Slut på if
-            else if (SlutTid <= StartTid) // Tjek om sluttid ligger før starttid
-            { // Start på else if
-                Fejl.Add("Sluttid skal være efter starttid."); // Tilføj en fejlbesked
-            } // Slut på else if
+            if (string.IsNullOrWhiteSpace(KundensOpgaveBeskrivelse)) Fejl.Add("Du skal skrive kundens opgavebeskrivelse."); // Tom
+            else if (KundensOpgaveBeskrivelse.Length > 100) Fejl.Add("Kundens opgavebeskrivelse må højst være 100 tegn."); // For lang
 
-            if (string.IsNullOrWhiteSpace(KundensOpgaveBeskrivelse)) // Tjek om kundens beskrivelse er tom
-            { // Start på if
-                Fejl.Add("Du skal skrive kundens opgavebeskrivelse."); // Tilføj en fejlbesked
-            } // Slut på if
-            else if (KundensOpgaveBeskrivelse.Length > 100) // Tjek om beskrivelsen er for lang
-            { // Start på else if
-                Fejl.Add("Kundens opgavebeskrivelse må højst være 100 tegn."); // Tilføj en fejlbesked
-            } // Slut på else if
+            if (string.IsNullOrWhiteSpace(LSSBeskrivelse)) Fejl.Add("Du skal skrive LSS' beskrivelse."); // Tom
+            else if (LSSBeskrivelse.Length > 100) Fejl.Add("LSS' beskrivelse må højst være 100 tegn."); // For lang
 
-            if (string.IsNullOrWhiteSpace(LSSBeskrivelse)) // Tjek om LSS-beskrivelsen er tom
-            { // Start på if
-                Fejl.Add("Du skal skrive LSS' beskrivelse."); // Tilføj en fejlbesked
-            } // Slut på if
-            else if (LSSBeskrivelse.Length > 100) // Tjek om beskrivelsen er for lang
-            { // Start på else if
-                Fejl.Add("LSS' beskrivelse må højst være 100 tegn."); // Tilføj en fejlbesked
-            } // Slut på else if
+            if (string.IsNullOrWhiteSpace(Krav)) Fejl.Add("Du skal skrive krav til medarbejderne."); // Tom
+            else if (Krav.Length > 100) Fejl.Add("Krav må højst være 100 tegn."); // For lang
 
-            if (string.IsNullOrWhiteSpace(Krav)) // Tjek om krav er tom
-            { // Start på if
-                Fejl.Add("Du skal skrive krav til medarbejderne."); // Tilføj en fejlbesked
-            } // Slut på if
-            else if (Krav.Length > 100) // Tjek om krav er for lang
-            { // Start på else if
-                Fejl.Add("Krav må højst være 100 tegn."); // Tilføj en fejlbesked
-            } // Slut på else if
-
-            if (AntalMedarbejder < 1) // Tjek om antal medarbejdere er under 1
-            { // Start på if
-                Fejl.Add("Der skal være mindst 1 medarbejder."); // Tilføj en fejlbesked
-            } // Slut på if
+            if (AntalMedarbejder < 1 || AntalMedarbejder > 50) Fejl.Add("Antal medarbejdere skal være mellem 1 og 50."); // Forkert antal
 
             if (Fejl.Count > 0) // Hvis der er fundet fejl
             { // Start på if
@@ -142,16 +89,29 @@ namespace Razor.Vagtselskab.Pages.Admin // Navnerum for administratorens sider
             vagt.Dato = StartTid.Date; // Datoen er dagen hvor vagten starter
             vagt.StartTid = StartTid; // Sæt starttid
             vagt.SlutTid = SlutTid; // Sæt sluttid
-            vagt.Virksomhed = Virksomhed.Trim(); // Sæt virksomhed uden mellemrum i enderne
-            vagt.Adresse = Adresse.Trim(); // Sæt adresse uden mellemrum i enderne
+            vagt.Virksomhed = kunde!.Navn; // Virksomheden er kundens navn
+            vagt.Adresse = Adresse.Trim(); // Sæt adresse
             vagt.KundensOpgaveBeskrivelse = KundensOpgaveBeskrivelse.Trim(); // Sæt kundens beskrivelse
             vagt.LSSBeskrivelse = LSSBeskrivelse.Trim(); // Sæt LSS' beskrivelse
             vagt.Krav = Krav.Trim(); // Sæt krav
             vagt.AntalMedarbejder = AntalMedarbejder; // Sæt antal medarbejdere
 
-            _vagtRepo.Add(vagt); // Gem vagten i databasen
+            int adminId = HttpContext.Session.BrugerId()!.Value; // Administratoren der er logget ind
+            int bestillingId = _bestillingRepo.OpretForKunde(kunde.BrugerId, vagt); // Laver bestillingen og vagten for kunden
+            _bestillingRepo.Bekraeft(bestillingId, adminId); // LSS har selv oprettet den, så den er bekræftet med det samme
 
-            TempData["Besked"] = "Vagtopgaven for " + vagt.Virksomhed + " er oprettet."; // Besked der vises på listen
+            string besked = "Vagtopgaven for " + kunde.Navn + " er oprettet, og kunden kan se den."; // Grøn besked
+            if (MedarbejderId > 0) // Hvis der er valgt en medarbejder
+            { // Start på if
+                Vagtopgave? ny = _opgaveRepo.HentForKunde(kunde.BrugerId).FirstOrDefault(o => o.Vagtbestilling != null && o.Vagtbestilling.Id == bestillingId); // Finder den nye vagt
+                if (ny != null) // Hvis den blev fundet
+                { // Start på if
+                    TildelingResultat resultat = _tildelingService.TildelMedarbejder(ny.Id, MedarbejderId, adminId); // Samme regler som US2 (ledig, ikke ferie osv.)
+                    besked = besked + " " + resultat.Besked; // Fortæller om tildelingen lykkedes
+                } // Slut på if
+            } // Slut på if
+
+            TempData["Besked"] = besked; // Besked der vises på listen
             return RedirectToPage("/Admin/Vagter"); // Gå tilbage til listen over alle vagter
         } // Slut på metoden
     } // Slut på klassen

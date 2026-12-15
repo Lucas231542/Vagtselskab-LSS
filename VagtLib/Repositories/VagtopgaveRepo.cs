@@ -23,6 +23,18 @@ namespace VagtLib // Samme navnerum som holdets klasser
             return Hent("WHERE v.Arkiveret = 1", null); // Kun arkiverede opgaver
         } // Slut på metoden
 
+        public void SaetArkiveret(int vagtId, bool arkiveret) // US19: arkiver eller gendan en vagtopgave
+        { // Start på metoden
+            using (DbConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
+            { // Start på using
+                conn.Open(); // Forbinder til databasen
+                DbCommand cmd = conn.LavKommando("UPDATE vagter SET Arkiveret = @Arkiveret WHERE VagtId = @VagtId"); // SQL'en
+                cmd.Parameters.AddWithValue("@Arkiveret", arkiveret); // true = arkiver, false = gendan
+                cmd.Parameters.AddWithValue("@VagtId", vagtId); // Hvilken vagt
+                cmd.ExecuteNonQuery(); // Kører SQL'en
+            } // Slut på using
+        } // Slut på metoden
+
         public List<Vagtopgave> HentForKunde(int kundeId) // US8
         { // Start på metoden
             return Hent("WHERE b.KundeId = @Vaerdi", kundeId); // Kun opgaver fra kundens egne bestillinger

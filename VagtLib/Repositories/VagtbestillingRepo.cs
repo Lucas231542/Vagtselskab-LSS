@@ -186,7 +186,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
                     cmd.Parameters.AddWithValue("@Adresse", vagt.Adresse); // Adresse
                     cmd.Parameters.AddWithValue("@Beskrivelse", vagt.KundensOpgaveBeskrivelse); // Kundens beskrivelse
                     cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed); // Kundens navn
-                    cmd.Parameters.AddWithValue("@LSS", ""); // LSS skriver sin beskrivelse senere
+                    cmd.Parameters.AddWithValue("@LSS", vagt.LSSBeskrivelse ?? ""); // LSS' beskrivelse (tom når kunden bestiller, US18: udfyldt når admin opretter)
                     cmd.Parameters.AddWithValue("@Krav", vagt.Krav); // Kundens krav
                     cmd.Parameters.AddWithValue("@Antal", vagt.AntalMedarbejder); // Antal medarbejdere
                     cmd.Parameters.AddWithValue("@BestillingId", bestillingId); // Kobler vagten til bestillingen

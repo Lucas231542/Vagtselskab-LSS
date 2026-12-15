@@ -8,5 +8,6 @@ namespace VagtLib // Samme navnerum som holdets klasser
         List<Vagtopgave> HentArkiverede(); // US19: de arkiverede vagtopgaver
         List<Vagtopgave> HentForKunde(int kundeId); // US8: kun én kundes vagtopgaver
         Vagtopgave? HentMedId(int vagtId); // US2 og US3: én vagtopgave (null hvis den ikke findes)
+        void SaetArkiveret(int vagtId, bool arkiveret); // US19: arkiver (true) eller gendan (false) en vagtopgave
     } // Slut på interfacet
 } // Slut på navnerummet
