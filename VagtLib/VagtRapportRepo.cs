@@ -117,7 +117,8 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY v.Dato DESC";
+                // Rettet af Ahmad Jakob Meshal (US8/US11): StartTid i stedet for Dato (så klokkeslættet er rigtigt) og GodkendtAfAdmin med. Ikke godkendte står øverst.
+                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.StartTid, b.Navn, r.Rapport, r.LaestAfAdmin, r.GodkendtAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId ORDER BY CASE WHEN r.GodkendtAfAdmin IS NULL THEN 0 ELSE 1 END, v.StartTid DESC";
                 DbCommand cmd = conn.LavKommando(sql);
                 DbDataReader reader = cmd.ExecuteReader();
 
@@ -130,7 +131,8 @@ namespace VagtLib
                         StartTid = reader.GetDateTime(2),
                         MedarbejderNavn = reader.GetString(3),
                         Rapport = reader.GetString(4),
-                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5)
+                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5),
+                        GodkendtAfAdmin = reader.IsDBNull(6) ? null : reader.GetDateTime(6) // US8: godkendt af admin?
                     };
                     liste.Add(rapport);
                 }
@@ -147,7 +149,7 @@ namespace VagtLib
             {
                 conn.Open();
 
-                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.Dato, b.Navn, r.Rapport, r.LaestAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId WHERE r.VagtRapportId = @id";
+                string sql = "SELECT r.VagtRapportId, v.Virksomhed, v.StartTid, b.Navn, r.Rapport, r.LaestAfAdmin, r.GodkendtAfAdmin FROM VagtRapport r JOIN vagter v ON r.vagtId = v.vagtId JOIN Bruger b ON r.BrugerId = b.BrugerId WHERE r.VagtRapportId = @id"; // Rettet af Ahmad Jakob Meshal (US8)
                 DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@id", vagtRapportId);
                 DbDataReader reader = cmd.ExecuteReader();
@@ -161,7 +163,8 @@ namespace VagtLib
                         StartTid = reader.GetDateTime(2),
                         MedarbejderNavn = reader.GetString(3),
                         Rapport = reader.GetString(4),
-                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5)
+                        LaestAfAdmin = reader.IsDBNull(5) ? null : reader.GetDateTime(5),
+                        GodkendtAfAdmin = reader.IsDBNull(6) ? null : reader.GetDateTime(6) // US8: godkendt af admin?
                     };
                 }
                 
@@ -182,6 +185,19 @@ namespace VagtLib
                 DbCommand cmd = conn.LavKommando(sql);
                 cmd.Parameters.AddWithValue("@id", vagtRapportId);
                 cmd.ExecuteNonQuery();
+            }
+        }
+
+        // Tilføjet af Ahmad Jakob Meshal: US8 (admin godkender rapporten, så kunden kan se den)
+        public void GodkendRapport(int vagtRapportId)
+        {
+            using (DbConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
+            {
+                conn.Open(); // Forbinder til databasen
+                string sql = "UPDATE VagtRapport SET GodkendtAfAdmin = GETDATE() WHERE VagtRapportId = @id AND GodkendtAfAdmin IS NULL"; // Sætter tidspunktet, hvis den ikke allerede er godkendt
+                DbCommand cmd = conn.LavKommando(sql); // Laver kommandoen
+                cmd.Parameters.AddWithValue("@id", vagtRapportId); // Rapportens nummer
+                cmd.ExecuteNonQuery(); // Kører SQL'en
             }
         }
     }

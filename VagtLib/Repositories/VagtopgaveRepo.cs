@@ -166,7 +166,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
                 } // Slut på using
 
                 // 3) Rapporterne (holdets tabel vagtRapport) med navnet på den der skrev dem
-                sql = $@"SELECT r.VagtRapportId, r.vagtId, r.BrugerId, r.Rapport, r.OprettetTidspunkt, m.Navn AS SkrevetAf -- kolonnerne der hentes
+                sql = $@"SELECT r.VagtRapportId, r.vagtId, r.BrugerId, r.Rapport, r.OprettetTidspunkt, r.GodkendtAfAdmin, m.Navn AS SkrevetAf -- kolonnerne der hentes (GodkendtAfAdmin til US8)
                          FROM vagtRapport r -- tabellen der hentes fra
                          JOIN Bruger m ON m.BrugerId = r.BrugerId -- kobler Bruger på
                          JOIN vagter v ON v.VagtId = r.vagtId -- kobler vagter på
@@ -190,6 +190,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
                             }, // Slut på rapporten
                             OprettetTidspunkt = (DateTime)r["OprettetTidspunkt"], // Hvornår den blev skrevet
                             SkrevetAf = (string)r["SkrevetAf"], // Medarbejderens navn
+                            ErGodkendt = r["GodkendtAfAdmin"] != DBNull.Value, // US8: godkendt hvis der står et tidspunkt
                             Vagtopgave = opgave // Opgaven den handler om
                         }); // Slut på objektet
                     } // Slut på while

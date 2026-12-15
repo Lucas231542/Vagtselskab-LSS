@@ -27,7 +27,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                                JOIN vagter v ON v.VagtId = r.vagtId -- kobler vagter på
                                JOIN Vagtbestilling b ON b.Id = v.VagtbestillingId -- kobler Vagtbestilling på
                                JOIN Bruger k ON k.BrugerId = b.KundeId -- kobler Bruger på
-                               WHERE r.VagtRapportId = @RapportId AND b.KundeId = @KundeId"; // Sikkerhed: kun kundens egne rapporter
+                               WHERE r.VagtRapportId = @RapportId AND b.KundeId = @KundeId -- Sikkerhed: kun kundens egne rapporter
+                               AND r.GodkendtAfAdmin IS NOT NULL"; // US8: kun rapporter som admin har godkendt
                 using (DbCommand cmd = conn.LavKommando(sql)) // Laver kommandoen
                 { // Start på using
                     cmd.Parameters.AddWithValue("@RapportId", rapportId); // Rapportens nummer fra adressen

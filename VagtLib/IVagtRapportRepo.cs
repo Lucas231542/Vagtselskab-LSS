@@ -20,5 +20,8 @@ namespace VagtLib
             RapportOversigt GetRapportOversigtById(int rapportOversigtId);
             void MarkRapportSomLaest(int vagtRapportId);
 
+            // Tilføjet af Ahmad Jakob Meshal: US8 (admin godkender rapporten, så kunden kan se den)
+            void GodkendRapport(int vagtRapportId);
+
     }
 }
