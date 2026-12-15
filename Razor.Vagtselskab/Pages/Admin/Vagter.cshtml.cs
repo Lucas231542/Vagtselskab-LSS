@@ -23,7 +23,7 @@ namespace Razor.Vagtselskab.Pages.Admin // Navnerum for administratorens sider
 
         [BindProperty(SupportsGet = true)] public string Visning { get; set; } = "alle"; // US22: "alle", "uge", "dag" eller "arkiv"
         [BindProperty(SupportsGet = true)] public DateTime? Dato { get; set; } // US22: hvilken dag/uge der vises
-        [BindProperty(SupportsGet = true)] public string Sorter { get; set; } = "dato"; // US23: hvordan listen sorteres
+        [BindProperty(SupportsGet = true)] public string Sorter { get; set; } = "kommende"; // US23: "afsluttet", "mangler" eller "kommende"
 
         public DateTime Fra { get; set; } // US22: første dag der vises
         public DateTime Til { get; set; } // US22: sidste dag der vises
@@ -54,11 +54,19 @@ namespace Razor.Vagtselskab.Pages.Admin // Navnerum for administratorens sider
                 Vagtopgaver = Vagtopgaver.Where(o => o.Dato == Fra).ToList(); // Kun vagter den dag
             } // Slut på else if
 
-            // US23: sortering
-            if (Sorter == "dato-ny") Vagtopgaver = Vagtopgaver.OrderByDescending(o => o.Starttid).ToList(); // Nyeste først
-            else if (Sorter == "virksomhed") Vagtopgaver = Vagtopgaver.OrderBy(o => o.Virksomhed).ThenBy(o => o.Starttid).ToList(); // A-Å
-            else if (Sorter == "mangler") Vagtopgaver = Vagtopgaver.OrderBy(o => o.ErAfsluttet).ThenByDescending(o => o.Mangler).ThenBy(o => o.Starttid).ToList(); // Flest mangler først
-            else Vagtopgaver = Vagtopgaver.OrderBy(o => o.Starttid).ToList(); // Standard: tidligste først
+            // US23: sortering - den valgte gruppe står øverst, og resten kommer bagefter
+            if (Sorter == "afsluttet") // Afsluttede vagter øverst
+            { // Start på if
+                Vagtopgaver = Vagtopgaver.OrderByDescending(o => o.ErAfsluttet).ThenBy(o => o.Starttid).ToList(); // Afsluttede først, derefter efter dato
+            } // Slut på if
+            else if (Sorter == "mangler") // Vagter der mangler bemanding øverst
+            { // Start på else if
+                Vagtopgaver = Vagtopgaver.OrderByDescending(o => !o.ErAfsluttet && !o.ErFuldtBemandet()).ThenBy(o => o.Starttid).ToList(); // Kommende vagter der mangler folk først
+            } // Slut på else if
+            else // Standard: kommende vagter øverst
+            { // Start på else
+                Vagtopgaver = Vagtopgaver.OrderBy(o => o.ErAfsluttet).ThenBy(o => o.Starttid).ToList(); // Kommende først (tidligste øverst), afsluttede til sidst
+            } // Slut på else
 
             return Page(); // Viser siden
         } // Slut på metoden

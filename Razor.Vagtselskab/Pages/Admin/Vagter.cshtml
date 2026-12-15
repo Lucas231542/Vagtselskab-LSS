@@ -47,10 +47,9 @@
         @if (Model.Dato != null) { <input type="hidden" name="dato" value="@Model.Dato.Value.ToString("yyyy-MM-dd")" /> } @* Husker datoen *@
         <label for="sorter" class="small">Sorter efter</label> @* Tekst *@
         <select id="sorter" name="sorter" class="form-select form-select-sm" onchange="this.form.submit()"> @* Skifter med det samme *@
-            <option value="dato" selected="@(Model.Sorter == "dato")">Dato (tidligste først)</option> @* Standard *@
-            <option value="dato-ny" selected="@(Model.Sorter == "dato-ny")">Dato (nyeste først)</option> @* Omvendt *@
-            <option value="virksomhed" selected="@(Model.Sorter == "virksomhed")">Virksomhed (A-Å)</option> @* Efter navn *@
-            <option value="mangler" selected="@(Model.Sorter == "mangler")">Mangler bemanding</option> @* Flest mangler først *@
+            <option value="afsluttet" selected="@(Model.Sorter == "afsluttet")">Afsluttet</option> @* Afsluttede vagter øverst *@
+            <option value="mangler" selected="@(Model.Sorter == "mangler")">Mangler bemanding</option> @* Vagter der mangler folk øverst *@
+            <option value="kommende" selected="@(Model.Sorter == "kommende")">Kommende vagter</option> @* Standard: kommende vagter øverst *@
         </select> @* Slut på listen *@
     </form> @* Slut på formularen *@
 </div> @* Slut på rækken *@
