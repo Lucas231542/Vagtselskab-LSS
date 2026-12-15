@@ -40,8 +40,8 @@ namespace Razor.Vagtselskab.Pages.Admin // Navnerum for administratorens sider
 
         private void HentLister() // Hjælpemetode: fylder de to lister
         { // Start på metoden
-            Kunder = _brugerRepo.GetAll().Where(b => b.ErKunde && !b.Arkiveret).OrderBy(b => b.Navn).ToList(); // Kun aktive kunder
-            Medarbejdere = _medarbejderRepo.HentAlle(); // Kun aktive medarbejdere
+            Kunder = _brugerRepo.GetAll().Where(b => b.ErKunde).OrderBy(b => b.Navn).ToList(); // Alle kunder
+            Medarbejdere = _medarbejderRepo.HentAlle(); // Alle medarbejdere
         } // Slut på metoden
 
         public IActionResult OnGet() // Kører når siden bliver åbnet
