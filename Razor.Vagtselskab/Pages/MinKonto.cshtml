@@ -1,0 +1,49 @@
+@page
+@* Udviklet af Ahmad Jakob Meshal - US13 (Min konto) *@
+@* Sidens model *@
+@model Razor.Vagtselskab.Pages.MinKontoModel
+@{ ViewData["Title"] = "Min konto"; } @* Titlen i browserens fane *@
+
+<h1 class="h3 mb-1">Min konto</h1> @* Overskrift *@
+<p class="text-muted mb-4">Brugernavn: <strong>@Model.Brugernavn</strong> · Rolle: <strong>@Model.Rolle</strong></p> @* Kan ikke rettes her *@
+
+@if (TempData["KontoBesked"] != null) { <div class="alert alert-success">@TempData["KontoBesked"]</div> } @* Grøn besked *@
+@if (Model.Fejl.Count > 0) @* Hvis der er fejl *@
+{ @* Start på if *@
+    <div class="alert alert-danger"><ul class="mb-0"> @* Rød boks *@
+        @foreach (string fejl in Model.Fejl) { <li>@fejl</li> } @* Én linje pr. fejl *@
+    </ul></div> @* Slut på boksen *@
+} @* Slut på if *@
+
+<form method="post" class="card card-body" style="max-width: 600px;"> @* Formularen *@
+    <h2 class="h5">Mine oplysninger</h2> @* Overskrift *@
+    <div class="mb-3"> @* Navn *@
+        <label asp-for="Navn" class="form-label">Navn</label> @* Tekst *@
+        <input asp-for="Navn" class="form-control" maxlength="255" /> @* Felt *@
+    </div> @* Slut *@
+    <div class="mb-3"> @* E-mail *@
+        <label asp-for="Email" class="form-label">E-mail</label> @* Tekst *@
+        <input asp-for="Email" type="email" class="form-control" maxlength="255" /> @* Felt *@
+    </div> @* Slut *@
+    <div class="mb-3"> @* Telefon *@
+        <label asp-for="Telefonnummer" class="form-label">Telefonnummer</label> @* Tekst *@
+        <input asp-for="Telefonnummer" class="form-control" maxlength="8" /> @* Felt *@
+    </div> @* Slut *@
+
+    <h2 class="h5 mt-2">Skift adgangskode</h2> @* Overskrift *@
+    <p class="small text-muted">Lad felterne være tomme, hvis du ikke vil skifte adgangskode.</p> @* Forklaring *@
+    <div class="mb-3"> @* Gammel kode *@
+        <label asp-for="NuvaerendeKode" class="form-label">Nuværende adgangskode</label> @* Tekst *@
+        <input asp-for="NuvaerendeKode" type="password" class="form-control" value="" /> @* Felt (vises aldrig) *@
+    </div> @* Slut *@
+    <div class="mb-3"> @* Ny kode *@
+        <label asp-for="NyKode" class="form-label">Ny adgangskode</label> @* Tekst *@
+        <input asp-for="NyKode" type="password" class="form-control" value="" /> @* Felt *@
+    </div> @* Slut *@
+    <div class="mb-3"> @* Gentag ny kode *@
+        <label asp-for="GentagKode" class="form-label">Gentag ny adgangskode</label> @* Tekst *@
+        <input asp-for="GentagKode" type="password" class="form-control" value="" /> @* Felt *@
+    </div> @* Slut *@
+
+    <div><button type="submit" class="btn btn-primary">Gem</button></div> @* Knap *@
+</form> @* Slut på formularen *@
