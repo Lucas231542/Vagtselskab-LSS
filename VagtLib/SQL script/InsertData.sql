@@ -1,13 +1,12 @@
 ﻿
-
-
 DELETE FROM Tilmelding;
 DELETE FROM VagtRapport;
 DELETE FROM Vagter;
 DELETE FROM Bruger;
-DBCC CHECKIDENT ('Bruger', RESEED, 0);
-DBCC CHECKIDENT ('Vagter', RESEED, 0);
-DBCC CHECKIDENT ('VagtRapport', RESEED, 0);
+
+DBCC CHECKIDENT ('Bruger', RESEED, 1);
+DBCC CHECKIDENT ('Vagter', RESEED, 1);
+DBCC CHECKIDENT ('VagtRapport', RESEED, 1);
 
 INSERT INTO Bruger
 (Navn, Email, Brugernavn, Adgangskode, Telefonnummer, ErLeder, ErMedarbejder, ErKunde)
@@ -90,6 +89,4 @@ VALUES
 (2,3),
 (2,4),
 (3,2);
-
-
 

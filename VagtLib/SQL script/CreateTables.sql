@@ -6,7 +6,7 @@ Drop Table if exists OprettetTidspunkt
 Drop Table if exists Vagter
 Drop Table if exists Bruger
 
-Create Table vagter(
+Create Table Vagter(
 vagtId int primary key identity(1,1),
 Dato datetime not null,
 starttid datetime not null,
