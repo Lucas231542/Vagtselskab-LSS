@@ -15,7 +15,12 @@ namespace VagtLib // Samme navnerum som holdets klasser
 
         public List<Vagtopgave> HentAlle() // US1
         { // Start på metoden
-            return Hent("", null); // Ingen betingelse = alle opgaver
+            return Hent("WHERE v.Arkiveret = 0", null); // Alle opgaver, som ikke er arkiveret (US19)
+        } // Slut på metoden
+
+        public List<Vagtopgave> HentArkiverede() // US19: de arkiverede opgaver
+        { // Start på metoden
+            return Hent("WHERE v.Arkiveret = 1", null); // Kun arkiverede opgaver
         } // Slut på metoden
 
         public List<Vagtopgave> HentForKunde(int kundeId) // US8
@@ -40,7 +45,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
 
                 // 1) Opgaverne med bestilling, kunde og bekræftelse
                 string sql = $@"SELECT v.VagtId, v.Dato, v.StartTid, v.SlutTid, v.Adresse, v.KundensOpgaveBeskrivelse, -- kolonnerne der hentes
-                                       v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder, -- flere kolonner
+                                       v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder, v.Arkiveret, -- flere kolonner
                                        b.Id AS BestillingId, b.Bestillingsdato, b.Status AS BestillingStatus, b.KundeId, -- flere kolonner
                                        k.Navn AS KundeNavn, k.Email AS KundeEmail, k.Telefonnummer AS KundeTelefon, -- flere kolonner
                                        bk.Id AS BekraeftelseId, bk.AdministratorId AS BekraeftetAf, bk.Afsendelsesdato -- flere kolonner
@@ -68,7 +73,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                                 Virksomhed = (string)r["Virksomhed"], // Holdets virksomhedsfelt
                                 LSSBeskrivelse = (string)r["LSSbeskrivelse"], // LSS' beskrivelse
                                 Krav = (string)r["Krav"], // Krav
-                                AntalMedarbejder = (int)r["AntalMedarbejder"] // Antal medarbejdere
+                                AntalMedarbejder = (int)r["AntalMedarbejder"], // Antal medarbejdere
+                                Arkiveret = Convert.ToBoolean(r["Arkiveret"]) // US5/US19: er vagten arkiveret?
                             } // Slut på vagten
                         }; // Slut på objektet
 

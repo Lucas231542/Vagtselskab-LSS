@@ -4,7 +4,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
     // Kontrakt for at hente vagtopgaver med bestilling, tildelinger og rapporter.
     public interface IVagtopgaveRepo // Interfacet som VagtopgaveRepo følger
     { // Start på interfacet
-        List<Vagtopgave> HentAlle(); // US1: alle vagtopgaver
+        List<Vagtopgave> HentAlle(); // US1: alle vagtopgaver, der ikke er arkiveret
+        List<Vagtopgave> HentArkiverede(); // US19: de arkiverede vagtopgaver
         List<Vagtopgave> HentForKunde(int kundeId); // US8: kun én kundes vagtopgaver
         Vagtopgave? HentMedId(int vagtId); // US2 og US3: én vagtopgave (null hvis den ikke findes)
     } // Slut på interfacet

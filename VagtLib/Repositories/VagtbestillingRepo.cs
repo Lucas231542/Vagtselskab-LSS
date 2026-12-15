@@ -150,5 +150,85 @@ namespace VagtLib // Samme navnerum som holdets klasser
                 } // Slut på using
             } // Slut på using
         } // Slut på metoden
+
+        // Udviklet af Ahmad Jakob Meshal
+        // US4 (Opret vagtopgave som kunde): kunden laver en bestilling med én vagt, som LSS skal bekræfte.
+        public int OpretForKunde(int kundeId, Vagt vagt) // Laver bestillingen og vagten
+        { // Start på metoden
+            using (DbConnection conn = _db.GetConnection()) // Åbner en forbindelse til databasen
+            { // Start på using
+                conn.Open(); // Forbinder
+
+                string sqlBestilling = "INSERT INTO Vagtbestilling (KundeId, Bestillingsdato, Status) VALUES (@KundeId, @Nu, @Status)"; // Ny bestilling
+                using (DbCommand cmd = conn.LavKommando(sqlBestilling)) // Laver kommandoen
+                { // Start på using
+                    cmd.Parameters.AddWithValue("@KundeId", kundeId); // Hvilken kunde
+                    cmd.Parameters.AddWithValue("@Nu", DateTime.Now); // Tidspunktet lige nu
+                    cmd.Parameters.AddWithValue("@Status", Vagtbestilling.StatusAfventer); // Den skal bekræftes af LSS
+                    cmd.ExecuteNonQuery(); // Kører SQL'en
+                } // Slut på using
+
+                int bestillingId = 0; // Nummeret på den nye bestilling
+                string sqlNummer = "SELECT MAX(Id) FROM Vagtbestilling WHERE KundeId = @KundeId"; // Kundens nyeste bestilling
+                using (DbCommand cmd = conn.LavKommando(sqlNummer)) // Laver kommandoen
+                { // Start på using
+                    cmd.Parameters.AddWithValue("@KundeId", kundeId); // Hvilken kunde
+                    bestillingId = Convert.ToInt32(cmd.ExecuteScalar()); // Læser nummeret
+                } // Slut på using
+
+                string sqlVagt = "INSERT INTO vagter (Dato, StartTid, SlutTid, Adresse, KundensOpgaveBeskrivelse, Virksomhed, LSSbeskrivelse, Krav, AntalMedarbejder, VagtbestillingId) " + // Kolonnerne
+                                 "VALUES (@Dato, @StartTid, @SlutTid, @Adresse, @Beskrivelse, @Virksomhed, @LSS, @Krav, @Antal, @BestillingId)"; // Værdierne
+                using (DbCommand cmd = conn.LavKommando(sqlVagt)) // Laver kommandoen
+                { // Start på using
+                    cmd.Parameters.AddWithValue("@Dato", vagt.StartTid.Date); // Dagen for vagten
+                    cmd.Parameters.AddWithValue("@StartTid", vagt.StartTid); // Starttid
+                    cmd.Parameters.AddWithValue("@SlutTid", vagt.SlutTid); // Sluttid
+                    cmd.Parameters.AddWithValue("@Adresse", vagt.Adresse); // Adresse
+                    cmd.Parameters.AddWithValue("@Beskrivelse", vagt.KundensOpgaveBeskrivelse); // Kundens beskrivelse
+                    cmd.Parameters.AddWithValue("@Virksomhed", vagt.Virksomhed); // Kundens navn
+                    cmd.Parameters.AddWithValue("@LSS", ""); // LSS skriver sin beskrivelse senere
+                    cmd.Parameters.AddWithValue("@Krav", vagt.Krav); // Kundens krav
+                    cmd.Parameters.AddWithValue("@Antal", vagt.AntalMedarbejder); // Antal medarbejdere
+                    cmd.Parameters.AddWithValue("@BestillingId", bestillingId); // Kobler vagten til bestillingen
+                    cmd.ExecuteNonQuery(); // Kører SQL'en
+                } // Slut på using
+
+                return bestillingId; // Sender bestillingens nummer tilbage
+            } // Slut på using
+        } // Slut på metoden
+
+        // Udviklet af Ahmad Jakob Meshal
+        // US5 (Slet/arkiver vagtopgave som kunde): bestillingen bliver annulleret, og vagten bliver arkiveret (ikke slettet).
+        public bool Annuller(int bestillingId) // Annullerer en bestilling, der stadig afventer
+        { // Start på metoden
+            using (DbConnection conn = _db.GetConnection()) // Åbner en forbindelse til databasen
+            { // Start på using
+                conn.Open(); // Forbinder
+
+                int antal = 0; // Hvor mange rækker der blev ændret
+                string sqlStatus = "UPDATE Vagtbestilling SET Status = @NyStatus WHERE Id = @Id AND Status = @GammelStatus"; // Kun hvis den stadig afventer
+                using (DbCommand cmd = conn.LavKommando(sqlStatus)) // Laver kommandoen
+                { // Start på using
+                    cmd.Parameters.AddWithValue("@NyStatus", Vagtbestilling.StatusAnnulleret); // Ny status = Annulleret
+                    cmd.Parameters.AddWithValue("@Id", bestillingId); // Hvilken bestilling
+                    cmd.Parameters.AddWithValue("@GammelStatus", Vagtbestilling.StatusAfventer); // Den skal afvente nu
+                    antal = cmd.ExecuteNonQuery(); // Kører SQL'en
+                } // Slut på using
+
+                if (antal == 0) // Hvis bestillingen ikke afventede
+                { // Start på if
+                    return false; // Så sker der ikke mere
+                } // Slut på if
+
+                string sqlArkiver = "UPDATE vagter SET Arkiveret = 1 WHERE VagtbestillingId = @Id"; // Arkiverer vagterne i bestillingen
+                using (DbCommand cmd = conn.LavKommando(sqlArkiver)) // Laver kommandoen
+                { // Start på using
+                    cmd.Parameters.AddWithValue("@Id", bestillingId); // Hvilken bestilling
+                    cmd.ExecuteNonQuery(); // Kører SQL'en
+                } // Slut på using
+            } // Slut på using
+
+            return true; // Bestillingen er annulleret
+        } // Slut på metoden
     } // Slut på klassen
 } // Slut på navnerummet
