@@ -85,6 +85,12 @@
 
     <h1>Vagtsystem</h1>
 
+    @* Fejlbeskeder fra Opret og Rediger (Ahmad Jakob Meshal) *@
+    @foreach (string fejl in Model.Fejl)
+    {
+        <div class="alert alert-danger">@fejl</div>
+    }
+
     <!-- Opret vagt -->
     <div class="section">
         <h2>Opret vagt</h2>

@@ -33,6 +33,13 @@ namespace Razor.Vagtselskab
 
         public IActionResult OnPost()
         {
+            // Rettet af Ahmad Jakob Meshal (US13): tomme felter gav en fejlside
+            if (string.IsNullOrWhiteSpace(Brugernavn) || string.IsNullOrWhiteSpace(Adgangskode)) // Mangler der noget?
+            {
+                Fejl = "Skriv både brugernavn og adgangskode."; // Fejlbesked
+                return Page(); // Viser siden igen
+            }
+
             // Spørger databasen om brugernavn og adgangskode passer 
 
             Bruger? bruger = _brugerRepo.Login(Brugernavn, Adgangskode);
