@@ -3,6 +3,12 @@
 @{
 }
 
+@* US16: fejlbeskeder, når en bruger bliver rettet (Ahmad Jakob Meshal) *@
+@foreach (string fejl in Model.Fejl)
+{
+	<div class="alert alert-danger">@fejl</div>
+}
+
 <div class="card">
 	<div class="card-body">
 		<form method="post">
@@ -25,8 +31,9 @@
 				<input asp-for="bruger.Brugernavn" class="form-control" />
 			</div>
 			<div class="mb-3">
-				<label asp-for="bruger.Adgangskode" class="form-label"></label>
-				<input asp-for="bruger.Adgangskode" class="form-control" />
+				@* Den gamle adgangskode bliver ikke vist (Ahmad Jakob Meshal) *@
+				<label asp-for="NyAdgangskode" class="form-label">Ny adgangskode (lad feltet være tomt for at beholde den gamle)</label>
+				<input asp-for="NyAdgangskode" type="password" autocomplete="new-password" class="form-control" />
 			</div>
 			
 			<div class="mb-3">
