@@ -23,4 +23,20 @@ else { @* Rapporten blev fundet *@
         <h2 class="h5">Hvad skete der på vagten?</h2> @* Overskrift *@
         <p class="mb-0" style="white-space: pre-line">@r.Indhold</p> @* Selve rapporten (linjeskift bevares) *@
     </div></article> @* Slut på kortet *@
+
+    @* US9: kunden giver feedback på medarbejderen *@
+    <div class="card mt-4"><div class="card-body p-4"> @* Nyt kort til feedback *@
+        <h2 class="h5">Feedback til LSS om @r.SkrevetAf</h2> @* Overskrift med medarbejderens navn *@
+        @if (TempData["FeedbackBesked"] != null) { <div class="alert alert-success">@TempData["FeedbackBesked"]</div> } @* Grøn besked *@
+        @if (Model.Fejl != "") { <div class="alert alert-danger">@Model.Fejl</div> } @* Rød besked *@
+        @foreach (var f in Model.FeedbackListe) @* Feedback kunden allerede har sendt *@
+        { @* Start på løkken *@
+            <p class="small text-muted mb-1">Sendt @f.OprettetTidspunkt.ToString("dd-MM-yyyy HH:mm")</p> @* Hvornår *@
+            <p style="white-space: pre-line">@f.Tekst</p> @* Teksten *@
+        } @* Slut på løkken *@
+        <form method="post" asp-route-id="@r.Id"> @* Formularen *@
+            <textarea asp-for="NyFeedback" class="form-control mb-2" rows="3" maxlength="1000" placeholder="Hvordan var medarbejderen? Kun LSS kan læse det."></textarea> @* Tekstfelt *@
+            <button type="submit" class="btn btn-primary">Send feedback</button> @* Knap *@
+        </form> @* Slut på formularen *@
+    </div></div> @* Slut på kortet *@
 } @* Slut på else *@
