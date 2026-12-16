@@ -22,6 +22,8 @@ namespace Razor.Vagtselskab.Pages
                 return RedirectToPage("/LogIn");
             }
 
+            if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Kun admin må se alle brugere (Ahmad Jakob Meshal)
+
             RegBrugere = _brugerRepo.GetAll();
             return Page();
         }
