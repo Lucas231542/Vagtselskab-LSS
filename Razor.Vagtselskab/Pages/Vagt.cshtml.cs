@@ -14,19 +14,20 @@ namespace Razor.Vagtselskab.Pages
         {
             _vagtRepo = vagtRepo;
         }
-        public IActionResult OnGet() // Rettet af Ahmad Jakob Meshal: kun administratoren må åbne siden
+        public IActionResult OnGet() // Rettet af Ahmad Jakob Meshal: kun kunder og administratorer må åbne siden
         {
-            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            IActionResult? afvis = AfvisHvisIkkeKundeEllerAdministrator(); // Tjekker login og rolle
             if (afvis != null) return afvis; // Andre bliver sendt væk
             Error = null;
             return Page(); // Viser siden
         }
 
-        // Tilføjet af Ahmad Jakob Meshal: samme tjek som på de andre administrator-sider
-        private IActionResult? AfvisHvisIkkeAdministrator()
+        // Tilføjet af Ahmad Jakob Meshal (US4-US6): kunden skal kunne oprette, rette og slette vagter
+        private IActionResult? AfvisHvisIkkeKundeEllerAdministrator()
         {
             if (HttpContext.Session.ErLoggetInd() == false) return RedirectToPage("/Login"); // Ikke logget ind
-            if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Ikke administrator
+            bool erKunde = HttpContext.Session.GetString("ErKunde") == "True"; // Er brugeren kunde? (gemt ved login)
+            if (erKunde == false && HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Hverken kunde eller administrator
             return null; // Alt er i orden
         }
         public string Error { get; set; }
@@ -39,7 +40,7 @@ namespace Razor.Vagtselskab.Pages
         // Opret vagt
         public IActionResult OnPostOpret()
         {
-            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            IActionResult? afvis = AfvisHvisIkkeKundeEllerAdministrator(); // Tjekker login og rolle
             if (afvis != null) return afvis; // Andre bliver sendt væk
             Vagt.Dato = Vagt.StartTid.Date;
             _vagtRepo.Add(Vagt);
@@ -50,7 +51,7 @@ namespace Razor.Vagtselskab.Pages
         // Rediger vagt
         public IActionResult OnPostRediger()
         {
-            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            IActionResult? afvis = AfvisHvisIkkeKundeEllerAdministrator(); // Tjekker login og rolle
             if (afvis != null) return afvis; // Andre bliver sendt væk
             Vagt.Dato = Vagt.StartTid.Date;
             var eksisterendeVagt = _vagtRepo.GetById(Vagt.VagtId);
@@ -77,7 +78,7 @@ namespace Razor.Vagtselskab.Pages
         // Slet vagt
         public IActionResult OnPostSlet()
         {
-            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            IActionResult? afvis = AfvisHvisIkkeKundeEllerAdministrator(); // Tjekker login og rolle
             if (afvis != null) return afvis; // Andre bliver sendt væk
             var vagt = _vagtRepo.GetById(Id);
 
