@@ -7,6 +7,7 @@
 <p class="text-muted mb-4">Opret nye brugere, og se dem der allerede findes.</p>
 
 @if (!string.IsNullOrEmpty(Model.Besked)) { <div class="alert alert-success" role="status">@Model.Besked</div> }
+@if (TempData["SletFejl"] != null) { <div class="alert alert-danger" role="alert">@TempData["SletFejl"]</div> } @* US15: brugeren kunne ikke slettes *@
 
 <div class="row g-4">
     <div class="col-lg-5">

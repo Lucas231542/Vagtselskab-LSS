@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
+using System.Data.Common; // Bruges til DbException (fejl fra databasen)
 using VagtLib;
 using static Razor.Vagtselskab.Pages.Admin.BrugereModel;
 
@@ -73,7 +74,16 @@ namespace Razor.Vagtselskab.Pages.Admin
             
 
             Bruger bruger = _brugerRepo.GetById(id)!;
-            _brugerRepo.Delete(id);
+            // Rettet af Ahmad Jakob Meshal (US15): vis en besked i stedet for en fejlside
+            try // Prøver at slette brugeren
+            {
+                _brugerRepo.Delete(id);
+            }
+            catch (DbException) // Databasen siger nej, fordi andre data bruger brugeren
+            {
+                TempData["SletFejl"] = $"{bruger.Navn} kan ikke slettes, fordi der er bestillinger, vagter eller feedback, der hører til brugeren."; // Rød besked
+                return RedirectToPage("Brugere"); // Tilbage til listen
+            }
             Besked = $"{bruger.Navn} er slettet fra systemet.";
 
 

@@ -15,7 +15,7 @@ namespace VagtLib.Tests
             return o;
         }
 
-        private static void Rapport(Vagtopgave o, int brugerId, int timerFraNu = -1) => o.Rapporter.Add(new Rapportvisning { VagtRapport = new VagtRapport { BrugerId = brugerId }, OprettetTidspunkt = Nu.AddHours(timerFraNu), Vagtopgave = o });
+        private static void Rapport(Vagtopgave o, int brugerId, int timerFraNu = -1) => o.Rapporter.Add(new Rapportvisning { VagtRapport = new VagtRapport { BrugerId = brugerId }, OprettetTidspunkt = Nu.AddHours(timerFraNu), Vagtopgave = o, ErGodkendt = true });
 
         private static Vagtbestilling Bestilling(bool bekraeftet, string status = Vagtbestilling.StatusAfventer) => new() { Status = status, Bekræftelse = bekraeftet ? new Bekræftelse { Afsendelsesdato = Nu } : null };
 
@@ -96,7 +96,12 @@ namespace VagtLib.Tests
             b.Vagtbestilling = Bestilling(false);
             Rapport(gammel, 7, -20);
             Rapport(gammel, 8, -10);
-            KundeOverblik k = new(new() { a, b, gammel }, Nu);
+            // US8 og US21 (Ahmad Jakob Meshal): det her må kunden ikke se på sit overblik
+            Rapport(gammel, 9); // En tredje rapport
+            gammel.Rapporter[2].ErGodkendt = false; // Admin har ikke godkendt den
+            Vagtopgave afvist = Vagt(4, 5, 1); // En vagt før de andre
+            afvist.Vagtbestilling = Bestilling(false, Vagtbestilling.StatusAnnulleret); // LSS har afvist bestillingen
+            KundeOverblik k = new(new() { a, b, gammel, afvist }, Nu);
             Assert.Equal(2, k.Naeste!.Id);
             Assert.Equal(1, k.AfventerBekraeftelse);
             Assert.Equal(new[] { 8, 7 }, k.Rapporter.Select(r => r.VagtRapport.BrugerId));
