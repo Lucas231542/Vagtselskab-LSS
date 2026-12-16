@@ -51,7 +51,7 @@ namespace Razor.Vagtselskab.Pages.Admin
             Bruger gammelBruger = _brugerRepo.GetById(bruger.BrugerId);
 
             bruger.Adgangskode = gammelBruger.Adgangskode;
-            bruger.ErMedarbejder = gammelBruger.ErKunde;
+            bruger.ErKunde = gammelBruger.ErKunde; // Rettet af Ahmad Jakob Meshal (US16): kunden beholder sin rolle
             bruger.ErMedarbejder = gammelBruger.ErMedarbejder;
             bruger.ErLeder = gammelBruger.ErLeder;
 
