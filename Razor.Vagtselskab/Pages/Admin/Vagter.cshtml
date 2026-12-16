@@ -1,24 +1,63 @@
 @page
-@* Udviklet af Ahmad Jakob Meshal - US1 (Liste vagter) *@
+@* Udviklet af Ahmad Jakob Meshal - US1 (Liste vagter), US19 (Arkiver), US20 (Rediger), US22 (Uge og dag) og US23 (Sortering) *@
 @* Sidens model *@
 @model Razor.Vagtselskab.Pages.Admin.VagterModel
 @{ ViewData["Title"] = "Alle vagter"; } @* Titlen i browserens fane *@
+@{
+    DateTime dag = Model.Dato ?? DateTime.Today; // Dagen der vises (bruges til frem- og tilbageknapper)
+    int skridt = Model.Visning == "uge" ? 7 : 1; // Hvor mange dage frem eller tilbage
+}
 
-<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4"> @* Overskrift og tal på samme linje *@
+@if (TempData["SletBesked"] != null) { <div class="alert alert-success">@TempData["SletBesked"]</div> } @* US19: grøn besked *@
+@if (TempData["SletFejl"] != null) { <div class="alert alert-danger">@TempData["SletFejl"]</div> } @* US19: rød besked *@
+@if (TempData["Besked"] != null) { <div class="alert alert-success">@TempData["Besked"]</div> } @* US18: vagtopgave oprettet *@
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3"> @* Overskrift og tal på samme linje *@
     <div> @* Venstre side *@
-        <h1 class="h3 mb-1">Alle vagter</h1> @* Overskrift *@
-        <p class="text-muted mb-0">Overblik over alle vagter.</p> @* Undertekst *@
+        <h1 class="h3 mb-1">@(Model.Visning == "arkiv" ? "Arkiverede vagter" : "Alle vagter")</h1> @* Overskrift *@
+        <p class="text-muted mb-0">Overblik over vagterne.</p> @* Undertekst *@
     </div> @* Slut på venstre side *@
     <div class="d-flex gap-2"> @* Højre side med små mærker *@
-        <span class="badge text-bg-secondary fs-6">@Model.Vagtopgaver.Count vagter i alt</span> @* Antal vagter *@
-        <span class="badge fs-6 @(Model.AntalManglerBemanding > 0 ? "text-bg-danger" : "text-bg-success")">@Model.AntalManglerBemanding mangler bemanding</span> @* Rød hvis der mangler folk *@
+        <span class="badge text-bg-secondary fs-6">@Model.Vagtopgaver.Count vagter</span> @* Antal vagter *@
+        @if (Model.Visning != "arkiv") { <span class="badge fs-6 @(Model.AntalManglerBemanding > 0 ? "text-bg-danger" : "text-bg-success")">@Model.AntalManglerBemanding mangler bemanding</span> } @* Rød hvis der mangler folk *@
+        <a class="btn btn-primary btn-sm" asp-page="/Admin/OpretVagt">+ Opret vagtopgave</a> @* US18 *@
     </div> @* Slut på højre side *@
 </div> @* Slut på linjen *@
 
-@if (Model.Vagtopgaver.Count == 0) { <div class="alert alert-info">Der er ingen vagter endnu.</div> } @* Besked i stedet for en tom tabel *@
+@* US22 og US19: knapper til at vælge visning *@
+<div class="d-flex flex-wrap gap-2 align-items-center mb-3"> @* Række med knapper *@
+    <div class="btn-group"> @* Knapgruppe *@
+        <a class="btn btn-sm @(Model.Visning == "alle" ? "btn-dark" : "btn-outline-dark")" asp-route-visning="alle" asp-route-sorter="@Model.Sorter">Alle</a> @* Alle vagter *@
+        <a class="btn btn-sm @(Model.Visning == "uge" ? "btn-dark" : "btn-outline-dark")" asp-route-visning="uge" asp-route-sorter="@Model.Sorter">Uge</a> @* US22: én uge *@
+        <a class="btn btn-sm @(Model.Visning == "dag" ? "btn-dark" : "btn-outline-dark")" asp-route-visning="dag" asp-route-sorter="@Model.Sorter">Dag</a> @* US22: én dag *@
+        <a class="btn btn-sm @(Model.Visning == "arkiv" ? "btn-dark" : "btn-outline-dark")" asp-route-visning="arkiv" asp-route-sorter="@Model.Sorter">Arkiv</a> @* US19: arkiverede *@
+    </div> @* Slut på knapgruppen *@
+
+    @if (Model.Visning == "uge" || Model.Visning == "dag") @* US22: frem og tilbage *@
+    {
+        <a class="btn btn-sm btn-outline-secondary" asp-route-visning="@Model.Visning" asp-route-sorter="@Model.Sorter" asp-route-dato="@dag.AddDays(-skridt).ToString("yyyy-MM-dd")">&larr; Forrige</a> @* Tilbage *@
+        <strong>@(Model.Visning == "uge" ? "Uge " + System.Globalization.ISOWeek.GetWeekOfYear(Model.Fra) + ": " + Dansk.Dato(Model.Fra, "d. MMM") + " – " + Dansk.Dato(Model.Til, "d. MMM yyyy") : Dansk.Dato(Model.Fra, "dddd d. MMMM yyyy"))</strong> @* Hvilken uge eller dag *@
+        <a class="btn btn-sm btn-outline-secondary" asp-route-visning="@Model.Visning" asp-route-sorter="@Model.Sorter" asp-route-dato="@dag.AddDays(skridt).ToString("yyyy-MM-dd")">Næste &rarr;</a> @* Frem *@
+        <a class="btn btn-sm btn-link" asp-route-visning="@Model.Visning" asp-route-sorter="@Model.Sorter">I dag</a> @* Tilbage til i dag *@
+    }
+
+    @* US23: sortering *@
+    <form method="get" class="ms-auto d-flex gap-2 align-items-center"> @* Formular der sender valget i adressen *@
+        <input type="hidden" name="visning" value="@Model.Visning" /> @* Husker visningen *@
+        @if (Model.Dato != null) { <input type="hidden" name="dato" value="@Model.Dato.Value.ToString("yyyy-MM-dd")" /> } @* Husker datoen *@
+        <label for="sorter" class="small">Sorter efter</label> @* Tekst *@
+        <select id="sorter" name="sorter" class="form-select form-select-sm" onchange="this.form.submit()"> @* Skifter med det samme *@
+            <option value="afsluttet" selected="@(Model.Sorter == "afsluttet")">Afsluttet</option> @* Afsluttede vagter øverst *@
+            <option value="mangler" selected="@(Model.Sorter == "mangler")">Mangler bemanding</option> @* Vagter der mangler folk øverst *@
+            <option value="kommende" selected="@(Model.Sorter == "kommende")">Kommende vagter</option> @* Standard: kommende vagter øverst *@
+        </select> @* Slut på listen *@
+    </form> @* Slut på formularen *@
+</div> @* Slut på rækken *@
+
+@if (Model.Vagtopgaver.Count == 0) { <div class="alert alert-info">Der er ingen vagter her.</div> } @* Besked i stedet for en tom tabel *@
 else { @* Der er vagter *@
     <div class="table-responsive"> @* Tabellen kan scrolles sidelæns på mobil *@
-        <table class="table table-hover align-middle vagt-tabel"> @* Vagtplanen: dag, virksomhed, tidsrum og medarbejder *@
+        <table class="table table-hover align-middle vagt-tabel"> @* Vagtplanen *@
             <thead> @* Tabellens overskrifter *@
                 <tr> @* Overskriftsrækken *@
                     <th>Dag og tidsrum</th> @* Kolonne 1 *@
@@ -27,23 +66,39 @@ else { @* Der er vagter *@
                     <th>Adresse</th> @* Kolonne 4 *@
                     <th>Medarbejdere</th> @* Kolonne 5 *@
                     <th>Bemanding</th> @* Kolonne 6 *@
-                    <th></th> @* Kolonne 7 til knappen *@
+                    <th></th> @* Kolonne 7 til knapperne *@
                 </tr> @* Slut på rækken *@
             </thead> @* Slut på overskrifterne *@
             <tbody> @* Tabellens indhold *@
                 @foreach (var o in Model.Vagtopgaver) { @* Én række for hver vagtopgave *@
-                    <tr class="@(o.ErAfsluttet ? "text-muted" : "")"> @* Afsluttede vagter vises gråt *@
-                        <td class="text-nowrap">@Dansk.Dato(o.Dato, "ddd d. MMM yyyy")<br /><small>@Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)</small></td> @* Dag (fra Starttid) og tidsrum *@
-                        <td>@o.Virksomhed</td> @* Kundens virksomhed via bestillingen *@
+                    <tr class="@(o.ErAfsluttet || o.ErArkiveret ? "text-muted" : "")"> @* Afsluttede og arkiverede vagter vises gråt *@
+                        <td class="text-nowrap">@Dansk.Dato(o.Dato, "ddd d. MMM yyyy")<br /><small>@Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)</small></td> @* Dag og tidsrum *@
+                        <td>@o.Virksomhed</td> @* Kundens virksomhed *@
                         <td>@o.KundensOpgavebeskrivelse</td> @* Hvad kunden har bestilt *@
                         <td>@o.Adresse</td> @* Hvor vagten er *@
                         <td>@(o.AktiveTildelinger.Count == 0 ? "Ingen endnu" : string.Join(", ", o.AktiveTildelinger.Select(t => t.Medarbejder?.Navn)))</td> @* Navnene på medarbejderne *@
                         <td class="text-nowrap"> @* Bemandings-mærke *@
-                            @if (o.ErAfsluttet) { <span class="badge text-bg-secondary">Afsluttet</span> } @* Vagten er slut *@
+                            @if (o.ErArkiveret) { <span class="badge text-bg-dark">Arkiveret</span> } @* US19 *@
+                            else if (o.ErAfsluttet) { <span class="badge text-bg-secondary">Afsluttet</span> } @* Vagten er slut *@
                             else if (o.ErFuldtBemandet()) { <span class="badge text-bg-success">Fuldt bemandet @o.AktiveTildelinger.Count/@o.AntalMedarbejdere</span> } @* Alle pladser er dækket *@
                             else { <span class="badge text-bg-danger">Mangler @o.Mangler (@o.AktiveTildelinger.Count/@o.AntalMedarbejdere)</span> } @* Der mangler folk *@
                         </td> @* Slut på cellen *@
-                        <td class="text-end"><a class="btn btn-sm btn-outline-primary" asp-page="/Admin/Vagt" asp-route-id="@o.Id">Administrer</a></td> @* Knap til US2 og US3 *@
+                        <td class="text-end text-nowrap"> @* Knapperne *@
+                            @if (o.ErArkiveret) @* US19: arkiverede kan gendannes *@
+                            {
+                                <form method="post" asp-page-handler="Gendan" asp-route-id="@o.Id" class="d-inline-block"> @* Formular *@
+                                    <button type="submit" class="btn btn-sm btn-outline-success">Gendan</button> @* Grøn knap *@
+                                </form> @* Slut *@
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-primary" asp-page="/Admin/Vagt" asp-route-id="@o.Id">Administrer</a> @* US2 og US3 *@
+                                <a class="btn btn-sm btn-outline-secondary" asp-page="/Admin/RedigerVagt" asp-route-id="@o.Id">Rediger</a> @* US20 *@
+                                <form method="post" asp-page-handler="Arkiver" asp-route-id="@o.Id" class="d-inline-block" onsubmit="return confirm('Vil du arkivere vagten for @o.Virksomhed?');"> @* US19: efter et ja *@
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Arkiver</button> @* Rød knap *@
+                                </form> @* Slut *@
+                            }
+                        </td> @* Slut på cellen *@
                     </tr> @* Slut på rækken *@
                 } @* Slut på løkken *@
             </tbody> @* Slut på indholdet *@

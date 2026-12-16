@@ -18,6 +18,7 @@ namespace VagtLib
 
         public string Krav { get; set; }
         public int AntalMedarbejder { get; set; }
+        public bool Arkiveret { get; set; } // US5/US19 (Ahmad Jakob Meshal): sand når vagten er arkiveret i stedet for slettet
         public Vagt()
         {
         }

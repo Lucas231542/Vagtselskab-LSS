@@ -29,7 +29,9 @@ namespace VagtLib.Tests // Navnerum for testene
             return opgave; // Sender opgaven tilbage
         } // Slut på metoden
 
-        public List<Vagtopgave> HentAlle() => _db.Vagter.Keys.Select(id => HentMedId(id)!).ToList(); // Alle opgaver
+        public List<Vagtopgave> HentAlle() => _db.Vagter.Keys.Select(id => HentMedId(id)!).Where(o => !o.ErArkiveret).ToList(); // Alle opgaver, der ikke er arkiveret
+        public List<Vagtopgave> HentArkiverede() => _db.Vagter.Keys.Select(id => HentMedId(id)!).Where(o => o.ErArkiveret).ToList(); // US19: kun de arkiverede
+        public void SaetArkiveret(int vagtId, bool arkiveret) => _db.Vagter[vagtId].Arkiveret = arkiveret; // US19: arkiver eller gendan
         public List<Vagtopgave> HentForKunde(int kundeId) => HentAlle().Where(o => o.Vagtbestilling?.KundeId == kundeId).ToList(); // Kun kundens
     } // Slut på klassen
 
@@ -77,6 +79,7 @@ namespace VagtLib.Tests // Navnerum for testene
         public Bruger? Login(string brugernavn, string adgangskode) => null; // Bruges ikke i testene
         public void Opret(Bruger bruger) => _db.Brugere[bruger.BrugerId] = bruger; // Bruges ikke i testene
         public void Update(Bruger bruger) => _db.Brugere[bruger.BrugerId] = bruger; // Bruges ikke i testene
+        public void Delete(int brugerId) => _db.Brugere.Remove(brugerId); // US15: holdets nye metode (bruges ikke i testene)
         public Bruger LavBruger(DbDataReader r) => throw new NotSupportedException(); // Bruges ikke i testene
     } // Slut på klassen
 } // Slut på navnerummet

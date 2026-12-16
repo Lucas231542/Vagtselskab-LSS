@@ -12,5 +12,6 @@ namespace VagtLib // Klassen ligger i samme navnerum som holdets klasser
         public DateTime OprettetTidspunkt { get; set; } // Hvornår rapporten blev skrevet
         public string SkrevetAf { get; set; } = ""; // Navnet på medarbejderen der skrev den
         public Vagtopgave? Vagtopgave { get; set; } // Opgaven rapporten handler om
+        public bool ErGodkendt { get; set; } // US8: true når admin har godkendt rapporten, så kunden må se den
     } // Slut på klassen
 } // Slut på navnerummet

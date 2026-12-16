@@ -20,8 +20,8 @@
             <p class="text-muted mb-2">@Dansk.Dato(o.Starttid, "ddd d. MMM yyyy") kl. @Dansk.Klokken(o.Starttid) – @Dansk.Klokken(o.Sluttid)<br />@o.Adresse</p> @* Tid og sted *@
             <p class="small mb-3">@(bekraeftet ? (o.AktiveTildelinger.Count == 0 ? "LSS har endnu ikke sat medarbejdere på." : "Vagter: " + string.Join(", ", o.AktiveTildelinger.Select(t => t.Medarbejder?.Navn))) : "Du kan se, hvem der kommer, når LSS har bekræftet bestillingen.")</p> @* Medarbejdere vises først efter LSS' bekræftelse *@
             <div class="mt-auto d-flex flex-wrap gap-2"> @* Knapperne nederst i kortet *@
-                @if (o.Rapporter.Count == 0) { <span class="text-muted small">Rapporten kommer, når vagten er slut.</span> } @* Ingen rapport endnu *@
-                @foreach (var r in o.Rapporter) { <a class="btn btn-primary btn-sm" asp-page="/Kunde/Vagtrapport" asp-route-id="@r.Id">Se vagtrapport fra @r.SkrevetAf</a> } @* "Når kunden trykker på vagtrapporten" *@
+                @if (o.Rapporter.Count(r => r.ErGodkendt) == 0) { <span class="text-muted small">Rapporten kommer, når vagten er slut, og LSS har godkendt den.</span> } @* US8: ingen godkendt rapport endnu *@
+                @foreach (var r in o.Rapporter.Where(r => r.ErGodkendt)) { <a class="btn btn-primary btn-sm" asp-page="/Kunde/Vagtrapport" asp-route-id="@r.Id">Se vagtrapport fra @r.SkrevetAf</a> } @* "Når kunden trykker på vagtrapporten" *@
             </div> @* Slut på knapperne *@
         </div></div></div> @* Slut på kortet *@
     } @* Slut på løkken *@

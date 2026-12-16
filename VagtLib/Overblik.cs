@@ -69,7 +69,7 @@ namespace VagtLib
 
         public KundeOverblik(List<Vagtopgave> opgaver, DateTime nu)
         {
-            Kommende = opgaver.Where(o => o.Sluttid >= nu).OrderBy(o => o.Starttid).ToList();
+            Kommende = opgaver.Where(o => o.Sluttid >= nu && !o.ErArkiveret).OrderBy(o => o.Starttid).ToList(); // US5: arkiverede vagter tæller ikke med (Ahmad Jakob Meshal)
             Naeste = Kommende.FirstOrDefault();
             AfventerBekraeftelse = Kommende.Count(o => o.Vagtbestilling?.ErBekræftet != true);
             Rapporter = opgaver.SelectMany(o => o.Rapporter).OrderByDescending(r => r.OprettetTidspunkt).ToList();

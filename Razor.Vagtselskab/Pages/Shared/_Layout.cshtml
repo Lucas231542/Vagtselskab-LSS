@@ -53,6 +53,7 @@
                     @if (bruger?.ErLeder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Admin/Vagter">Alle vagter</a></li> }
                     @if (bruger?.ErLeder == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Admin/Brugere">Medarbejdere og kunder</a></li> }
                     @if (bruger?.ErKunde == true) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/Kunde/MineVagter">Mine bestilte vagter</a></li> }
+                    @if (bruger != null) { <li class="nav-item"><a class="nav-link" asp-area="" asp-page="/MinKonto">Min konto</a></li> } @* US13: alle kan rette deres egen konto *@
                     </ul>
                     @if (Razor.Vagtselskab.Adgang.ErLoggetInd(Context.Session))
                     {

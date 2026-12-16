@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc; // Bruges til IActionResult
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using VagtLib;
 
@@ -16,10 +17,15 @@ public class VagtFrekvensModel : PageModel
         _vagtRepo = vagtRepo;
     }
 
-    public void OnGet(DateTime? fra, DateTime? til)
+    // Rettet af Ahmad Jakob Meshal (US10): kun admin må se siden
+    public IActionResult OnGet(DateTime? fra, DateTime? til)
     {
+        if (HttpContext.Session.ErLoggetInd() == false) return RedirectToPage("/Login"); // Ikke logget ind
+        if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Ikke admin
+
         if (fra.HasValue) Fra = fra.Value;
         if (til.HasValue) Til = til.Value;
         Antal = _vagtRepo.GetAntalVagterPrVirksomhed(Fra, Til.AddDays(1));
+        return Page(); // Viser siden
     }
 }

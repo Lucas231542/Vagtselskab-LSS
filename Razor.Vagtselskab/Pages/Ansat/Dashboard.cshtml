@@ -50,7 +50,6 @@
                     <div><dt>Krav</dt><dd>@n.Krav</dd></div>
                     <div><dt>Kolleger</dt><dd>@(n.AktiveTildelinger.Any(t => t.MedarbejderId != Model.Bruger.BrugerId) ? string.Join(", ", n.AktiveTildelinger.Where(t => t.MedarbejderId != Model.Bruger.BrugerId).Select(t => t.Medarbejder?.Navn)) : "Du er alene på vagten")</dd></div>
                 </dl>
-                <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=@Uri.EscapeDataString(n.Adresse)" target="_blank" rel="noopener noreferrer">Vis på kort</a>
             }
         </section>
 

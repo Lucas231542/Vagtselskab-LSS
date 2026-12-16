@@ -24,6 +24,8 @@ namespace VagtLib // Klassen ligger i samme navnerum som holdets klasser
         public List<Vagttildeling> AktiveTildelinger => Tildelinger.Where(t => t.ErAktiv).ToList(); // Kun de tildelinger der tæller med
         public int Mangler => Math.Max(0, AntalMedarbejdere - AktiveTildelinger.Count); // Hvor mange der mangler (aldrig under 0)
         public bool ErAfsluttet => Sluttid < DateTime.Now; // Sand hvis opgaven allerede er slut
+        public bool ErArkiveret => Vagt.Arkiveret; // US5/US19: sand hvis vagten er arkiveret
+        public bool KanRettesAfKunde => Vagtbestilling != null && Vagtbestilling.Status == Vagtbestilling.StatusAfventer && !ErAfsluttet && !ErArkiveret; // US5/US6: kunden må kun rette eller annullere, før LSS har bekræftet
 
         public bool ErFuldtBemandet() // Metode fra klassediagrammet
         { // Start på metoden

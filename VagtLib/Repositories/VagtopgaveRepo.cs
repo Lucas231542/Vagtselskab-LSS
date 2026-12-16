@@ -15,7 +15,24 @@ namespace VagtLib // Samme navnerum som holdets klasser
 
         public List<Vagtopgave> HentAlle() // US1
         { // Start på metoden
-            return Hent("", null); // Ingen betingelse = alle opgaver
+            return Hent("WHERE v.Arkiveret = 0", null); // Alle opgaver, som ikke er arkiveret (US19)
+        } // Slut på metoden
+
+        public List<Vagtopgave> HentArkiverede() // US19: de arkiverede opgaver
+        { // Start på metoden
+            return Hent("WHERE v.Arkiveret = 1", null); // Kun arkiverede opgaver
+        } // Slut på metoden
+
+        public void SaetArkiveret(int vagtId, bool arkiveret) // US19: arkiver eller gendan en vagtopgave
+        { // Start på metoden
+            using (DbConnection conn = _db.GetConnection()) // Åbner forbindelsen og lukker den til sidst
+            { // Start på using
+                conn.Open(); // Forbinder til databasen
+                DbCommand cmd = conn.LavKommando("UPDATE vagter SET Arkiveret = @Arkiveret WHERE VagtId = @VagtId"); // SQL'en
+                cmd.Parameters.AddWithValue("@Arkiveret", arkiveret); // true = arkiver, false = gendan
+                cmd.Parameters.AddWithValue("@VagtId", vagtId); // Hvilken vagt
+                cmd.ExecuteNonQuery(); // Kører SQL'en
+            } // Slut på using
         } // Slut på metoden
 
         public List<Vagtopgave> HentForKunde(int kundeId) // US8
@@ -40,7 +57,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
 
                 // 1) Opgaverne med bestilling, kunde og bekræftelse
                 string sql = $@"SELECT v.VagtId, v.Dato, v.StartTid, v.SlutTid, v.Adresse, v.KundensOpgaveBeskrivelse, -- kolonnerne der hentes
-                                       v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder, -- flere kolonner
+                                       v.Virksomhed, v.LSSbeskrivelse, v.Krav, v.AntalMedarbejder, v.Arkiveret, -- flere kolonner
                                        b.Id AS BestillingId, b.Bestillingsdato, b.Status AS BestillingStatus, b.KundeId, -- flere kolonner
                                        k.Navn AS KundeNavn, k.Email AS KundeEmail, k.Telefonnummer AS KundeTelefon, -- flere kolonner
                                        bk.Id AS BekraeftelseId, bk.AdministratorId AS BekraeftetAf, bk.Afsendelsesdato -- flere kolonner
@@ -68,7 +85,8 @@ namespace VagtLib // Samme navnerum som holdets klasser
                                 Virksomhed = (string)r["Virksomhed"], // Holdets virksomhedsfelt
                                 LSSBeskrivelse = (string)r["LSSbeskrivelse"], // LSS' beskrivelse
                                 Krav = (string)r["Krav"], // Krav
-                                AntalMedarbejder = (int)r["AntalMedarbejder"] // Antal medarbejdere
+                                AntalMedarbejder = (int)r["AntalMedarbejder"], // Antal medarbejdere
+                                Arkiveret = Convert.ToBoolean(r["Arkiveret"]) // US5/US19: er vagten arkiveret?
                             } // Slut på vagten
                         }; // Slut på objektet
 
@@ -160,7 +178,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
                 } // Slut på using
 
                 // 3) Rapporterne (holdets tabel vagtRapport) med navnet på den der skrev dem
-                sql = $@"SELECT r.VagtRapportId, r.vagtId, r.BrugerId, r.Rapport, r.OprettetTidspunkt, m.Navn AS SkrevetAf -- kolonnerne der hentes
+                sql = $@"SELECT r.VagtRapportId, r.vagtId, r.BrugerId, r.Rapport, r.OprettetTidspunkt, r.GodkendtAfAdmin, m.Navn AS SkrevetAf -- kolonnerne der hentes (GodkendtAfAdmin til US8)
                          FROM vagtRapport r -- tabellen der hentes fra
                          JOIN Bruger m ON m.BrugerId = r.BrugerId -- kobler Bruger på
                          JOIN vagter v ON v.VagtId = r.vagtId -- kobler vagter på
@@ -184,6 +202,7 @@ namespace VagtLib // Samme navnerum som holdets klasser
                             }, // Slut på rapporten
                             OprettetTidspunkt = (DateTime)r["OprettetTidspunkt"], // Hvornår den blev skrevet
                             SkrevetAf = (string)r["SkrevetAf"], // Medarbejderens navn
+                            ErGodkendt = r["GodkendtAfAdmin"] != DBNull.Value, // US8: godkendt hvis der står et tidspunkt
                             Vagtopgave = opgave // Opgaven den handler om
                         }); // Slut på objektet
                     } // Slut på while

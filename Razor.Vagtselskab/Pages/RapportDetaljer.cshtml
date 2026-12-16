@@ -10,6 +10,23 @@
     <p><strong>Medarbejder:</strong> @Model.Rapport.MedarbejderNavn</p>
     <p><strong>Rapport:</strong> @Model.Rapport.Rapport</p>
     <p><strong>Læst af admin:</strong> @(Model.Rapport.LaestAfAdmin?.ToString("dd-MM-yyyy HH:mm") ?? "Ikke læst endnu")</p>
+
+    @* Tilføjet af Ahmad Jakob Meshal: US8 (admin godkender rapporten, før kunden kan se den) *@
+    @if (TempData["RapportBesked"] != null) @* Grøn besked efter godkendelse *@
+    {
+        <div class="alert alert-success">@TempData["RapportBesked"]</div> @* Viser beskeden *@
+    }
+    @if (Model.Rapport.GodkendtAfAdmin.HasValue) @* Er rapporten godkendt? *@
+    {
+        <p><strong>Sendt til kunden:</strong> @Model.Rapport.GodkendtAfAdmin.Value.ToString("dd-MM-yyyy HH:mm")</p> @* Hvornår *@
+    }
+    else @* Ikke godkendt endnu *@
+    {
+        <form method="post" asp-page-handler="Godkend" asp-route-id="@Model.Rapport.VagtRapportId" class="mb-3"> @* Formular til knappen *@
+            <button type="submit" class="btn btn-success">Godkend og send til kunden</button> @* Grøn knap *@
+        </form> @* Slut på formularen *@
+    }
+    <a asp-page="/RapportListe" class="btn btn-outline-secondary btn-sm mb-4">Tilbage til rapportlisten</a> @* Tilbage til listen *@
 </div>
 @* Tilføjet af Sofyane Amrhar: US9 (feedback på rapport) *@
 <h3>Feedback</h3>

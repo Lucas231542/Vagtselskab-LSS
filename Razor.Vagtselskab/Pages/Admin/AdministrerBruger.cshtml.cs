@@ -26,6 +26,10 @@ namespace Razor.Vagtselskab.Pages.Admin
 
         public IActionResult OnGet(int id)
         {
+            // Tilføjet af Ahmad Jakob Meshal: kun admin må åbne siden, fordi den viser brugerens oplysninger
+            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            if (afvis != null) return afvis; // Sendes til login eller ingen adgang
+
             bruger = _brugerRepo.GetById(id);
 
             if (bruger == null)
@@ -47,7 +51,7 @@ namespace Razor.Vagtselskab.Pages.Admin
             Bruger gammelBruger = _brugerRepo.GetById(bruger.BrugerId);
 
             bruger.Adgangskode = gammelBruger.Adgangskode;
-            bruger.ErMedarbejder = gammelBruger.ErKunde;
+            bruger.ErKunde = gammelBruger.ErKunde; // Rettet af Ahmad Jakob Meshal (US16): kunden beholder sin rolle
             bruger.ErMedarbejder = gammelBruger.ErMedarbejder;
             bruger.ErLeder = gammelBruger.ErLeder;
 

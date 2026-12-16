@@ -20,6 +20,7 @@ class Program
             Console.WriteLine("\nTEST 1: Opretter vagt");
 
             Vagt vagt = new Vagt(
+                DateTime.Parse("2026-12-01"), // Dato (rettet af Ahmad Jakob Meshal: konstruktøren skal også have datoen)
                 DateTime.Parse("2026-12-01T08:00"),
                 DateTime.Parse("2026-12-01T16:00"),
                 "København",

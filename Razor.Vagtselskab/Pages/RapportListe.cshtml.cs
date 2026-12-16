@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc; // Bruges til IActionResult
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using VagtLib;
 
@@ -16,9 +17,14 @@ namespace Razor.Vagtselskab.Pages
             _vagtRapportRepo = vagtRapportRepo;
         }
 
-        public void OnGet()
+        // Rettet af Ahmad Jakob Meshal (US11): kun admin må se listen, fordi den også viser rapporter, der ikke er godkendt
+        public IActionResult OnGet()
         {
-            Rapporter = _vagtRapportRepo.GetAllRapportOversigt();
+            if (HttpContext.Session.ErLoggetInd() == false) return RedirectToPage("/Login"); // Ikke logget ind
+            if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Ikke admin
+
+            Rapporter = _vagtRapportRepo.GetAllRapportOversigt(); // Henter alle rapporter
+            return Page(); // Viser siden
         }
     }
 }

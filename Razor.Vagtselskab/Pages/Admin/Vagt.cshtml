@@ -22,6 +22,7 @@
                 <dt class="col-5">Bemanding</dt><dd class="col-7">@o.AktiveTildelinger.Count af @o.AntalMedarbejdere</dd> @* Hvor mange der er sat på *@
                 <dt class="col-5">Vagt ID</dt><dd class="col-7">@o.Id</dd>
             </dl> @* Slut på listen *@
+            <a asp-page="/Admin/RedigerVagt" asp-route-id="@o.Id" class="btn btn-outline-primary btn-sm mt-3">Rediger vagt</a> @* US20: knap til at redigere vagten *@
         </div></div> @* Slut på kortet *@
     </div> @* Slut på venstre kolonne *@
 
