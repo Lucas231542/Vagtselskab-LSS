@@ -2,6 +2,7 @@
 @model Razor.Vagtselskab.Pages.VagtRapport_skrModel
 @inject global::VagtLib.IVagtRepo VagtRepo
 @{
+    ViewData["Title"] = "Vagtrapporter"; // Titlen i browserens fane (Ahmad Jakob Meshal)
 }
 
 <div class="text-center mb-4">
@@ -10,13 +11,21 @@
     <p class="lead">Her kan du skrive rapporter for dine vagter.</p>
 </div>
 
+@if (TempData["RapportBesked"] != null) @* Grøn besked når rapporten er gemt (Ahmad Jakob Meshal) *@
+{
+    <div class="alert alert-success">@TempData["RapportBesked"]</div> @* Viser beskeden *@
+}
 
+@if (TempData["RapportFejl"] != null) @* Rød besked når vagten ikke er ens egen (Ahmad Jakob Meshal) *@
+{
+    <div class="alert alert-danger">@TempData["RapportFejl"]</div> @* Viser beskeden *@
+}
 
 @if (Model.Vagter.Count == 0)
 {
-    <p>Du er ikke tilmeldt nogen vagter endnu.</p>
-    <a href="/Vagt" class="btn btn-primary">
-        Se vagter
+    <p>Du har ingen afsluttede vagter, som mangler en rapport.</p> @* Rettet tekst: siden viser kun vagter der er slut *@
+    <a href="/Dashboard" class="btn btn-primary"> @* Rettet af Ahmad Jakob Meshal: linket pegede på den gamle side /Vagt *@
+        Se mine vagter
     </a>
 }
 else
@@ -51,7 +60,8 @@ else
                                    <textarea name="rapport"
                                              class="form-control"
                                              rows="6"
-                                             placeholder="Skriv din vagtrapport her..."></textarea>
+                                             maxlength="500"
+                                             placeholder="Skriv din vagtrapport her (mindst 40 og højst 500 tegn)..."></textarea>
                             <span class="text-danger"> @Html.ValidationMessage($"rapport_{vagt.VagtId}")</span>
                                </div>
                         

@@ -14,9 +14,20 @@ namespace Razor.Vagtselskab.Pages
         {
             _vagtRepo = vagtRepo;
         }
-        public void OnGet()
+        public IActionResult OnGet() // Rettet af Ahmad Jakob Meshal: kun administratoren må åbne siden
         {
+            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            if (afvis != null) return afvis; // Andre bliver sendt væk
             Error = null;
+            return Page(); // Viser siden
+        }
+
+        // Tilføjet af Ahmad Jakob Meshal: samme tjek som på de andre administrator-sider
+        private IActionResult? AfvisHvisIkkeAdministrator()
+        {
+            if (HttpContext.Session.ErLoggetInd() == false) return RedirectToPage("/Login"); // Ikke logget ind
+            if (HttpContext.Session.ErAdministrator() == false) return RedirectToPage("/IngenAdgang"); // Ikke administrator
+            return null; // Alt er i orden
         }
         public string Error { get; set; }
 
@@ -28,6 +39,8 @@ namespace Razor.Vagtselskab.Pages
         // Opret vagt
         public IActionResult OnPostOpret()
         {
+            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            if (afvis != null) return afvis; // Andre bliver sendt væk
             Vagt.Dato = Vagt.StartTid.Date;
             _vagtRepo.Add(Vagt);
 
@@ -37,6 +50,8 @@ namespace Razor.Vagtselskab.Pages
         // Rediger vagt
         public IActionResult OnPostRediger()
         {
+            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            if (afvis != null) return afvis; // Andre bliver sendt væk
             Vagt.Dato = Vagt.StartTid.Date;
             var eksisterendeVagt = _vagtRepo.GetById(Vagt.VagtId);
 
@@ -62,6 +77,8 @@ namespace Razor.Vagtselskab.Pages
         // Slet vagt
         public IActionResult OnPostSlet()
         {
+            IActionResult? afvis = AfvisHvisIkkeAdministrator(); // Tjekker login og rolle
+            if (afvis != null) return afvis; // Andre bliver sendt væk
             var vagt = _vagtRepo.GetById(Id);
 
             if (vagt == null)
