@@ -31,9 +31,12 @@
                             <a class="nav-link" asp-area="" asp-page="/Index">Forside</a>
                         </li>
                        
+                        @if (Razor.Vagtselskab.Adgang.ErAdministrator(Context.Session)) @* Kun administratoren må bruge siden Vagt (Ahmad Jakob Meshal) *@
+                        {
                         <li class="nav-item">
                             <a class="nav-link text-white" asp-area="" asp-page="/Vagt">Vagt</a>
                         </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link text-white" asp-area="" asp-page="/Privacy">Privacy</a>
                         </li>

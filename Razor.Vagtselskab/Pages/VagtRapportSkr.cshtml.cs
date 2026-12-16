@@ -53,6 +53,32 @@ namespace Razor.Vagtselskab.Pages
 
         public IActionResult OnPostSkrivRapport(int vagtId, string rapport)
         {
+            // Rettet af Ahmad Jakob Meshal (US7): samme tjek som i OnGet, så man ikke kan gemme uden login
+            int? brugerId = HttpContext.Session.GetInt32("BrugerId"); // Hvem er logget ind?
+            if (brugerId == null) // Ikke logget ind
+            {
+                return RedirectToPage("/Login"); // Til login
+            }
+            if (!ErMedarbejder()) // Ikke medarbejder
+            {
+                return RedirectToPage("/IngenAdgang"); // Ingen adgang
+            }
+
+            Vagter = _tildeleVagtRepo.HentMineVagter(brugerId.Value); // Medarbejderens egne afsluttede vagter uden rapport
+            bool erEgenVagt = false; // Er vagten en af medarbejderens egne?
+            foreach (Vagt v in Vagter) // Gå listen igennem
+            {
+                if (v.VagtId == vagtId) // Fundet
+                {
+                    erEgenVagt = true; // Så må medarbejderen skrive rapporten
+                }
+            }
+            if (erEgenVagt == false) // Ikke egen vagt (eller der er allerede en rapport)
+            {
+                TempData["RapportFejl"] = "Du kan kun skrive rapport på dine egne vagter, når de er slut."; // Rød besked
+                return RedirectToPage(); // Tilbage til listen
+            }
+
             if (string.IsNullOrWhiteSpace(rapport))
             {
                 ModelState.AddModelError($"rapport_{vagtId}", "Rapporten må ikke være tom.");
@@ -61,21 +87,24 @@ namespace Razor.Vagtselskab.Pages
             {
                 ModelState.AddModelError($"rapport_{vagtId}", "Rapporten skal være mindst 40 tegn lang.");
             }
+            else if (rapport.Length > 500) // Rettet af Ahmad Jakob Meshal: databasen kan højst gemme 500 tegn
+            {
+                ModelState.AddModelError($"rapport_{vagtId}", "Rapporten må højst være 500 tegn lang."); // Fejlbesked
+            }
             if (!ModelState.IsValid)
             {
-                int brugerId = HttpContext.Session.GetInt32("BrugerId").Value;
-                Vagter = _tildeleVagtRepo.HentMineVagter(brugerId);
                 return Page();
             }
             VagtRapport nyrapport = new VagtRapport
             {
                 Rapport = rapport,
                 VagtId = vagtId,
-                BrugerId = HttpContext.Session.GetInt32("BrugerId").Value
+                BrugerId = brugerId.Value
             };
 
             _vagtRapportRepo.CreateVagtRapport(nyrapport);
 
+            TempData["RapportBesked"] = "Tak! Din rapport er gemt og sendt til LSS."; // Grøn besked (Ahmad Jakob Meshal)
             return RedirectToPage();
         }
     }
